@@ -2138,6 +2138,114 @@ main>section.hero-a{position:relative;height:100svh;min-height:38rem;max-height:
 }
 
 /* ==========================================================
+   INNER PAGES, NEW STYLE (22 Dec 2026)
+   ========================================================== */
+.inner main h2{font-weight:400}
+.inner main h1{font-weight:400}
+/* hero: full photo, headline centred low, header clear over it */
+body.has-hero main{padding-top:0}
+.pa-hero{position:relative;height:min(88svh,56rem);min-height:34rem;padding:0!important;color:#fff;overflow:hidden;isolation:isolate}
+.pa-media{position:absolute;inset:0;margin:0;z-index:-2}
+.pa-media img{width:100%;height:100%;object-fit:cover;display:block}
+.pa-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,16,.45) 0%,rgba(10,20,16,0) 26%,rgba(10,20,16,.08) 44%,rgba(10,20,16,.62) 78%,rgba(10,20,16,.74) 100%)}
+.pa-in{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(4rem,10vh,6.5rem);display:flex;flex-direction:column;align-items:center;text-align:center}
+.pa-in h1{font-size:clamp(2.8rem,1.4rem + 4vw,5.4rem);line-height:1.04;letter-spacing:-.015em;color:#fff;margin:0;max-width:18ch}
+.pa-in h1 em{color:#fff}
+.pa-in p{font-size:1.0625rem;margin:1.4rem 0 2.1rem;max-width:38rem;color:rgba(255,255,255,.92)}
+.pa-in p b{font-weight:500;color:#fff}
+.pa-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.25rem 2.5rem}
+.pa-actions .qlink{color:#fff}
+@media (prefers-reduced-motion:no-preference){
+ .pa-media img{animation:hazoom 2.6s var(--ease) both}
+ .pa-in>*{animation:hafade 1.2s var(--ease) both}.pa-in p{animation-delay:.15s}.pa-actions{animation-delay:.3s}
+}
+@media (max-width:640px){.pa-hero{height:min(82svh,40rem);min-height:30rem}.pa-in{bottom:3.5rem}.pa-in p{font-size:1rem}.pa-actions .btn{width:100%;justify-content:center}}
+body.has-hero .site-header:not(.solid){background:transparent!important;color:#fff;box-shadow:none!important;border-color:transparent!important}
+body.has-hero .site-header:not(.solid) .nav .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+body.has-hero .site-header:not(.solid) .logo,body.has-hero .site-header:not(.solid) .menu-btn{color:#fff}
+.inner .site-header.solid,.inner:not(.has-hero) .site-header{background:var(--bone);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
+/* breadcrumbs: one quiet line under the photo */
+.pa-hero+.crumbs{padding-top:1.25rem;padding-bottom:1.25rem;font-size:.8125rem;letter-spacing:.04em}
+.pa-hero+.crumbs+section{padding-top:calc(var(--pad) - 2rem)!important}
+/* section heads like the homepage */
+.inner .sec-head h2,.inner .prose h2,.inner .know h2,.inner .hosts h2,.inner .duo h2{font-size:var(--step-4);line-height:1.08;color:var(--slate);letter-spacing:-.01em}
+.inner .dark .sec-head h2,.inner .dark h2{color:var(--on-dark)}
+.inner .sec-head h2 em,.inner .duo h2 em{color:var(--ochre-deep)}
+.inner .sec-head p{color:var(--ink-soft)}
+.inner .dark .sec-head p{color:var(--on-dark-soft)}
+/* photo + words rows: bigger photos, no frames */
+.inner .duo{gap:clamp(2.5rem,7vw,7.5rem)!important;align-items:center}
+.inner .duo>figure{margin:0;overflow:hidden}
+.inner .duo>figure img{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;transition:transform 1.6s var(--ease)}
+.inner .duo>figure:hover img{transform:scale(1.03)}
+.inner .duo h2,.inner .duo h3{font-weight:400}
+.inner .duo .lead{font-size:1.0625rem}
+/* lists: thin lines instead of gold squares */
+.inner .ticks{list-style:none;padding:0}
+.inner .ticks li{padding:.95rem 0 .95rem 0!important;border-top:1px solid var(--rule)}
+.inner .ticks li:last-child{border-bottom:1px solid var(--rule)}
+.inner .ticks li::before{display:none!important}
+.inner .dark .ticks li{border-color:rgba(248,244,235,.16)}
+.inner .rows .row h3,.inner .cols3 h3,.inner .step h3{font-weight:400}
+.inner .name-split b{font-weight:400}
+/* jump links (Destinations, Educational): calm serif row */
+.inner .jump{border:0!important;background:transparent!important}
+.inner .jump a{font:400 1.15rem/1.2 var(--serif)!important;letter-spacing:0!important;color:#9a9488!important;text-decoration:none}
+.inner .jump a:hover{color:var(--ink)!important}
+/* buttons inside sections: spaced capitals already; solid buttons stay Forest */
+/* guest stories: words, not boxes */
+.inner .quotes>*{background:transparent!important;border:0!important;box-shadow:none!important;border-top:1px solid var(--rule)!important;padding:2rem 0 0!important}
+.inner .quotes blockquote,.inner .quotes q,.inner .quotes p:first-child{font:italic 400 clamp(1.25rem,1rem + .6vw,1.6rem)/1.4 var(--serif)}
+/* Create My Journey: borderless photo cards; the picked one gets a Forest line under it */
+.inner .choices{gap:2.5rem 1.75rem!important}
+.inner .choice.start span{border:0!important;background:transparent!important;box-shadow:none!important;padding:0 0 1rem!important;overflow:hidden}
+.inner .choice.start span::after{content:"";display:block;height:2px;background:var(--slate);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease);margin-top:1rem}
+.inner .choice.start input:checked+span::after{transform:none}
+.inner .choice.start img{transition:transform 1.4s var(--ease);margin:0 0 1.1rem!important;width:100%!important}
+.inner .choice.start:hover img{transform:scale(1.03)}
+.inner .choice.start b{font-weight:400!important;font-size:1.35rem!important;padding:0!important}
+.inner .choice.start small,.inner .choice.start i{padding-left:0!important;padding-right:0!important}
+.inner .choice:not(.start) span{border-color:var(--rule)!important;background:transparent!important}
+.inner .choice:not(.start) input:checked+span{border-color:var(--slate)!important;background:rgba(32,61,50,.06)!important}
+.inner .field input,.inner .field select,.inner .field textarea{border-radius:0;border:0!important;border-bottom:1px solid #B9AE9A!important;background:transparent!important;padding-left:0!important}
+.inner .field input:focus,.inner .field select:focus,.inner .field textarea:focus{border-bottom-color:var(--slate)!important;outline:0}
+.inner .field textarea{border:1px solid #B9AE9A!important;padding:.85rem!important}
+
+/* ---------- the pinned photo board, made premium ----------
+   Kept from the old pages at Kwetu's request: printed photos with a deep white
+   mat, calmer angles, one clean strip of tape each, and soft gallery shadows. */
+.inner .wall{row-gap:clamp(3.5rem,5vw,5rem);column-gap:clamp(1.5rem,2.6vw,2.5rem)}
+.inner .pin{rotate:calc(var(--r) * .45);translate:0 calc(var(--dy) * .7);background:#fff;padding:14px 14px 0;
+ box-shadow:0 30px 60px -18px rgba(38,38,38,.22),0 10px 22px -10px rgba(38,38,38,.12),0 1px 2px rgba(38,38,38,.06)!important;transition:rotate .9s var(--ease),scale .9s var(--ease),box-shadow .9s var(--ease)}
+.inner .pin:hover,.inner .pin:focus-within{rotate:0deg;scale:1.015;box-shadow:0 40px 80px -20px rgba(38,38,38,.28),0 14px 28px -12px rgba(38,38,38,.14)!important}
+.inner .pin-photo::after{box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)!important;background:none!important}
+.inner .pin figcaption{padding:1.15rem .35rem 1.4rem!important;gap:.4rem}
+.inner .pin figcaption b{font-weight:400!important;font-size:clamp(1.3rem,1.1rem + .45vw,1.6rem)!important}
+.inner .pin figcaption span{font-size:.95rem!important}
+.inner .pin figcaption i{font-size:.95rem!important}
+.inner .pin::after{display:none!important}
+.inner .pin::before{left:50%!important;right:auto!important;top:-1.5rem!important;translate:-50% 0!important;rotate:-2deg!important;scale:1!important;width:6rem!important;height:3rem!important;opacity:.92}
+@media (prefers-reduced-motion:no-preference){.inner .pin{animation-duration:14s}}
+@media (max-width:1020px){.inner .pin:nth-child(even){translate:0 2rem}.inner .pin:nth-child(odd){translate:0 0}}
+@media (max-width:640px){.inner .pin,.inner .pin:nth-child(even){translate:0 0;width:100%;padding:10px 10px 0}}
+/* "More of the Collection": photo cards with the name on a soft shade */
+.inner .others{gap:clamp(1rem,2vw,1.5rem)!important}
+.inner .others .other{border:0!important;background:transparent!important}
+.inner .others .other img{transition:transform 1.4s var(--ease)}
+.inner .others .other:hover img{transform:scale(1.05)}
+.inner .others .other span{font:400 1.25rem/1.2 var(--serif)!important}
+.inner .step{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr) minmax(0,.9fr);align-items:center}
+.inner .step figure{aspect-ratio:3/2;background:transparent}
+.inner .step figure img{transition:transform 1.6s var(--ease)}
+.inner .step:hover figure img{transform:scale(1.03)}
+.inner .step p{font-size:1.0625rem}
+.inner .step:first-child{border-top-color:var(--rule)}
+@media (max-width:900px){.inner .step{grid-template-columns:1fr}}
+/* legal pages */
+.inner .lg-head h1{font-weight:400;color:var(--slate)}
+.inner .lg-part h2{font-weight:400}
+
+/* ==========================================================
    Page transitions (20 Dec 2026, Kwetu: "smooth, premium, luxurious").
    Leaving: a Forest curtain rises from the bottom, the wordmark settles in,
    a gold rule draws across. Arriving: the curtain lifts off the top and the
