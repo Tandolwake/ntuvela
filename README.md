@@ -17,3 +17,5 @@ Static website for NtuVela Travel and Tours (ntuvela.com). Plain HTML, CSS and J
 - If an inline `<script>` changes, its hash in `_headers` must be regenerated, or the browser will block it.
 
 Photo credits: `img/CREDITS.md`.
+
+Homepage refresh (Dec 2026): photo hero with ivory panel, side-scroll Collection, Touch prints and a split section.
