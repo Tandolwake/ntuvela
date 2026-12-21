@@ -221,9 +221,13 @@ document.querySelectorAll('.chat').forEach(ch=>{const ps=[...ch.querySelectorAll
 })();
 </script>
 <div id="nv-live" class="sr-only" aria-live="polite"></div>
-<div id="nv-consent" class="nv-consent" role="region" aria-label="Cookie choice" hidden>
+<div id="nv-consent" class="nv-consent" role="region" aria-labelledby="nvc-title" hidden>
   <div class="nvc-in">
-    <p><b>May we count your visit?</b>Google Analytics would show us which pages help. It stays off unless you accept. <a href="cookie-policy.html">Cookie policy</a></p>
+    <div class="nvc-text">
+      <h2 id="nvc-title">Your privacy, your choice</h2>
+      <p>We use a few essential cookies to keep this site working. With your permission, we'd also like to use analytics cookies, which show us how visitors find and use the site, so we can keep improving it. They don't identify you, and we never use them for advertising.</p>
+      <p>Nothing beyond the essentials runs until you accept. You can change your mind at any time under "Cookie settings" at the bottom of every page. Read more in our <a href="cookie-policy.html">cookie policy</a> and <a href="privacy-policy.html">privacy policy</a>.</p>
+    </div>
     <div class="nvc-btns"><button type="button" class="nvc-btn" data-consent="decline">Decline</button><button type="button" class="nvc-btn" data-consent="accept">Accept</button></div>
   </div>
 </div>

@@ -1865,6 +1865,15 @@ main>section.t-sand{background:url("../img/paper.jpg") 0 0/1024px repeat,var(--m
 .lg-part+.lg-part{margin-top:2.5rem;padding-top:2.5rem}
 @media (max-width:600px){.foot-v2 .legal{grid-template-columns:1fr}.foot-v2 .legal .social{grid-column:1;grid-row:3}}
 
+.nvc-in{padding-block:1.6rem!important;align-items:flex-end!important}
+.nvc-text{max-width:52rem}
+.nvc-text h2{font-family:var(--serif);font-size:1.35rem;font-weight:500;line-height:1.25;margin:0 0 .55rem;color:var(--on-dark)}
+.nvc-text p{font-size:.92rem!important;line-height:1.6!important;color:var(--on-dark-soft);margin:0 0 .4rem!important;max-width:none!important}
+.nvc-text p:last-child{margin:0!important}
+@media (max-width:760px){.nvc-in{padding-block:1.1rem!important;max-height:70vh;overflow:auto}.nvc-text h2{font-size:1.15rem}.nvc-text p{font-size:.84rem!important;line-height:1.5!important}}
+.nv-consent{border-top:1px solid rgba(180,154,96,.55)}
+@media (max-width:760px){.nvc-in{align-items:stretch!important}.nvc-btns{width:100%}}
+
 /* ==========================================================
    Page transitions (20 Dec 2026, Kwetu: "smooth, premium, luxurious").
    Leaving: a Forest curtain rises from the bottom, the wordmark settles in,
