@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){try{var p=JSON.parse(localStorage.getItem('nv-a11y')||'null');if(!p)return;var r=document.documentElement,S=[100,112.5,125,140];['still','contrast','font','links','focus','spacing'].forEach(function(k){if(p[k])r.classList.add('a11y-'+k)});if(p.size>0&&S[p.size]){r.style.fontSize=S[p.size]+'%';r.classList.add('a11y-big')}if(p.still){var mm=window.matchMedia.bind(window);window.matchMedia=function(q){if(/prefers-reduced-motion/.test(q)){var red=/reduce/.test(q);return{matches:red,media:q,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}}}return mm(q)}}}catch(e){}})();</script>
 <title>Accessibility · NtuVela Travel and Tours</title>
-<meta name="description" content="The NtuVela website accessibility statement: WCAG 2.2 AA aims, the settings panel, and how to report a problem.">
+<meta name="description" content="The NtuVela website accessibility statement: WCAG 2.2 AA aims and how to report a problem.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://ntuvela.com/accessibility">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NtuVela Travel and Tours">
 <meta property="og:locale" content="en_ZA">
 <meta property="og:title" content="Accessibility · NtuVela Travel and Tours">
-<meta property="og:description" content="The NtuVela website accessibility statement: WCAG 2.2 AA aims, the settings panel, and how to report a problem.">
+<meta property="og:description" content="The NtuVela website accessibility statement: WCAG 2.2 AA aims and how to report a problem.">
 <meta property="og:url" content="https://ntuvela.com/accessibility">
 <meta property="og:image" content="https://ntuvela.com/img/region-kruger.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,25 +68,14 @@
   <div class="lg-head">
   <h1 id="lg-title">Accessibility statement</h1>
   <p class="lg-meta">Last updated 21 December 2026. <span class="lg-draft">Draft for review by a South African attorney before it is published.</span></p>
-  <p class="lg-intro">How we make our website usable for everyone, the settings you can change, and how to tell us about a problem.</p>
+  <p class="lg-intro">How we make our website usable for everyone, and how to tell us about a problem.</p>
   </div>
   <div class="lg-grid">
-  <nav class="lg-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#aim">Our aim</a></li><li><a href="#panel">Adjust the site to suit you</a></li><li><a href="#done">What we've built in</a></li><li><a href="#limits">Known limitations</a></li><li><a href="#tell">Tell us if something doesn't work</a></li></ol></nav>
+  <nav class="lg-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#aim">Our aim</a></li><li><a href="#done">What we've built in</a></li><li><a href="#limits">Known limitations</a></li><li><a href="#tell">Tell us if something doesn't work</a></li></ol></nav>
   <div class="lg-text">
 <section class="lg-part" id="aim" aria-labelledby="aim-h"><h2 id="aim-h">Our aim</h2><p>We want everyone to be able to plan a journey with us, whatever device, browser or assistive technology they use. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p></section>
-<section class="lg-part" id="panel" aria-labelledby="panel-h"><h2 id="panel-h">Adjust the site to suit you</h2><p>The accessibility button at the bottom left of every page opens a panel where you can:</p>
-<ul>
-<li>stop all animation and movement</li>
-<li>make text larger, in three steps</li>
-<li>increase contrast</li>
-<li>switch to a plainer, more readable font</li>
-<li>underline every link</li>
-<li>show a strong outline around whatever has keyboard focus</li>
-<li>increase line and letter spacing</li>
-</ul>
-<p>Your choices are remembered on your device until you reset them. If your device is set to reduce motion, we already respect that.</p>
-<p><button type="button" class="btn btn-solid" data-a11y-open>Open accessibility settings</button></p></section>
 <section class="lg-part" id="done" aria-labelledby="done-h"><h2 id="done-h">What we've built in</h2><ul>
+<li>If your device is set to reduce motion, the site's animations stop.</li>
 <li>Every page works with a keyboard alone, with a "Skip to content" link first.</li>
 <li>Headings, landmarks and labels are marked up so screen readers can find their way.</li>
 <li>Text and buttons meet AA contrast. Our gold brand colour is only used for decoration, never for text on light backgrounds.</li>
@@ -238,28 +226,6 @@ document.querySelectorAll('.chat').forEach(ch=>{const ps=[...ch.querySelectorAll
     <p><b>May we count your visit?</b>Google Analytics would show us which pages help. It stays off unless you accept. <a href="cookie-policy.html">Cookie policy</a></p>
     <div class="nvc-btns"><button type="button" class="nvc-btn" data-consent="decline">Decline</button><button type="button" class="nvc-btn" data-consent="accept">Accept</button></div>
   </div>
-</div>
-<button type="button" id="nv-a11y-btn" class="a11y-btn" aria-label="Accessibility settings" aria-expanded="false" aria-controls="nv-a11y"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.2" r="1.9" fill="currentColor" stroke="none"/><path d="M4.5 8.2c2.4.8 4.9 1.2 7.5 1.2s5.1-.4 7.5-1.2"/><path d="M12 9.4v4.8"/><path d="M12 14.2l-3 6.6"/><path d="M12 14.2l3 6.6"/></svg></button>
-<div id="nv-a11y" class="a11y-panel" role="dialog" aria-labelledby="nv-a11y-title" hidden>
-  <button type="button" class="ap-close" data-a11y-close aria-label="Close accessibility settings">&times;</button>
-  <h2 id="nv-a11y-title" tabindex="-1">Accessibility</h2>
-  <p class="ap-sub">Change how this site looks and moves. Your choices are saved on this device.</p>
-  <p class="ap-label" id="ap-size-l">Text size</p>
-  <div class="ap-sizes" role="group" aria-labelledby="ap-size-l">
-    <button type="button" data-size="0" aria-pressed="true" aria-label="standard" style="font-size:.9rem">A</button>
-    <button type="button" data-size="1" aria-pressed="false" aria-label="large" style="font-size:1.05rem">A</button>
-    <button type="button" data-size="2" aria-pressed="false" aria-label="larger" style="font-size:1.2rem">A</button>
-    <button type="button" data-size="3" aria-pressed="false" aria-label="largest" style="font-size:1.35rem">A</button>
-  </div>
-  <div class="ap-list">
-    <button type="button" class="ap-tog" data-a11y="still" aria-pressed="false"><span><b>Stop motion</b><small>No animation, parallax or moving text</small></span><span class="sw" aria-hidden="true"></span></button>
-    <button type="button" class="ap-tog" data-a11y="contrast" aria-pressed="false"><span><b>Higher contrast</b><small>Darker text on plain backgrounds</small></span><span class="sw" aria-hidden="true"></span></button>
-    <button type="button" class="ap-tog" data-a11y="font" aria-pressed="false"><span><b>Readable font</b><small>A plain, wide font everywhere</small></span><span class="sw" aria-hidden="true"></span></button>
-    <button type="button" class="ap-tog" data-a11y="links" aria-pressed="false"><span><b>Underline links</b><small>Every link is underlined</small></span><span class="sw" aria-hidden="true"></span></button>
-    <button type="button" class="ap-tog" data-a11y="focus" aria-pressed="false"><span><b>Show keyboard focus</b><small>A bold outline on what you're on</small></span><span class="sw" aria-hidden="true"></span></button>
-    <button type="button" class="ap-tog" data-a11y="spacing" aria-pressed="false"><span><b>More spacing</b><small>Extra space between lines, words and letters</small></span><span class="sw" aria-hidden="true"></span></button>
-  </div>
-  <div class="ap-foot"><button type="button" data-a11y-reset>Reset all</button><a href="accessibility.html">Accessibility statement</a></div>
 </div>
 <script src="assets/site-extras.js" defer></script>
 </body>
