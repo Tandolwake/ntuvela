@@ -2264,6 +2264,7 @@ body.has-hero .site-header:not(.solid) .logo,body.has-hero .site-header:not(.sol
 .inner .duo.pa-row.tf .btn-solid,.inner .duo.pa-row.tf .btn-solid *{background:var(--bone);color:var(--slate)!important;border-color:var(--bone)}
 .inner .duo.pa-row.ts>:not(figure){background:var(--sand);color:var(--ink)}
 .inner .duo.pa-row.tg>:not(figure){background:#E9DFCC;color:var(--ink)}
+.inner .t-sand .duo.pa-row.ts>:not(figure){background:#E9DFCC}.inner .t-sand .duo.pa-row.tg>:not(figure){background:var(--bone)}
 .inner .duo.pa-row.ts .ticks li,.inner .duo.pa-row.tg .ticks li{border-color:rgba(38,38,38,.14)}
 .inner .duo.pa-row h2 em{color:inherit}
 @media (max-width:1020px){.inner .duo.pa-row,.inner .duo.pa-row.flip{grid-template-columns:minmax(0,1fr);min-height:0}.inner .duo.pa-row.flip>figure{order:0}.inner .duo.pa-row>figure{height:min(60svh,24rem)!important;min-height:0}.inner .duo.pa-row>:not(figure){padding:2.25rem 1.5rem 2.5rem}}
@@ -2288,6 +2289,18 @@ body.has-hero .site-header:not(.solid) .logo,body.has-hero .site-header:not(.sol
 .inner .cstep-nav{justify-content:center;text-align:center;margin-top:2.5rem}
 .inner .talk{text-align:center;border:0!important;margin-top:3rem}
 @media (max-width:900px){.inner .choices.starts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2rem 1.1rem!important}.inner .choice.start b{font-size:1.05rem!important;padding:.85rem .25rem 1rem!important}}
+/* Our Story: the name, said once and large */
+.os-name .wrap{text-align:center}
+.os-name h2{font-size:clamp(2.8rem,1.4rem + 4vw,5.6rem)!important;line-height:1.08;font-weight:400;color:var(--slate);margin:0 auto;max-width:none}
+.os-name h2 span{display:block}
+.os-name h2 em{color:var(--ochre-deep)}
+.os-name p{max-width:32rem;margin:2rem auto 0;color:var(--ink-soft);font-size:1.125rem}
+.os-why .wrap{text-align:center}
+.os-why h2{font-size:var(--step-4)!important;color:var(--on-dark)!important;margin:0}
+.os-why p{font:italic 400 clamp(1.6rem,1.2rem + 1.4vw,2.6rem)/1.35 var(--serif);color:var(--on-dark);max-width:44rem;margin:2rem auto 0}
+.inner .when-go{margin:0 0 2rem;max-width:30rem}
+.inner .when-go b{display:block;font:500 .8125rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.5rem}
+.inner .pa-row.tf .when-go b{color:var(--on-dark)}
 /* legal pages */
 .inner .lg-head h1{font-weight:400;color:var(--slate)}
 .inner .lg-part h2{font-weight:400}
