@@ -1,0 +1,19 @@
+# NtuVela Travel and Tours website
+
+Static website for NtuVela Travel and Tours (ntuvela.com). Plain HTML, CSS and JavaScript, no build step needed to serve it.
+
+## Hosting (Cloudflare Pages)
+
+- Framework preset: None. Build command: empty. Output directory: `/` (the repository root).
+- `_headers` sets the security headers (Content-Security-Policy with hashes for the inline scripts, HSTS, frame protection) and marks every `*.pages.dev` address `noindex`.
+- `404.html` is served for missing pages. Clean URLs work: `/privacy-policy` serves `privacy-policy.html`.
+
+## Before launch
+
+- Every page carries `<meta name="robots" content="noindex">` while the site is in review. Remove it at launch.
+- Legal pages are drafts for review by a South African attorney. Highlighted `[...]` items need real company details.
+- Google Analytics: put the GA4 measurement ID in `GA_ID` at the top of `assets/site-extras.js`. It loads only after a visitor accepts in the cookie bar.
+- The Create My Journey form does not send yet. It needs a small server function (Cloudflare Pages Function) that checks reCAPTCHA server-side and sends through Resend to bookings@ntuvela.com.
+- If an inline `<script>` changes, its hash in `_headers` must be regenerated, or the browser will block it.
+
+Photo credits: `img/CREDITS.md`.
