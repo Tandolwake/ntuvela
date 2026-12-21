@@ -113,3 +113,31 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 | touch-plan.jpg | https://unsplash.com/photos/1488646953014-85cb44e25828 | Homepage Touch: Imagine your journey |
 | touch-detail.jpg | https://unsplash.com/photos/1586718520704-f7f9db04b8c0 | Homepage Touch: Curate every detail |
 | touch-arrive.jpg | https://unsplash.com/photos/1790276319667-f6daf9eb1266 | Homepage Touch: Welcome to Africa |
+
+## Kwetu's new photos (added 22 Dec 2026, from img/new images)
+
+| File | Source file (licence) | Used on |
+|---|---|---|
+| n/lodge-terrace.jpg | matthias-wesselmann-nYfBQMMEaIw-unsplash.jpg (Unsplash) | Homepage hero |
+| n/camps-bay-dusk.jpg | finding-dan-dan-grinwis-d6QlQivhZWA-unsplash.jpg (Unsplash) | Destinations hero |
+| n/cape-town-aerial.jpg | marlin-clark-kpdWINVf3JI-unsplash.jpg (Unsplash) | Destinations: Cape Town |
+| n/winelands-vineyard.jpg | AdobeStock_1158374287.jpeg (Adobe Stock, supplied by Kwetu) | Destinations: Winelands, Create My Journey |
+| n/robberg.jpg | AdobeStock_205263612.jpeg (Adobe Stock, supplied by Kwetu) | Destinations: Garden Route |
+| n/rhino-calf.jpg | andrew-liu-EunFGVJLPmQ-unsplash.jpg (Unsplash) | Destinations: Kruger |
+| n/hout-bay-coast.jpg | simon-barber-xEBbRY2J_Bo-unsplash.jpg (Unsplash) | Homepage "Yiza, sikubonise" |
+| n/table-mountain-light.jpg | thomas-bennie-B21WLsX6a5c-unsplash.jpg (Unsplash) | Homepage Destinations banner |
+| n/soweto-signpost.jpg | martijn-vonk-ShmrSpIj8kI-unsplash.jpg (Unsplash) | Homepage who card (diaspora) |
+| n/coast-lookout.jpg | tim-johnson-MBPbRnc_3S8-unsplash.jpg (Unsplash) | Homepage who card, Our Story hero |
+| n/long-lunch.jpg | AdobeStock_398511938.jpeg (Adobe Stock, supplied by Kwetu) | Homepage who card (families) |
+| n/joburg-skyline.jpg | pexels-kelly-33622143.jpg (Pexels) | Homepage who card (corporate) |
+| n/rural-hills.jpg | joshua-gaunt-foB8u91Kgrc-unsplash.jpg (Unsplash) | Homepage Roots card, Journeys hero, Create My Journey |
+| n/game-drive.jpg | redcharlie-WQRdXOBJLV0-unsplash.jpg (Unsplash) | Homepage Wild card, Touch step 5, Create My Journey |
+| n/garden-house.jpg | jean-van-wyk-Ad_ICA4VVLk-unsplash.jpg (Unsplash) | Our Story: No two journeys alike |
+| n/kogelberg-coast.jpg | cara-rodriguez-HkdbVykp_Bs-unsplash.jpg (Unsplash) | Inner-page closing banners |
+| n/coast-sunrise.jpg | AdobeStock_677401412.jpeg (Adobe Stock, supplied by Kwetu) | Homepage closing banner, inner closing banners |
+| n/winelands-valley.jpg | matthias-wesselmann-gTL2Xhpnf3E-unsplash.jpg (Unsplash) | Inner-page closing banners |
+| n/white-cove.jpg | AdobeStock_641390311.jpeg (Adobe Stock, supplied by Kwetu) | Inner-page closing banners |
+| n/blyde-canyon.jpg | AdobeStock_533018025.jpeg (Adobe Stock, supplied by Kwetu) | Inner-page closing banners |
+| n/namaqua-flowers.jpg | AdobeStock_893106025.jpeg (Adobe Stock, supplied by Kwetu) | Inner-page closing banners |
+| n/vineyard-peak.jpg | nenad-gataric-2GZvGZh4dJc-unsplash.jpg (Unsplash) | Inner-page closing banners |
+| n/mountain-lake.jpg | craig-frank-7HBYlRq0C7M-unsplash.jpg (Unsplash) | Inner-page closing banners |
