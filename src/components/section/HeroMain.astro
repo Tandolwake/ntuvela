@@ -51,6 +51,7 @@ const actions = await slotContent(Astro.slots);
         fill
         loading="eager"
         fetchPriority="high"
+        data-water={variant === "home" ? "" : undefined}
       />
     </div>
     <div class="hero-main_content">

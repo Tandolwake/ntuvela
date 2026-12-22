@@ -56,6 +56,7 @@ const titleId = `${id}-title`;
             fill
             variant="constrained"
             sizes="100vw"
+            data-water
           />
         </div>
       </div>
@@ -91,14 +92,14 @@ const titleId = `${id}-title`;
       text-align: center;
     }
 
-    /* The photo waits as a small print and is the full width of the screen by
+    /* The photo starts inside the margins and is the full width of the screen by
        the time it reaches the top. */
     .photo-open_window {
       --_closed: calc(1 - var(--progress, 1));
       position: relative;
       height: 70svh;
       overflow: clip;
-      clip-path: inset(0 calc(var(--_closed) * 36%) calc(var(--_closed) * 45%));
+      clip-path: inset(0 calc(var(--_closed) * 16%) calc(var(--_closed) * 20%));
       @media (width >= 64rem) {
         height: 100svh;
       }

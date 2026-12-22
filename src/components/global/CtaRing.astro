@@ -1,0 +1,172 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <div class="cta-ring_wrap" aria-hidden="true" data-cta-ring>
+    <div class="cta-ring_disc">
+      <svg class="cta-ring_words" viewBox="0 0 128 128">
+        <path
+          id="cta-ring-path"
+          d="M64 64m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"
+          fill="none"
+        />
+        <text>
+          <textPath href="#cta-ring-path" textLength="268">
+            Every journey begins with you
+          </textPath>
+        </text>
+        <!-- Two secretary bird footprints, walking on between end and start. -->
+        <g class="cta-ring_tracks">
+          <path
+            d="M0 5V-5M0 1L-3.6-3.2M0 1L3.6-3.2"
+            transform="rotate(248.4 64 64) translate(64 13.5) rotate(90) scale(0.85)"
+          />
+          <path
+            d="M0 5V-5M0 1L-3.6-3.2M0 1L3.6-3.2"
+            transform="rotate(259.4 64 64) translate(64 13.5) rotate(90) scale(0.85)"
+          />
+        </g>
+      </svg>
+      <svg class="cta-ring_arrow" viewBox="0 0 24 24">
+        <path d="M3 12h17M14 6l6 6-6 6" />
+      </svg>
+    </div>
+  </div>
+)}
+
+<script>
+  const ring = document.querySelector<HTMLElement>("[data-cta-ring]");
+  const wanted = matchMedia(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  ).matches;
+
+  if (ring && wanted) {
+    let button: HTMLElement | null = null;
+    let mouseX = 0;
+    let mouseY = 0;
+    let x = 0;
+    let y = 0;
+
+    /* The ring sits just off the button's lower corner, so the label always
+       stays readable, and leans a little toward the pointer. */
+    const rest = (box: DOMRect) => {
+      const half = ring.offsetWidth / 2;
+      const below = box.bottom + half * 0.62;
+      const fits = below + half < innerHeight + 16;
+      const pullX = (mouseX - box.left - box.width / 2) * 0.12;
+      const pullY = (mouseY - box.top - box.height / 2) * 0.12;
+      return [
+        Math.min(box.right, innerWidth - half - 12) + pullX,
+        (fits ? below : box.top - half * 0.62) + pullY,
+      ] as const;
+    };
+    const follow = () => {
+      if (!button) return;
+      const [toX, toY] = rest(button.getBoundingClientRect());
+      x += (toX - x) * 0.16;
+      y += (toY - y) * 0.16;
+      ring.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+      requestAnimationFrame(follow);
+    };
+
+    addEventListener(
+      "pointermove",
+      (event) => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        const over =
+          event.target instanceof Element
+            ? event.target.closest<HTMLElement>(".button_wrap[href]")
+            : null;
+        if (over === button) return;
+        const resting = !button;
+        button = over;
+        ring.classList.toggle("shown", !!over);
+        if (!over) return;
+        [x, y] = rest(over.getBoundingClientRect());
+        if (resting) requestAnimationFrame(follow);
+      },
+      { passive: true },
+    );
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .cta-ring_wrap {
+      position: fixed;
+      inset: -4rem auto auto -4rem;
+      z-index: 79;
+      width: 8rem;
+      height: 8rem;
+      pointer-events: none;
+    }
+
+    /* A white print, cut round. */
+    .cta-ring_disc {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-round);
+      background-color: var(--print);
+      color: var(--solid);
+      box-shadow: var(--shadow-print);
+      opacity: 0;
+      scale: 0.3;
+      rotate: -70deg;
+      transition:
+        opacity 300ms ease,
+        scale 500ms var(--hover-ease),
+        rotate 500ms var(--hover-ease);
+      .shown > & {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+        transition-duration: 300ms, 900ms, 1100ms;
+      }
+    }
+
+    .cta-ring_words {
+      width: 100%;
+      height: 100%;
+      font-size: 0.6em;
+      font-weight: var(--primary-bold);
+      text-transform: uppercase;
+      fill: currentcolor;
+      animation: cta-ring-turn 16s linear infinite paused;
+      .shown & {
+        animation-play-state: running;
+      }
+    }
+
+    .cta-ring_tracks {
+      fill: none;
+      stroke: var(--print-accent);
+      stroke-width: 1.4;
+      stroke-linecap: round;
+    }
+
+    .cta-ring_arrow {
+      position: absolute;
+      inset: 0;
+      width: 1.75rem;
+      margin: auto;
+      fill: none;
+      stroke: var(--print-accent);
+      stroke-width: 1.25;
+      stroke-linecap: square;
+    }
+  }
+
+  @keyframes cta-ring-turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+</style>
