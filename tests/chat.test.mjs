@@ -14,8 +14,8 @@ const ORIGIN = 'https://ntuvela.com';
 let ip = 0;
 const post = (fn, body, env = {}, origin = ORIGIN) => fn.onRequestPost({ env, request: new Request(ORIGIN + '/api/x', {
   method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': String(ip++) }, body: typeof body === 'string' ? body : JSON.stringify(body) }) });
-const model = (choice, p, fits, seen = []) => ({ AI: { run: async (id, req) => { seen.push([id, req]);
-  return { answers: req.questions.topic ? { topic: { choice, probabilities: { [choice]: p } } } : { fits: { noul: fits } } }; } } });
+const model = (choice, p, fits, seen = [], risky = 0, missing = 0) => ({ AI: { run: async (id, req) => { seen.push([id, req]);
+  return { answers: req.questions.topic ? { topic: { choice, probabilities: { [choice]: p } }, risky: { noul: risky } } : { fits: { noul: fits }, missing: { noul: missing } } }; } } });
 const ask = async (q, env) => (await post(chat, { message: q }, env)).json();
 
 test('answers file is sound', () => {
@@ -26,6 +26,8 @@ test('answers file is sound', () => {
   DATA.answers.forEach(a => {
     assert.ok(a.question && a.matches && a.answer, a.id);
     assert.ok(!/\[|confirm|working day/i.test(a.answer), `${a.id} holds a placeholder or an unconfirmed promise`);
+    // "Is it safe to swim there?" must never be met with "Yes. We go there."
+    assert.ok(!/^(yes|no)\b/i.test(a.answer), `${a.id} starts with yes or no`);
     if (a.link) assert.ok(existsSync(new URL('../' + a.link.href, import.meta.url)), a.link.href);
   });
 });
@@ -34,7 +36,8 @@ test('a sure match returns the approved words exactly', async () => {
   assert.equal(r.text, DATA.answers.find(a => a.id === 'safari').answer);
 });
 test('unsure, unfitting, unknown and invented choices go to the team', async () => {
-  for (const env of [model('safari', .3, .9), model('safari', .9, .2), model('none', .9, .9), model('made-up', .9, .9)]) {
+  for (const env of [model('safari', .3, .9), model('safari', .9, .2), model('none', .9, .9), model('made-up', .9, .9),
+    model('safari', .9, .9, [], .9), model('price', .9, .9, [], .9), model('safari', .9, .9, [], 0, .9)]) {
     const r = await ask('is a safari safe?', env);
     assert.deepEqual([r.kind, r.reason], ['handover', 'unknown']);
   }
@@ -43,6 +46,9 @@ test('model failure (free allowance used up) goes to the team', async () => {
   const r = await ask('anything', { AI: { run: async () => { throw new Error('3036'); } } });
   assert.deepEqual([r.kind, r.reason], ['handover', 'busy']);
   assert.equal((await ask('anything', {})).reason, 'busy');
+});
+test('an emergency always gets the emergency answer', async () => {
+  assert.equal((await ask('someone is hurt', model('emergency', .9, 0, [], .99))).id, 'emergency');
 });
 test('suggested questions never use the model', async () => {
   const seen = [];
