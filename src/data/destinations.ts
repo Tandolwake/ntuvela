@@ -99,9 +99,9 @@ export const DESTINATIONS: Destination[] = [
     whenToGo:
       "May to September is dry and mild; summer brings green hills and afternoon storms.",
     addLabel: "Add the Zulu Kingdom to my journey",
-    photo: "zulu-kingdom",
-    photoAlt: "A woman in Zulu beadwork and a yellow skirt, dancing",
-    photoPosition: "50% 12%",
+    photo: "beaded-dancer",
+    photoAlt: "A smiling dancer in a beaded collar and headband, beside a drum",
+    photoPosition: "50% 28%",
   },
   {
     id: "cederberg",

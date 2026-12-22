@@ -204,7 +204,7 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 
 - n/durban.jpg: surfers off a Durban pier, Moses Mabhida Stadium behind. Photo by Weyland Swart, https://unsplash.com/photos/_o9FYmM08js
 - n/cederberg.jpg: sandstone formation, Cederberg. Photo by Sean Brookes, https://unsplash.com/photos/Tn3x6xZRynM
-- n/zulu-kingdom.jpg: woman in Zulu dress dancing. Photo by IDEAL MEDIA CONTENT, https://unsplash.com/photos/6EC6sM4VW2w
+- beaded-dancer.jpg: dancer in a beaded collar beside a drum. Photo by Lucretius Mooka, Pexels photo 31676583 (https://www.pexels.com/photo/31676583/)
 - n/robben-island.jpg: stone watchtower, Robben Island. Photo by Grant Durr, https://unsplash.com/photos/hj8851YEl1s
 
 ## Secretary bird cut-outs, 22 Dec 2026
