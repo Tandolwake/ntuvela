@@ -2363,6 +2363,85 @@ body.has-hero .site-header:not(.solid) .logo,body.has-hero .site-header:not(.sol
 .jf-error{flex-basis:100%;margin:0;color:#9B2C1F;font-size:.95rem}.jf-error a{color:inherit}.jf-send [aria-disabled=true]{opacity:.6;cursor:progress}
 .grecaptcha-badge{visibility:hidden} /* allowed because the notice is on the form */
 
+/* ===== Our Story, redesigned 22 Dec ===== */
+.os-print{position:relative;margin:0;background:#fff;padding:12px 12px 0;box-shadow:0 30px 60px -18px rgba(38,38,38,.24),0 10px 22px -10px rgba(38,38,38,.12);rotate:var(--r,0deg);transition:rotate .9s var(--ease),scale .9s var(--ease)}
+.os-print::before{content:"";position:absolute;z-index:2;left:50%;top:-1.35rem;width:6rem;height:3rem;translate:-50% 0;rotate:-3deg;background:url("../img/tape.png") center/contain no-repeat;opacity:.92;pointer-events:none}
+.os-print:hover{rotate:0deg;scale:1.015}
+.os-ph{overflow:hidden;background:var(--mist)}
+.os-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.os-print figcaption{display:flex;flex-direction:column;gap:.2rem;padding:1rem .3rem 1.2rem}
+.os-print figcaption:empty{padding:0 0 12px}
+.os-print figcaption b{font:400 clamp(1.35rem,1.1rem + .5vw,1.7rem)/1.15 var(--serif);color:var(--slate)}
+.os-print figcaption b em{color:var(--ochre-deep)}
+.os-print figcaption span{font-size:.95rem;color:var(--ink-soft)}
+.os-print figcaption small{font-size:.8rem;color:var(--ink-soft);opacity:.75}
+/* the name */
+.inner .os-name .wrap{text-align:left}
+.os-name-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,7rem);align-items:center}
+.inner .os-name h2{font-size:clamp(3rem,1.2rem + 5vw,7rem)!important;line-height:1.02;margin:0}
+.inner .os-name p{margin:2.25rem 0 0;max-width:30rem}
+.os-name-p{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;padding:1.5rem 0 3rem}
+.os-name-p .p1{grid-column:1/8;grid-row:1;--r:-3deg;z-index:1}
+.os-name-p .p2{grid-column:6/13;grid-row:1;--r:2.5deg;margin-top:clamp(5rem,10vw,9rem);z-index:2}
+/* the bird */
+.inner .os-walk{padding:0!important;background:var(--slate);color:var(--on-dark);overflow:hidden}
+.os-walk-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,5vw,6rem);align-items:end}
+.os-walk-img{align-self:end;margin-left:calc(var(--edge) * -1)}
+.os-walk-img img{display:block;width:100%;height:auto;margin-top:clamp(3rem,6vw,6rem)}
+.os-walk-t{padding:var(--pad) 0;align-self:center}
+.inner .os-walk h2{margin:0 0 1.5rem;font:400 clamp(2.8rem,1.4rem + 3.4vw,5.2rem)/1.04 var(--serif)!important;color:var(--on-dark)!important}
+.inner .os-walk h2 em{color:var(--ochre)!important}
+.os-walk p{max-width:30rem;margin:0 0 1.1rem;color:var(--on-dark-soft);font-size:1.0625rem;line-height:1.7}
+.os-walk-n{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2.5rem 0;padding:2rem 0;border-block:1px solid var(--rule-dark);max-width:32rem}
+.os-walk-n dt{font:400 clamp(2.6rem,1.8rem + 2vw,3.8rem)/1 var(--serif);color:var(--ochre)}
+.os-walk-n dd{margin:.6rem 0 0;font-size:.95rem;color:var(--on-dark-soft)}
+.os-walk .os-walk-q{font:italic 400 clamp(1.35rem,1.1rem + .7vw,1.85rem)/1.4 var(--serif);color:var(--on-dark);max-width:28rem}
+.os-walk .os-bird-n{margin:1.6rem 0 0;color:var(--on-dark-soft);font-size:.95rem}
+/* why we exist */
+.os-why-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:center}
+.os-why .w1{--r:-4deg;align-self:start}
+.os-why .w2{--r:3deg;align-self:end}
+.os-why .os-ph img{aspect-ratio:3/4}
+.os-why-t{text-align:center}
+.inner .os-why h2{font:400 clamp(1.6rem,1.3rem + .8vw,2.2rem)/1.2 var(--serif)!important;color:var(--ochre-deep)!important;margin:0 0 1.5rem}
+.inner .os-why p{font:400 clamp(2.1rem,1.2rem + 2.6vw,4.2rem)/1.15 var(--serif);color:var(--slate);margin:0;max-width:none}
+.inner .os-why p em{color:var(--ochre-deep)}
+/* values */
+.inner .os-vals h2{font-size:clamp(2.8rem,1.4rem + 3.4vw,5.2rem)!important;line-height:1.04;text-align:center;margin:0 0 clamp(3.5rem,6vw,5.5rem)}
+.inner .os-vals h2 em{color:var(--ochre-deep)}
+.os-vals-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3.5rem,5vw,5rem) clamp(1.75rem,3.5vw,3.5rem)}
+.os-vals-l li:nth-child(3n+1) .os-print{--r:-2deg}
+.os-vals-l li:nth-child(3n+2) .os-print{--r:1.5deg;translate:0 clamp(1.5rem,3vw,3rem)}
+.os-vals-l li:nth-child(3n) .os-print{--r:-1deg}
+.os-vals-l li:nth-child(even) .os-print::before{rotate:4deg}
+.os-vals .os-ph img{aspect-ratio:4/3}
+/* hosts */
+.os-hosts-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(3rem,6vw,7rem);align-items:center}
+.os-hosts-p{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;padding:1.5rem 0}
+.os-hosts-p .h1{grid-column:1/8;grid-row:1;--r:-2.5deg;z-index:1}
+.os-hosts-p .h2{grid-column:6/13;grid-row:1;--r:2deg;margin-top:clamp(4rem,8vw,8rem);z-index:2}
+.os-letter{position:relative;background:#fff;padding:clamp(2.25rem,4vw,3.5rem);box-shadow:0 30px 60px -22px rgba(38,38,38,.2);rotate:.6deg}
+.os-letter::before{content:"";position:absolute;left:50%;top:-1.35rem;width:6.5rem;height:3rem;translate:-50% 0;rotate:2deg;background:url("../img/tape.png") center/contain no-repeat;opacity:.92}
+.inner .os-letter h2{font-size:clamp(2.2rem,1.4rem + 2vw,3.4rem)!important;line-height:1.08;margin:0 0 1.5rem}
+.inner .os-letter h2 em{color:var(--ochre-deep)}
+.os-letter p{font-size:1.0625rem;line-height:1.75;color:var(--ink-soft);margin:0 0 1rem}
+.os-letter .os-sign{font:italic 400 1.7rem/1.2 var(--serif);color:var(--slate);margin:1.75rem 0 0}
+.os-letter .os-sign small{display:block;font:400 .85rem/1.4 var(--sans);color:var(--ink-soft);margin-top:.4rem}
+@media (max-width:1020px){
+ .os-name-in,.os-walk-in,.os-hosts-in{grid-template-columns:minmax(0,1fr)}
+ .os-walk-t{order:-1;padding-bottom:0}.os-walk-img{margin-left:0;max-width:34rem}
+ .os-why-in{grid-template-columns:1fr 1fr}.os-why-t{grid-column:1/-1;grid-row:1;margin-bottom:1rem}
+ .os-vals-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .os-vals-l li .os-print{translate:none!important}.os-vals-l li:nth-child(even) .os-print{translate:0 2rem!important}
+}
+@media (max-width:640px){
+ .os-vals-l{gap:2.75rem 1rem}.os-vals-l li:nth-child(even) .os-print{translate:0 1.25rem!important}
+ .os-vals .os-print{padding:8px 8px 0}.os-vals .os-print figcaption{padding:.7rem .15rem .9rem}.os-vals .os-print figcaption b{font-size:1.15rem}.os-vals .os-print figcaption span{font-size:.8rem;line-height:1.4}.os-vals .os-print::before{width:4.5rem;height:2.3rem;top:-1rem}
+ .os-walk-n{grid-template-columns:1fr 1fr}
+ .os-name-p .p2,.os-hosts-p .h2{margin-top:4.5rem}
+ .os-letter{rotate:0deg}
+}
+
 /* ==========================================================
    Page transitions (20 Dec 2026, Kwetu: "smooth, premium, luxurious").
    Leaving: a Forest curtain rises from the bottom, the wordmark settles in,
@@ -2397,17 +2476,6 @@ html.pt-in.pt-reveal main{opacity:1;transform:none;transition:opacity 1s ease .3
   html.pt-out main,html.pt-in main,html.pt-in.pt-reveal main{transform:none;transition:opacity .3s ease}
   html.pt-out .pt-mark,html.pt-in.pt-reveal .pt-mark,html.pt-out .pt-line,html.pt-in.pt-reveal .pt-line{transition:none}
 }
-
-/* Our Story: the secretary bird. The cut-out stands on the bottom edge of the band. */
-.inner .os-bird{padding:0!important;background:var(--slate);color:var(--on-dark);overflow:hidden}
-.inner .os-bird h2 em{color:var(--ochre)!important}
-.os-bird-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
-.os-bird img{align-self:end;display:block;width:100%;height:auto;margin-top:clamp(3rem,5vw,5rem)}
-.os-bird-t{padding:var(--pad) 0}
-.os-bird h2{margin:0 0 1.5rem;font:400 clamp(2.4rem,1.4rem + 2.6vw,4.2rem)/1.08 var(--serif);color:var(--on-dark)}
-.os-bird p{max-width:30rem;margin:0 0 1.1rem;color:var(--on-dark-soft);font-size:1.0625rem;line-height:1.7}
-.os-bird .os-bird-n{margin:1.8rem 0 0;color:var(--on-dark)}
-@media (max-width:820px){.os-bird-in{grid-template-columns:1fr;gap:0}.os-bird-t{order:-1;padding-bottom:0}.os-bird img{margin-top:2rem}}
 
 /* FAQ intro: Nosiba, the chat assistant (the bird's circle is styled in chat.css) */
 .q-faq-h .q-ask{display:flex;align-items:center;gap:1.75rem;max-width:28rem;margin:2.25rem 0}
