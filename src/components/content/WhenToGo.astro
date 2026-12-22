@@ -1,0 +1,30 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Best months to visit. */
+  text: string;
+}
+
+const { render = true, text } = Astro.props;
+---
+
+{render && text && (
+  <p class="when-to-go_wrap">
+    <b class="text-style-label">When to go</b>
+    {text}
+  </p>
+)}
+
+<style is:global>
+  @layer components {
+    .when-to-go_wrap {
+      max-width: 30rem;
+      margin-block: var(--space-4) var(--space-5);
+      & > b {
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+</style>

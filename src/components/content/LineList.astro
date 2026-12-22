@@ -1,0 +1,37 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** One entry for each line. Supports inline markup. */
+  items: string[];
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, items, class: className } = Astro.props;
+---
+
+{render && items.length > 0 && (
+  <ul class:list={["line-list_wrap", className]} role="list">
+    {items.map((item) => (
+      <li class="line-list_item" set:html={item} />
+    ))}
+  </ul>
+)}
+
+<style is:global>
+  @layer components {
+    .line-list_wrap {
+      width: 100%;
+    }
+
+    .line-list_item {
+      padding-block: 0.95rem;
+      border-top: var(--border-width) solid var(--border);
+      line-height: 1.55;
+      &:last-child {
+        border-bottom: var(--border-width) solid var(--border);
+      }
+    }
+  }
+</style>

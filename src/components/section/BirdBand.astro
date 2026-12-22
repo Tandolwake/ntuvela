@@ -1,0 +1,126 @@
+---
+import type { ComponentProps } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Img from "@/components/media/Img.astro";
+import bird from "@/assets/img/secretary-bird-cut.webp";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme">;
+
+const { render = true, theme = "dark" } = Astro.props;
+---
+
+{render && (
+  <section
+    class:list={["bird-band_wrap", `theme-${theme}`]}
+    aria-labelledby="bird-title"
+  >
+    <div class="bird-band_layout">
+      <div class="bird-band_photo">
+        <Img
+          src={bird}
+          alt="A secretary bird in profile, with an orange face and long crest feathers"
+          variant="constrained"
+          sizes="(width >= 64rem) 55vw, 34rem"
+          transparent
+        />
+      </div>
+      <div class="bird-band_text">
+        <Heading id="bird-title" variant="h1">
+          The bird that <em>walks</em>
+        </Heading>
+        <p>
+          The secretary bird can fly, but it explores on foot. Often there are
+          two, covering the same ground together.
+        </p>
+        <dl class="bird-band_facts">
+          <div>
+            <dt class="text-style-h2">20 km</dt>
+            <dd class="text-style-small">or more on foot, in a day</dd>
+          </div>
+          <div>
+            <dt class="text-style-h2">Two</dt>
+            <dd class="text-style-small">
+              often together, on the same ground
+            </dd>
+          </div>
+        </dl>
+        <p class="bird-band_quote text-style-h5">
+          That's how we like to travel: close to the land, in no hurry, with
+          someone beside you.
+        </p>
+        <p class="text-style-small">
+          In isiXhosa it's called <i lang="xh">inxhanxhosi</i>.
+        </p>
+      </div>
+    </div>
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .bird-band_wrap {
+      overflow: clip;
+    }
+
+    .bird-band_layout {
+      display: grid;
+      gap: clamp(2rem, 5vw, 6rem);
+      align-items: end;
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      }
+    }
+
+    .bird-band_photo {
+      order: 1;
+      max-width: 34rem;
+      margin-inline-start: calc(var(--site-margin) * -1);
+      @media (width >= 64rem) {
+        order: 0;
+        max-width: none;
+        margin-inline-start: calc(
+          var(--site-margin) * -1 -
+            max(0rem, (100vw - var(--max-width-main)) / 2 - var(--site-margin))
+        );
+      }
+    }
+
+    .bird-band_text {
+      display: flex;
+      flex-direction: column;
+      align-self: center;
+      gap: var(--space-4);
+      max-width: 32rem;
+      padding-top: var(--section-space-medium);
+      color: var(--text-2);
+      @media (width >= 64rem) {
+        padding-bottom: var(--section-space-medium);
+      }
+    }
+
+    .bird-band_facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-block: var(--space-3);
+      padding-block: var(--space-5);
+      border-block: var(--border-width) solid var(--border);
+      & dt {
+        color: var(--accent);
+      }
+      & dd {
+        margin-top: var(--space-1);
+      }
+    }
+
+    .bird-band_quote {
+      font-style: italic;
+      line-height: var(--line-height-large);
+      color: var(--text);
+    }
+  }
+</style>

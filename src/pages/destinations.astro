@@ -1,0 +1,119 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Button from "@/components/Button.astro";
+import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
+import JumpLinks from "@/components/content/JumpLinks.astro";
+import WhenToGo from "@/components/content/WhenToGo.astro";
+import Img from "@/components/media/Img.astro";
+import HeroMain from "@/components/section/HeroMain.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { DESTINATIONS } from "@/data/destinations.ts";
+import { photo } from "@/utils/photo.ts";
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "Destinations" }];
+const themes = ["theme-brand", "theme-dark", undefined];
+---
+
+<BaseLayout
+  title="Destinations in South Africa · When to go and where | NtuVela Travel and Tours"
+  description="Cape Town, the Winelands, the Garden Route, the Wild Coast, Kruger, the Drakensberg and Soweto: where to go in South Africa and when, planned around you."
+  shareImage={photo("camps-bay-dusk")}
+  crumbs={crumbs}
+  schema={{
+    "@type": "TouristDestination",
+    name: "South Africa",
+    includesAttraction: DESTINATIONS.map(({ name }) => ({
+      "@type": "TouristDestination",
+      name,
+    })),
+  }}
+  navOver
+>
+  <!-- Hero -->
+  <HeroMain
+    heading={["Destinations in <em>South Africa</em>"]}
+    text="The places we know best, and when to go."
+    image={photo("camps-bay-dusk")}
+    imageAlt="The Twelve Apostles above Camps Bay at dusk"
+  />
+  <Breadcrumbs crumbs={crumbs} />
+  <JumpLinks
+    label="Destinations"
+    links={DESTINATIONS.map(({ id, shortName }) => ({
+      href: `#${id}`,
+      label: shortName,
+    }))}
+  />
+
+  <!-- Places -->
+  <Section
+    theme="white"
+    paddingTop="small"
+    gap="large"
+    aria-label="Places in South Africa"
+  >
+    {
+      DESTINATIONS.map((place, i) => (
+        <ContentWrapper
+          variant="contain"
+          class={themes[i % themes.length]}
+          reverse={i % 2 === 0}
+          id={place.id}
+        >
+          <Heading variant="h3">{place.name}</Heading>
+          <Paragraph class="margin-top-3">{place.text}</Paragraph>
+          <WhenToGo text={place.whenToGo} />
+          <p>
+            <Button
+              variant="text"
+              href={`/create-my-journey?place=${place.id}`}
+            >
+              {place.addLabel}
+            </Button>
+          </p>
+          <Img
+            slot="column2"
+            src={photo(place.photo)}
+            alt={place.photoAlt}
+            position={place.photoPosition}
+          />
+        </ContentWrapper>
+      ))
+    }
+  </Section>
+
+  <!-- Beyond South Africa -->
+  <Section theme="dark" aria-labelledby="beyond-title">
+    <ContentWrapper variant="heading">
+      <Heading id="beyond-title" variant="h1">
+        Beyond <em>South Africa</em>
+      </Heading>
+      <Paragraph slot="column2" variant="large">
+        NtuVela's long-term home is the whole continent. We'll add selected
+        African destinations only once we know them as well as we know our own
+        country, so that every guest gets the same care wherever they travel.{" "}
+        <span class="review-note">[confirm which destinations and when]</span>
+      </Paragraph>
+    </ContentWrapper>
+  </Section>
+
+  <!-- Create My Journey -->
+  <Section theme="sand" aria-labelledby="close-title">
+    <ContentWrapper variant="contain" class="theme-dark">
+      <Heading id="close-title" maxWidth={14}>
+        Which places are <em>calling you?</em>
+      </Heading>
+      <Paragraph class="margin-top-3 color-faded" maxWidth={48}>
+        Pick a few, or let us suggest the right mix for your time and season.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href="/create-my-journey">Create My Journey</Button>
+      </ButtonWrapper>
+      <Img slot="column2" src={photo("table-mountain-light")} />
+    </ContentWrapper>
+  </Section>
+</BaseLayout>

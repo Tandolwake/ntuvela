@@ -1,0 +1,59 @@
+---
+import Print from "@/components/media/Print.astro";
+import { VALUES } from "@/data/values.ts";
+import { photo } from "@/utils/photo.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+const lean = [-2, 1.5, -1];
+---
+
+{render && (
+  <ul class="value-prints_wrap" role="list">
+    {VALUES.map((value, i) => (
+      <li class="value-prints_item">
+        <Print
+          image={photo(value.photo)}
+          imageAlt={value.alt}
+          heading={value.title}
+          headingTag="h3"
+          text={value.text}
+          tilt={lean[i % 3]}
+          sizes="(width >= 64rem) 30vw, 45vw"
+        />
+      </li>
+    ))}
+  </ul>
+)}
+
+<style is:global>
+  @layer components {
+    .value-prints_wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2.75rem, 5vw, 5rem) clamp(1rem, 3.5vw, 3.5rem);
+      align-items: start;
+      padding-top: var(--space-3);
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .value-prints_item {
+      @media (width < 64rem) {
+        &:nth-child(even) {
+          translate: 0 1.25rem;
+        }
+      }
+      @media (width >= 64rem) {
+        &:nth-child(3n + 2) {
+          translate: 0 clamp(1.5rem, 3vw, 3rem);
+        }
+      }
+    }
+  }
+</style>

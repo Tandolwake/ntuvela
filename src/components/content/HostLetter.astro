@@ -1,0 +1,85 @@
+---
+import Heading from "@/components/typography/Heading.astro";
+import Img from "@/components/media/Img.astro";
+import tape from "@/assets/img/tape.png";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Element ID for the heading, so a section can point to it. */
+  headingId?: string;
+}
+
+const { render = true, headingId } = Astro.props;
+---
+
+{render && (
+  <div class="host-letter_wrap theme-light">
+    <Img
+      class="host-letter_tape"
+      src={tape}
+      width={192}
+      variant="densities"
+      transparent
+    />
+    <Heading id={headingId} variant="h3">
+      Andy and Libalele, <em>your hosts</em>
+    </Heading>
+    <p class="review-note">
+      Draft in their voice: Andy and Libalele to rewrite in their own words.
+      Portraits are stock placeholders until theirs are taken.
+    </p>
+    <p>
+      Andy lives in Cape Town and Libalele in the Eastern Cape. We started
+      NtuVela for visitors who had seen the sights but never felt the place.
+    </p>
+    <p>When you write, one of us replies, and stays with you until you're home.</p>
+    <p class="host-letter_sign text-style-h5">
+      Andy &amp; Libalele
+      <small class="text-style-small">Founders, NtuVela</small>
+    </p>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .host-letter_wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      width: 100%;
+      padding: clamp(2.25rem, 4vw, 3.5rem);
+      background-color: var(--background-card);
+      box-shadow: 0 1.875rem 3.75rem -1.375rem rgb(38 38 38 / 20%);
+      color: var(--text-2);
+      @media (width >= 64rem) {
+        rotate: 0.6deg;
+      }
+    }
+
+    .host-letter_wrap > .host-letter_tape {
+      position: absolute;
+      top: -1.35rem;
+      left: 50%;
+      width: 6.5rem;
+      height: 3rem;
+      translate: -50% 0;
+      rotate: 2deg;
+      opacity: 0.92;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .host-letter_sign {
+      margin-top: var(--space-2);
+      font-style: italic;
+      color: var(--heading);
+      & > small {
+        display: block;
+        font-style: normal;
+        color: var(--text-2);
+      }
+    }
+  }
+</style>

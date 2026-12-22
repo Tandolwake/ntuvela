@@ -1,0 +1,1 @@
+@layer components{.line-list_wrap{width:100%}.line-list_item{border-top:var(--border-width) solid var(--border);padding-block:.95rem;line-height:1.55}.line-list_item:last-child{border-bottom:var(--border-width) solid var(--border)}}

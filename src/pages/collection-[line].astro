@@ -1,0 +1,109 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Button from "@/components/Button.astro";
+import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
+import CollectionRail from "@/components/content/CollectionRail.astro";
+import LineList from "@/components/content/LineList.astro";
+import PhotoWall from "@/components/content/PhotoWall.astro";
+import Img from "@/components/media/Img.astro";
+import HeroMain from "@/components/section/HeroMain.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { COLLECTION, type CollectionLine } from "@/data/collection.ts";
+import { photo } from "@/utils/photo.ts";
+import { ORG_REF } from "@/utils/seo.ts";
+
+export const getStaticPaths = (() =>
+  COLLECTION.map((line) => ({
+    params: { line: line.line },
+    props: line,
+  }))) satisfies GetStaticPaths;
+
+type Props = CollectionLine;
+
+const { line, name, title, description, tagline, ...page } = Astro.props;
+const fullName = `NtuVela ${name}`;
+const article = /^[aeiou]/i.test(name) ? "an" : "a";
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "The NtuVela Collection", href: "/#collection" },
+  { label: fullName },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  shareImage={photo(page.photo)}
+  crumbs={crumbs}
+  schema={{
+    "@type": "TouristTrip",
+    name: fullName,
+    description: tagline,
+    provider: ORG_REF,
+  }}
+  navOver
+>
+  <!-- Hero -->
+  <HeroMain
+    heading={[`NtuVela <em>${name}</em>`]}
+    text={tagline}
+    image={photo(page.photo)}
+    imageAlt={page.photoAlt}
+  >
+    <Button variant="link" href="#story">See the journey</Button>
+  </HeroMain>
+  <Breadcrumbs crumbs={crumbs} />
+
+  <!-- The journey in prints -->
+  <Section
+    theme="white"
+    id="story"
+    paddingTop="small"
+    aria-labelledby="story-title"
+  >
+    <Heading id="story-title" maxWidth={16}>
+      How {article} {name} journey <em>feels</em>
+    </Heading>
+    <PhotoWall prints={page.prints} />
+  </Section>
+
+  <!-- Good to know -->
+  <Section theme="sand" aria-labelledby="know-title">
+    <ContentWrapper variant="columns" column1Class="align-self-start">
+      <Heading id="know-title">Good to know</Heading>
+      <Paragraph class="margin-top-4" variant="large" maxWidth={44}>
+        {page.guests}
+      </Paragraph>
+      <LineList slot="column2" items={page.goodToKnow} />
+    </ContentWrapper>
+  </Section>
+
+  <!-- More of the Collection -->
+  <Section theme="light" aria-labelledby="more-title">
+    <Heading id="more-title">More of the <em>Collection</em></Heading>
+    <CollectionRail except={line} />
+  </Section>
+
+  <!-- Create a journey -->
+  <Section theme="white" aria-labelledby="close-title">
+    <ContentWrapper variant="contain" class="theme-dark">
+      <Heading id="close-title" maxWidth={14}>
+        What would your {name} journey <em>look like?</em>
+      </Heading>
+      <Paragraph class="margin-top-3 color-faded" maxWidth={48}>
+        Tell us who's coming and roughly when.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href={`/create-my-journey?interest=${line}`}>
+          Create {article} {name} journey
+        </Button>
+      </ButtonWrapper>
+      <Img slot="column2" src={photo(page.closingPhoto)} />
+    </ContentWrapper>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,156 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Button from "@/components/Button.astro";
+import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
+import HostLetter from "@/components/content/HostLetter.astro";
+import PrintPair from "@/components/content/PrintPair.astro";
+import Purpose from "@/components/content/Purpose.astro";
+import ValuePrints from "@/components/content/ValuePrints.astro";
+import Img from "@/components/media/Img.astro";
+import BirdBand from "@/components/section/BirdBand.astro";
+import HeroMain from "@/components/section/HeroMain.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { photo } from "@/utils/photo.ts";
+import { ORG_REF } from "@/utils/seo.ts";
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
+---
+
+<BaseLayout
+  title="Our Story · The meaning of NtuVela"
+  description="NtuVela means a person, emerging. Meet Andy and Libalele and the values behind personalised travel in South Africa, designed around each guest."
+  shareImage={photo("coast-lookout")}
+  crumbs={crumbs}
+  schema={{ "@type": "AboutPage", name: "Our Story", about: ORG_REF }}
+  navOver
+>
+  <!-- Hero -->
+  <HeroMain
+    heading={["The <em>human touch</em> in travel"]}
+    text="Born in Africa, built on one belief: great travel starts with the person."
+    image={photo("coast-lookout")}
+    imageAlt="A walker looking out over the coast from a mountain path"
+  />
+  <Breadcrumbs crumbs={crumbs} />
+
+  <!-- The name -->
+  <Section theme="white" paddingTop="small" aria-labelledby="name-title">
+    <ContentWrapper variant="columns">
+      <Heading id="name-title" variant="display">
+        <em>Ntu</em>, a person.<br />
+        <em>Vela</em>, to emerge.
+      </Heading>
+      <Paragraph class="margin-top-5" variant="large" maxWidth={44}>
+        Together they say what we do: put you at the centre of every journey.{" "}
+        <span class="review-note">[Libalele to confirm language notes]</span>
+      </Paragraph>
+      <PrintPair
+        slot="column2"
+        prints={[
+          {
+            image: photo("care-walkway"),
+            imageAlt: "A traveller walking a wooden boardwalk above the sea",
+            heading: "<em>Ntu</em>",
+            text: "a person",
+          },
+          {
+            image: photo("coast-sunrise"),
+            imageAlt: "The sun rising over a rocky coastline",
+            heading: "<em>Vela</em>",
+            text: "to emerge",
+          },
+        ]}
+      />
+    </ContentWrapper>
+  </Section>
+
+  <!-- The secretary bird -->
+  <BirdBand />
+
+  <!-- Why we exist -->
+  <Section theme="sand" aria-labelledby="purpose-title">
+    <Purpose
+      headingId="purpose-title"
+      heading="Why we exist"
+      text="To make every traveller feel <em>seen</em>, <em>valued</em> and <em>connected</em> to the places they explore."
+      prints={[
+        {
+          image: photo("friends-toast"),
+          imageAlt: "Friends raising their glasses together at dinner",
+        },
+        {
+          image: photo("table-cheers"),
+          imageAlt: "A family sharing food and a toast at a sunny table",
+        },
+      ]}
+    />
+  </Section>
+
+  <!-- No two journeys alike -->
+  <Section theme="light" aria-labelledby="belief-title">
+    <ContentWrapper variant="contain" class="theme-brand" reverse>
+      <Heading id="belief-title" variant="h3">No two journeys alike</Heading>
+      <Paragraph class="margin-top-3">
+        We listen first, then plan around your interests, your pace and your
+        reasons for coming. From the first message to your flight home, one
+        person looks after you.
+      </Paragraph>
+      <Img
+        slot="column2"
+        src={photo("garden-house")}
+        alt="A white house in a garden of aloes and succulents"
+      />
+    </ContentWrapper>
+  </Section>
+
+  <!-- What we value -->
+  <Section theme="white" aria-labelledby="values-title">
+    <ContentWrapper centered>
+      <Heading id="values-title" variant="h1">What we <em>value</em></Heading>
+    </ContentWrapper>
+    <ValuePrints />
+  </Section>
+
+  <!-- Your hosts -->
+  <Section theme="sand" id="hosts" aria-labelledby="hosts-title">
+    <ContentWrapper variant="columns">
+      <PrintPair
+        prints={[
+          {
+            image: photo("host-andy"),
+            imageAlt: "Andy, co-founder of NtuVela",
+            heading: "Andy",
+            text: "Cape Town",
+          },
+          {
+            image: photo("host-libalele"),
+            imageAlt: "Libalele, co-founder of NtuVela",
+            heading: "Libalele",
+            text: "Eastern Cape",
+          },
+        ]}
+      />
+      <HostLetter slot="column2" headingId="hosts-title" />
+    </ContentWrapper>
+  </Section>
+
+  <!-- Create My Journey -->
+  <Section theme="white" aria-labelledby="close-title">
+    <ContentWrapper variant="contain" class="theme-dark">
+      <Heading id="close-title" maxWidth={14}>
+        Every journey begins with <em>you.</em>
+      </Heading>
+      <Paragraph class="margin-top-3 color-faded" maxWidth={48}>
+        Tell us what you have in mind. We'll take care of the rest.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href="/create-my-journey">Create My Journey</Button>
+      </ButtonWrapper>
+      <Img slot="column2" src={photo("kogelberg-coast")} />
+    </ContentWrapper>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,84 @@
+---
+import Heading from "@/components/typography/Heading.astro";
+import Print from "@/components/media/Print.astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Element ID for the heading, so a section can point to it. */
+  headingId?: string;
+  /** Small heading. */
+  heading: string;
+  /** The statement itself. Supports inline markup. */
+  text: string;
+  /** One print on each side. */
+  prints: [
+    { image: ImageMetadata; imageAlt: string },
+    { image: ImageMetadata; imageAlt: string },
+  ];
+}
+
+const { render = true, headingId, heading, text, prints } = Astro.props;
+---
+
+{render && (
+  <div class="purpose_wrap">
+    <div class="purpose_text">
+      <Heading id={headingId} variant="h4">{heading}</Heading>
+      <p class="purpose_statement text-style-h2" set:html={text} />
+    </div>
+    {prints.map((print, i) => (
+      <div class="purpose_print">
+        <Print
+          {...print}
+          ratio="3 / 4"
+          tilt={i ? 3 : -4}
+          sizes="(width >= 64rem) 22vw, 45vw"
+        />
+      </div>
+    ))}
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .purpose_wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6) clamp(1.5rem, 4vw, 4.5rem);
+      align-items: center;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr);
+      }
+    }
+
+    .purpose_text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      grid-column: 1 / -1;
+      text-align: center;
+      @media (width >= 64rem) {
+        grid-area: 1 / 2;
+      }
+    }
+
+    .purpose_statement {
+      color: var(--heading);
+      & em {
+        color: var(--heading-accent);
+      }
+    }
+
+    .purpose_print {
+      @media (width >= 64rem) {
+        grid-row: 1;
+        align-self: end;
+        &:nth-child(2) {
+          align-self: start;
+          grid-column: 1;
+        }
+      }
+    }
+  }
+</style>
