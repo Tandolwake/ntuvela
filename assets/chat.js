@@ -186,6 +186,8 @@
   }
 
   launch.addEventListener('click', () => toggle(panel.hidden));
+  // anything on a page marked data-chat-open opens the chat too (the FAQ intro uses it)
+  doc.querySelectorAll('[data-chat-open]').forEach(n => n.addEventListener('click', () => toggle(true)));
   form.addEventListener('submit', e => { e.preventDefault(); const q = input.value; if (!q.trim() || busy) return; input.value = ''; grow(); question(q); });
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
   const grow = () => {
