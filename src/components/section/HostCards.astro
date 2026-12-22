@@ -65,6 +65,7 @@ const titleId = `${id}-title`;
           <div
             class:list={["host-cards_card", i === 0 && "current"]}
             id={`${id}-card-${i}`}
+            data-layer
           >
             <div class="host-cards_photo">
               <div class="host-cards_zoom">
@@ -73,6 +74,7 @@ const titleId = `${id}-title`;
                   variant="constrained"
                   sizes="(width >= 64rem) 50vw, 100vw"
                   fill
+                  data-water
                 />
               </div>
             </div>

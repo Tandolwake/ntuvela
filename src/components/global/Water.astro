@@ -11,8 +11,9 @@ const { render = true } = Astro.props;
 
 <script>
   /* Photos marked `data-water` behave like still water: the pointer leaves
-     rings that spread, bend the picture and settle. Nothing is drawn, and no
-     canvas exists, until a mouse first crosses the photo. */
+     soft rings that spread, bend the picture a little and settle. One canvas
+     serves the whole page and moves to whichever photo the mouse is on. In a
+     stack of photos, mark each layer `data-layer`: only `.current` has water. */
   const wanted =
     document.querySelector("[data-water-on]") &&
     matchMedia(
@@ -20,7 +21,7 @@ const { render = true } = Astro.props;
     ).matches;
 
   const GRID = 300;
-  const SETTLED = 5000;
+  const SETTLED = 4000;
 
   const VERTEX = `#version 300 es
     in vec2 corner;
@@ -49,7 +50,7 @@ const { render = true } = Astro.props;
         texture(water, at + vec2(0.0, cell.y)).r +
         texture(water, at - vec2(0.0, cell.y)).r
       ) * 0.25;
-      state.g = (state.g + (around - state.r) * 1.6) * 0.982;
+      state.g = (state.g + (around - state.r) * 1.6) * 0.975;
       state.r = (state.r + state.g) * 0.995;
       float away = length((at - drop) * vec2(aspect, 1.0)) / radius;
       state.r += force * exp(-away * away * 4.0);
@@ -62,6 +63,7 @@ const { render = true } = Astro.props;
     uniform sampler2D picture;
     uniform vec2 cell;
     uniform vec2 crop;
+    uniform float bend;
     in vec2 at;
     out vec4 color;
     void main() {
@@ -71,14 +73,15 @@ const { render = true } = Astro.props;
         texture(water, at + vec2(0.0, cell.y)).r -
           texture(water, at - vec2(0.0, cell.y)).r
       );
-      vec2 seen = (at - 0.5) * crop + 0.5 - slope * 0.9;
+      vec2 seen = (at - 0.5 - slope * bend) * crop + 0.5;
       vec3 light = texture(picture, vec2(seen.x, 1.0 - seen.y)).rgb;
-      float shine = clamp(dot(slope, vec2(-0.7, 0.7)) * 7.0, -0.14, 0.26);
+      float shine = clamp(dot(slope, vec2(-0.7, 0.7)) * 5.0, -0.06, 0.1);
       color = vec4(light + shine, 1.0);
     }`;
 
   class Water {
-    canvas = document.createElement("canvas");
+    photo?: HTMLImageElement;
+    private canvas = document.createElement("canvas");
     private gl: WebGL2RenderingContext;
     private step: WebGLProgram;
     private draw: WebGLProgram;
@@ -90,11 +93,9 @@ const { render = true } = Astro.props;
     private frame = 0;
     private before = 0;
     private owed = 0;
+    private resized = new ResizeObserver(() => this.fit());
 
-    constructor(
-      private photo: HTMLImageElement,
-      picture: ImageBitmap,
-    ) {
+    constructor() {
       const gl = this.canvas.getContext("webgl2", { alpha: false });
       if (!gl || !gl.getExtension("EXT_color_buffer_float"))
         throw new Error("No water here");
@@ -114,6 +115,17 @@ const { render = true } = Astro.props;
       gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       gl.activeTexture(gl.TEXTURE1);
       this.texture();
+      gl.activeTexture(gl.TEXTURE0);
+    }
+
+    /** Moves the water, still again, onto another photo. */
+    cover(photo: HTMLImageElement, picture: ImageBitmap) {
+      const { gl, canvas } = this;
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+      this.drops = [];
+      canvas.classList.remove("moving");
+      gl.activeTexture(gl.TEXTURE1);
       gl.texImage2D(
         gl.TEXTURE_2D,
         0,
@@ -123,9 +135,11 @@ const { render = true } = Astro.props;
         picture,
       );
       gl.activeTexture(gl.TEXTURE0);
+      if (this.photo) this.resized.unobserve(this.photo);
+      this.photo = photo;
       this.fit();
-      photo.after(this.canvas);
-      new ResizeObserver(() => this.fit()).observe(photo);
+      photo.after(canvas);
+      this.resized.observe(photo);
     }
 
     private program(source: string) {
@@ -161,6 +175,7 @@ const { render = true } = Astro.props;
     /** Matches the canvas and the grid to the photo's box. */
     private fit() {
       const { gl, canvas, photo } = this;
+      if (!photo) return;
       const width = photo.offsetWidth;
       const height = photo.offsetHeight;
       if (!width || !height) return;
@@ -245,7 +260,7 @@ const { render = true } = Astro.props;
         this.owed -= 1;
       }
       const [pool] = this.pools;
-      if (pool) {
+      if (pool && photo) {
         const box = canvas.width / canvas.height;
         const own = photo.naturalWidth / photo.naturalHeight;
         const set = (name: string) => gl.getUniformLocation(draw, name);
@@ -255,6 +270,8 @@ const { render = true } = Astro.props;
         gl.bindTexture(gl.TEXTURE_2D, pool.texture);
         gl.uniform1i(set("picture"), 1);
         gl.uniform2f(set("cell"), 1 / this.wide, 1 / this.tall);
+        /* The same small bend, in pixels, however large the photo. */
+        gl.uniform1f(set("bend"), Math.min(0.7, 1200 / photo.offsetWidth));
         gl.uniform2f(
           set("crop"),
           Math.min(1, box / own),
@@ -270,54 +287,68 @@ const { render = true } = Astro.props;
   }
 
   if (wanted) {
-    const ponds = [
+    const photos = [
       ...document.querySelectorAll<HTMLImageElement>("img[data-water]"),
-    ].map((photo) => ({
-      photo,
-      water: undefined as Water | undefined,
-      asked: false,
-      inside: false,
-      x: 0,
-      y: 0,
-    }));
+    ];
+    let water: Water | undefined;
+    let wetting: HTMLImageElement | undefined;
+    let dry = false;
+    let inside = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    const wet = async (photo: HTMLImageElement) => {
+      wetting = photo;
+      try {
+        const picture = await createImageBitmap(photo);
+        if (wetting === photo) {
+          water ??= new Water();
+          water.cover(photo, picture);
+        }
+        picture.close();
+      } catch {
+        /* No water on this browser: the photos stay as they are. */
+        dry = true;
+      }
+    };
 
     /* Followed on the page, not the photo, so words on top don't block it. */
     addEventListener(
       "pointermove",
-      (event) => {
-        for (const pond of ponds) {
-          const { photo } = pond;
-          const box = photo.getBoundingClientRect();
-          const x = (event.clientX - box.left) / box.width;
-          const y = (event.clientY - box.top) / box.height;
-          const over = x >= 0 && x <= 1 && y >= 0 && y <= 1;
-          if (!over || !photo.naturalWidth) {
-            pond.inside = false;
-            continue;
-          }
-          if (!pond.asked) {
-            pond.asked = true;
-            createImageBitmap(photo)
-              .then((picture) => {
-                pond.water = new Water(photo, picture);
-              })
-              .catch(() => {
-                /* No water on this browser: the photo stays as it is. */
-              });
-          }
-          const moved = Math.hypot(
-            (x - pond.x) * box.width,
-            (y - pond.y) * box.height,
+      ({ clientX, clientY }) => {
+        if (dry) return;
+        const photo = photos.find((each) => {
+          const { left, right, top, bottom } = each.getBoundingClientRect();
+          return (
+            clientX >= left &&
+            clientX <= right &&
+            clientY >= top &&
+            clientY <= bottom &&
+            each.naturalWidth > 0 &&
+            !each.closest("[data-layer]:not(.current)")
           );
-          if (pond.inside && moved < 14) continue;
-          if (pond.water) {
-            if (pond.inside) pond.water.drop(x, y, 0.045, 0.09);
-            else pond.water.drop(x, y, 0.06, 0.3);
-            pond.inside = true;
-          }
-          pond.x = x;
-          pond.y = y;
+        });
+        if (photo !== wetting) inside = false;
+        if (!photo) {
+          wetting = undefined;
+          return;
         }
+        if (photo !== water?.photo) {
+          if (photo !== wetting) void wet(photo);
+          return;
+        }
+        wetting = photo;
+        if (inside && Math.hypot(clientX - lastX, clientY - lastY) < 22) return;
+        const box = photo.getBoundingClientRect();
+        water.drop(
+          (clientX - box.left) / box.width,
+          (clientY - box.top) / box.height,
+          0.075,
+          inside ? 0.09 : 0.18,
+        );
+        inside = true;
+        lastX = clientX;
+        lastY = clientY;
       },
       { passive: true },
     );

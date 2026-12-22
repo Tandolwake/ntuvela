@@ -30,7 +30,10 @@ const titleId = `${id}-title`;
       <div class="collection-scroll_stage">
         <ol class="collection-scroll_list">
           {COLLECTION.map((line, i) => (
-            <li class:list={["collection-scroll_item", i === 0 && "current"]}>
+            <li
+              class:list={["collection-scroll_item", i === 0 && "current"]}
+              data-layer
+            >
               <div class="collection-scroll_photo">
                 <div class="collection-scroll_zoom">
                   <Img
@@ -39,6 +42,7 @@ const titleId = `${id}-title`;
                     sizes="100vw"
                     loading={i === 0 ? "eager" : "lazy"}
                     fill
+                    data-water
                   />
                 </div>
               </div>
