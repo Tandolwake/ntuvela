@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#203D32">
 <meta name="format-detection" content="telephone=no">
 <script>/* page transition: cover on arrival if we came from another NtuVela page */try{if(sessionStorage.getItem('nv-pt')){sessionStorage.removeItem('nv-pt');document.documentElement.classList.add('pt-in')}}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css?v=dafbdaca5b">
+<link rel="stylesheet" href="assets/site.css?v=8bb188edab">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TravelAgency", "@id": "https://ntuvela.com/#org", "name": "NtuVela Travel and Tours", "alternateName": "NtuVela", "url": "https://ntuvela.com/", "email": "bookings@ntuvela.com", "slogan": "The human touch in travel", "description": "Premium personalised travel in South Africa: journeys designed around each traveller, from safaris and the Winelands to heritage, wellness and educational travel.", "areaServed": {"@type": "Country", "name": "South Africa"}, "knowsLanguage": ["en"], "founder": [{"@type": "Person", "name": "Andy Mqoboli"}, {"@type": "Person", "name": "Libalele Mqoboli"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": "bookings@ntuvela.com", "availableLanguage": ["English"]}}, {"@type": "WebSite", "@id": "https://ntuvela.com/#website", "url": "https://ntuvela.com/", "name": "NtuVela Travel and Tours", "inLanguage": "en-ZA", "publisher": {"@id": "https://ntuvela.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ntuvela.com/"}, {"@type": "ListItem", "position": 2, "name": "Create My Journey", "item": "https://ntuvela.com/create-my-journey"}]}, {"@type": "ContactPage", "name": "Create My Journey"}]}</script>
 </head>
 <body class="inner">
@@ -63,7 +63,7 @@
 <nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Create My Journey</li></ol></nav>
 <section class="sec jf-sec t-white" aria-labelledby="cmj-title"><div class="wrap">
   <div class="jf-head"><h1 id="cmj-title">Create My <em>Journey</em></h1><p>Four short parts. Only your name and email are required, and nothing is owed until you're ready to book.</p></div>
-  <form id="journey-form" class="jf" action="#" method="post" novalidate>
+  <form id="journey-form" class="jf" data-recaptcha="" action="#" method="post" novalidate>
     <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
     <fieldset class="jf-part">
@@ -101,7 +101,7 @@
 
     <div class="jf-send">
       <button type="submit" class="btn btn-solid">Send to NtuVela</button>
-      <p class="fine">We reply personally <span class="confirm">within one working day</span>. We use your details only to plan your journey. <a href="privacy-policy.html">Privacy policy</a>.</p>
+      <p class="fine">We reply personally <span class="confirm">within one working day</span>. We use your details only to plan your journey. <a href="privacy-policy.html">Privacy policy</a>. This site is protected by reCAPTCHA, and Google's <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a> and <a href="https://policies.google.com/terms" rel="noopener">terms</a> apply.</p>
       <p class="jf-error" id="jf-error" role="alert" hidden>Sorry, that didn't send. Your answers are still here, so please try again, or email us at <a href="mailto:bookings@ntuvela.com">bookings@ntuvela.com</a>.</p>
     </div>
   </form>
@@ -130,7 +130,6 @@
   <div hidden class="marquee" aria-hidden="true"><div class="marquee-track"></div></div>
   <div hidden class="wordmark" aria-hidden="true"><span>NtuVela</span></div>
 </footer>
-<div class="captcha" aria-hidden="true">reCAPTCHA<br>badge</div>
 <script>
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -168,10 +167,15 @@ form.addEventListener('input',save);form.addEventListener('change',e=>{if(e.targ
 function valid(){let ok=true;form.querySelectorAll('[required]').forEach(el=>{const f=el.closest('.field');let good=el.value.trim()!=='';if(good&&el.type==='email')good=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());f.classList.toggle('invalid',!good);if(!good&&ok){ok=false;el.focus()}});return ok}
 form.addEventListener('input',e=>{const f=e.target.closest('.field.invalid');if(f&&e.target.value.trim()&&e.target.checkValidity())f.classList.remove('invalid')});
 const sendBtn=form.querySelector('[type=submit]'),sendErr=$('#jf-error');let sending=false;
+// reCAPTCHA v3: loads when someone starts on the form, and only if the form carries a site key
+const RK=form.dataset.recaptcha;let rc;
+const loadRc=()=>rc=rc||new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://www.google.com/recaptcha/api.js?render='+encodeURIComponent(RK);s.onload=()=>grecaptcha.ready(res);s.onerror=()=>{rc=null;rej(new Error('blocked'))};document.head.appendChild(s)});
+if(RK)form.addEventListener('focusin',()=>{loadRc().catch(()=>{})},{once:true});
+const token=()=>RK?Promise.race([loadRc().then(()=>grecaptcha.execute(RK,{action:'journey'})),new Promise(r=>setTimeout(()=>r(''),10000))]).catch(()=>''):'';
 form.addEventListener('submit',async e=>{e.preventDefault();if(sending||!valid())return;
   // functions/api/journey.js emails the enquiry to bookings@ through Resend. Thanks shows only once it has really been sent.
   const label=sendBtn.textContent;sending=true;sendBtn.setAttribute('aria-disabled','true');sendBtn.textContent='Sending';sendErr.hidden=true;let ok=false;
-  try{const r=await fetch('/api/journey',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data(),company_website:form.company_website.value})});ok=r.ok&&(await r.json()).ok===true}catch(x){}
+  try{const r=await fetch('/api/journey',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data(),company_website:form.company_website.value,recaptcha:await token()})});ok=r.ok&&(await r.json()).ok===true}catch(x){}
   sending=false;sendBtn.removeAttribute('aria-disabled');sendBtn.textContent=label;
   if(!ok){sendErr.hidden=false;return}
   form.hidden=true;$('.jf-talk').hidden=true;const th=$('#thanks');th.hidden=false;th.focus();scrollTo({top:th.getBoundingClientRect().top+scrollY-140});try{localStorage.removeItem(KEY)}catch(e){}});
