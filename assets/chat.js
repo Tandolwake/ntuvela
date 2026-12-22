@@ -165,7 +165,12 @@
   launch.addEventListener('click', () => toggle(panel.hidden));
   form.addEventListener('submit', e => { e.preventDefault(); const q = input.value; if (!q.trim() || busy) return; input.value = ''; grow(); question(q); });
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
-  const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; };
+  const grow = () => {
+    input.style.height = 'auto';
+    const need = input.scrollHeight + 2; // 2px of border
+    input.style.height = Math.min(need, 120) + 'px';
+    input.style.overflowY = need > 120 ? 'auto' : 'hidden';
+  };
   input.addEventListener('input', grow);
   panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggle(false); } });
 
