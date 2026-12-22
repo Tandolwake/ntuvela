@@ -1,5 +1,5 @@
 // Emails a chat to bookings@ so the team can press reply. Off until RESEND_API_KEY is set in Cloudflare.
-import { cleanTurns, json, limiter, readJson, sameOrigin } from '../_chat/http.js';
+import { cleanTurns, human, json, limiter, readJson, sameOrigin } from '../_chat/http.js';
 
 const allowed = limiter(3, 600_000);
 const oneLine = (v, max) => (typeof v === 'string' ? v.replace(/[\s\p{Cc}]+/gu, ' ').trim().slice(0, max) : '');
@@ -15,6 +15,9 @@ export async function onRequestPost({ request, env }) {
     return json({ sent: false, error: 'bad request' }, 400);
   }
   if (!allowed(request)) return json({ sent: false, error: 'slow down' }, 429);
+  if (env.RECAPTCHA_SECRET_KEY && !(await human(env.RECAPTCHA_SECRET_KEY, body.recaptcha, new URL(request.url).hostname, 'chat'))) {
+    return json({ sent: false, error: 'captcha' }, 403);
+  }
 
   const text = `${name} (${email}) asked something the website chat couldn't answer.\nPress reply to write back to them.\n\n` +
     turns.map(t => `${t.from === 'visitor' ? name : 'Website assistant'}:\n${t.text}`).join('\n\n') + '\n';

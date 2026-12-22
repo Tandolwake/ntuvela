@@ -30,3 +30,22 @@ export function limiter(max, windowMs) {
     return ++e.n <= max;
   };
 }
+
+const MIN_SCORE = 0.3; // reCAPTCHA v3: 0 is surely a bot, 1 surely a person. Same as the Create My Journey form.
+
+/** Checks a reCAPTCHA token. If Google can't be reached the message goes through, so a guest is never lost to an outage. */
+export async function human(secret, token, hostname, action) {
+  if (typeof token !== 'string' || !token) return false;
+  let v;
+  try {
+    const r = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+      method: 'POST', body: new URLSearchParams({ secret, response: token }), signal: AbortSignal.timeout(8000)
+    });
+    if (!r.ok) throw new Error(`status ${r.status}`);
+    v = await r.json();
+  } catch (e) {
+    console.error('reCAPTCHA unreachable:', e && e.message);
+    return true;
+  }
+  return v.success === true && v.action === action && v.hostname === hostname && v.score >= MIN_SCORE;
+}

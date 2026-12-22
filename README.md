@@ -28,5 +28,5 @@ Homepage refresh (Dec 2026): photo hero with ivory panel, side-scroll Collection
 - **Cost:** Workers AI has a free daily allowance. On the Workers Free plan it stops when used up, and the chat then offers email. On a paid plan it would be billed instead.
 - **Hand-over:** `functions/api/handover.js` emails the chat to `CHAT_TO` through Resend once the secret `RESEND_API_KEY` is set in Cloudflare Pages and the `CHAT_FROM` domain is verified. Until then visitors get a ready-written email to send themselves.
 - `wrangler.jsonc` holds the bindings and plain settings, so they can't be edited in the dashboard. Never put secrets in it.
-- Before launch: put a server-side reCAPTCHA check on the hand-over together with the Create My Journey form.
+- The hand-over uses the same reCAPTCHA keys as the Create My Journey form, with the action name `chat`. The site key is at the top of `assets/chat.js`.
 - Tests: `node --test tests/*.test.mjs`

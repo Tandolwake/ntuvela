@@ -81,3 +81,17 @@ test('hand-over: never says sent unless Resend accepted it', async () => {
     assert.equal((await (await post(hand, good, env)).json()).sent, false);
   } finally { globalThis.fetch = real; }
 });
+test('hand-over: reCAPTCHA is checked for this form and this site', async () => {
+  const real = globalThis.fetch; let google, sent = 0;
+  const env = { RESEND_API_KEY: 'k', RECAPTCHA_SECRET_KEY: 's', CHAT_TO: 'a@b.co', CHAT_FROM: 'x' };
+  const ok = { success: true, action: 'chat', hostname: 'ntuvela.com', score: .9 };
+  try {
+    globalThis.fetch = async u => { if (String(u).includes('siteverify')) return google(); sent++; return new Response('{}'); };
+    const go = async (v, recaptcha = 't') => { google = typeof v === 'function' ? v : () => Response.json(v); return (await post(hand, { ...good, recaptcha }, env)).status; };
+    assert.equal(await go(ok, undefined), 200);
+    for (const bad of [{ ...ok, success: false }, { ...ok, action: 'journey' }, { ...ok, hostname: 'evil.example' }, { ...ok, score: .1 }]) assert.equal(await go(bad), 403);
+    assert.equal(await go(ok, ''), 403);
+    assert.equal(sent, 1);
+    assert.equal(await go(() => { throw new Error('down'); }), 200);
+  } finally { globalThis.fetch = real; }
+});

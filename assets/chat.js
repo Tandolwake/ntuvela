@@ -3,6 +3,7 @@
 (() => {
   'use strict';
   const TEAM = 'bookings@ntuvela.com', KEY = 'nv-chat', MAX = 400;
+  const RECAPTCHA = '6LcvZU4uAAAAAE9JNhcTwjgj2OMaZleHpHLpOBG6'; // public site key, the same as the Create My Journey form
   const doc = document, root = doc.documentElement;
   if (doc.getElementById('nv-chat') || !window.fetch) return;
 
@@ -103,6 +104,21 @@
       el('p', { class: 'nvch-small', text: 'Or write to ' + TEAM + '. Nothing is sent until you send it.' }));
   }
 
+  /* Google's spam check loads only when someone starts filling in the hand-over form */
+  let captcha = null;
+  const loadCaptcha = () => captcha = captcha || new Promise((ok, no) => {
+    root.classList.add('nvch-badge');
+    if (window.grecaptcha && window.grecaptcha.execute) { window.grecaptcha.ready(ok); return; }
+    const s = el('script', { src: 'https://www.google.com/recaptcha/api.js?render=' + RECAPTCHA });
+    s.onload = () => window.grecaptcha.ready(ok);
+    s.onerror = () => { captcha = null; no(new Error('blocked')); };
+    doc.head.append(s);
+  });
+  const token = () => Promise.race([
+    loadCaptcha().then(() => window.grecaptcha.execute(RECAPTCHA, { action: 'chat' })),
+    new Promise(r => setTimeout(r, 10000, ''))
+  ]).catch(() => '');
+
   function handover(text) {
     log.querySelectorAll('.nvch-card').forEach(n => n.remove());
     if (text) say({ from: 'assistant', text });
@@ -115,10 +131,13 @@
     const email = el('input', { id: 'nvch-email', type: 'email', autocomplete: 'email', maxlength: '254', required: true });
     const trap = el('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', class: 'nvch-trap', 'aria-hidden': 'true' });
     const go = el('button', { type: 'submit', class: 'nvch-btn', text: 'Send this chat' });
+    const out = (href, text) => el('a', { href, target: '_blank', rel: 'noopener', text });
     const card = el('form', { class: 'nvch-card' },
       el('p', { text: 'We\'ll email this chat to our team, and they\'ll reply to you by email.' }),
       el('label', { for: 'nvch-name', text: 'Your name' }), name,
-      el('label', { for: 'nvch-email', text: 'Your email' }), email, trap, go);
+      el('label', { for: 'nvch-email', text: 'Your email' }), email, trap, go,
+      el('p', { class: 'nvch-small' }, 'Protected by reCAPTCHA. Google\'s ', out('https://policies.google.com/privacy', 'privacy policy'), ' and ', out('https://policies.google.com/terms', 'terms'), ' apply.'));
+    card.addEventListener('focusin', () => { loadCaptcha().catch(() => {}); }, { once: true });
     card.addEventListener('submit', async e => {
       e.preventDefault();
       if (go.disabled) return;
@@ -126,7 +145,7 @@
       let sent = false;
       try {
         const res = await fetch('/api/handover', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: name.value, email: email.value, website: trap.value, transcript: transcript() }) });
+          body: JSON.stringify({ name: name.value, email: email.value, website: trap.value, recaptcha: await token(), transcript: transcript() }) });
         sent = res.ok && (await res.json()).sent === true;
       } catch (err) {}
       card.remove();
@@ -176,7 +195,7 @@
 
   doc.body.append(launch, panel);
   // the form page shows Google's reCAPTCHA badge in the same corner
-  if (doc.querySelector('.captcha, .grecaptcha-badge')) root.classList.add('nvch-badge');
+  if (doc.querySelector('.captcha, .grecaptcha-badge, [data-recaptcha]')) root.classList.add('nvch-badge');
   // still open after moving to another page, except on phones where it would cover the page
   if (chat.open) { if (matchMedia('(min-width:700px)').matches) toggle(true, false); else { chat.open = false; save(); } }
 })();
