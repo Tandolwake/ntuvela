@@ -2395,3 +2395,4 @@ html.pt-in.pt-reveal main{opacity:1;transform:none;transition:opacity 1s ease .3
   html.pt-out main,html.pt-in main,html.pt-in.pt-reveal main{transform:none;transition:opacity .3s ease}
   html.pt-out .pt-mark,html.pt-in.pt-reveal .pt-mark,html.pt-out .pt-line,html.pt-in.pt-reveal .pt-line{transition:none}
 }
+.jf-error{flex-basis:100%;margin:0;color:#9B2C1F;font-size:.95rem}.jf-error a{color:inherit}.jf-send [aria-disabled=true]{opacity:.6;cursor:progress}
