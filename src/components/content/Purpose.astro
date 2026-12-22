@@ -25,7 +25,7 @@ const { render = true, headingId, heading, text, prints } = Astro.props;
   <div class="purpose_wrap">
     <div class="purpose_text">
       <Heading id={headingId} variant="h4">{heading}</Heading>
-      <p class="purpose_statement text-style-h2" set:html={text} />
+      <p class="purpose_statement text-style-h3" set:html={text} />
     </div>
     {prints.map((print, i) => (
       <div class="purpose_print">

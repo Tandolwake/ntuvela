@@ -15,7 +15,7 @@ import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { HOSTED } from "@/data/hosts.ts";
-import { photo } from "@/utils/photo.ts";
+import { HALF, photo } from "@/utils/photo.ts";
 ---
 
 <BaseLayout
@@ -107,7 +107,7 @@ import { photo } from "@/utils/photo.ts";
       <ButtonWrapper>
         <Button href="/destinations" emphasis="secondary">Destinations</Button>
       </ButtonWrapper>
-      <Img slot="column2" src={photo("camps-bay-dusk")} />
+      <Img slot="column2" variant="constrained" sizes={HALF} src={photo("camps-bay-dusk")} />
     </ContentWrapper>
   </Section>
 
@@ -125,7 +125,7 @@ import { photo } from "@/utils/photo.ts";
       <ButtonWrapper>
         <Button href="/create-my-journey">Create My Journey</Button>
       </ButtonWrapper>
-      <Img slot="column2" src={photo("coast-sunrise")} />
+      <Img slot="column2" variant="constrained" sizes={HALF} src={photo("coast-sunrise")} />
     </ContentWrapper>
   </Section>
 

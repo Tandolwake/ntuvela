@@ -1,0 +1,40 @@
+---
+import { slotContent } from "@/utils/slots.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** `tiles` sets photo choices in columns, `chips` lets short ones flow. */
+  variant?: "tiles" | "chips";
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, variant = "tiles", class: className } = Astro.props;
+const content = await slotContent(Astro.slots);
+---
+
+{render && content && (
+  <div class:list={["tick-grid_wrap", variant, className]}>
+    <Fragment set:html={content} />
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .tick-grid_wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      &.chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+    }
+  }
+</style>

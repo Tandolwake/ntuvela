@@ -1,0 +1,272 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
+import TickGrid from "@/components/content/TickGrid.astro";
+import Choice from "@/components/form/Choice.astro";
+import EnquiryForm from "@/components/form/EnquiryForm.astro";
+import Fieldset from "@/components/form/Fieldset.astro";
+import Input from "@/components/form/Input.astro";
+import Select from "@/components/form/Select.astro";
+import Textarea from "@/components/form/Textarea.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { COLLECTION } from "@/data/collection.ts";
+import { FORM_PLACES } from "@/data/destinations.ts";
+import { EMAIL, WHATSAPP } from "@/data/site.ts";
+import { photo } from "@/utils/photo.ts";
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "Create My Journey" }];
+const nameError = "Please tell us your name.";
+const emailError = "Please enter an email address like name@example.com.";
+---
+
+<BaseLayout
+  title="Create My Journey · Plan a personalised trip to South Africa | NtuVela Travel and Tours"
+  description="Tick the experiences you'd love, from safari to wine country, or let us choose. We reply personally. Nothing is owed until you're ready to book."
+  shareImage={photo("game-drive")}
+  crumbs={crumbs}
+  schema={{ "@type": "ContactPage", name: "Create My Journey" }}
+>
+  <Breadcrumbs crumbs={crumbs} first />
+
+  <!-- Journey form -->
+  <Section theme="white" paddingTop="small" aria-labelledby="journey-title">
+    <ContentWrapper centered>
+      <Heading tag="h1" id="journey-title">Create My <em>Journey</em></Heading>
+      <Paragraph class="margin-top-3 color-faded" maxWidth={64}>
+        Four short parts. Only your name and email are required, and nothing is
+        owed until you're ready to book.
+      </Paragraph>
+    </ContentWrapper>
+    <EnquiryForm
+      kind="journey"
+      submitLabel="Send to NtuVela"
+      keeps="Your answers are"
+      saveAs="ntuvela-journey"
+    >
+      <Fieldset
+        step={1}
+        legend="What would you love to do?"
+        hint="Tick as many as you like. A bit of safari and a bit of luxury is a fine mix."
+      >
+        <TickGrid>
+          {
+            COLLECTION.map((line) => (
+              <Choice
+                variant="tile"
+                name="experience"
+                value={line.line}
+                label={line.name}
+                hint={line.formText}
+                image={photo(line.photo)}
+              />
+            ))
+          }
+          <Choice
+            variant="banner"
+            name="experience"
+            value="choose"
+            label="Choose for me"
+            hint="Not sure yet? Tell us a little about you below and we'll suggest the mix."
+            data-open
+          />
+        </TickGrid>
+      </Fieldset>
+
+      <Fieldset step={2} legend="Anywhere in particular?" optional>
+        <TickGrid variant="chips">
+          {
+            FORM_PLACES.map(({ value, label }) => (
+              <Choice variant="chip" name="place" value={value} label={label} />
+            ))
+          }
+          <Choice
+            variant="chip"
+            name="place"
+            value="suggest"
+            label="Suggest for me"
+            data-open
+          />
+        </TickGrid>
+        <Paragraph class="color-faded" variant="small">
+          There's plenty more across South Africa. Name it in your message, or
+          tick Suggest for me.
+        </Paragraph>
+      </Fieldset>
+
+      <Fieldset step={3} legend="Your trip">
+        <Fieldset variant="thirds" legendStyle="hidden" legend="Who and when">
+          <Select
+            id="who"
+            name="who"
+            label="Who's travelling"
+            placeholder="Choose"
+            options={[
+              "Just me",
+              "Two of us",
+              "Family",
+              "Friends",
+              "A group",
+              "A school or university",
+              "A company or team",
+            ]}
+          />
+          <Select
+            id="when"
+            name="when"
+            label="Roughly when"
+            placeholder="Choose"
+            options={[
+              "Within 3 months",
+              "In 3 to 6 months",
+              "Later than that",
+              "Not sure yet",
+            ]}
+          />
+          <Select
+            id="length"
+            name="length"
+            label="For how long"
+            placeholder="Choose"
+            options={[
+              "A long weekend",
+              "About a week",
+              "Two weeks",
+              "Longer",
+              "Not sure yet",
+            ]}
+          />
+        </Fieldset>
+        <div data-shown-for="A school or university|A company or team" hidden>
+          <Input
+            id="org"
+            name="organisation"
+            label="Name of your school, university or company"
+            autocomplete="organization"
+            optional
+          />
+        </div>
+        <Textarea
+          id="message"
+          name="message"
+          label="Anything else we should know?"
+          rows={4}
+          placeholder="A milestone, a place you've always wanted to see, how you like your days"
+          optional
+        />
+      </Fieldset>
+
+      <Fieldset step={4} legend="Where should we reply?" variant="columns">
+        <Input
+          id="name"
+          name="name"
+          label="Your name"
+          autocomplete="name"
+          error={nameError}
+          required
+        />
+        <Input
+          variant="email"
+          id="email"
+          name="email"
+          label="Email"
+          autocomplete="email"
+          error={emailError}
+          required
+        />
+        <Input
+          variant="phone"
+          id="phone"
+          name="phone"
+          label="WhatsApp or phone"
+          autocomplete="tel"
+          optional
+        />
+        <Input
+          id="country"
+          name="country"
+          label="Travelling from"
+          autocomplete="country-name"
+          optional
+        />
+      </Fieldset>
+
+      <Fragment slot="note">
+        We reply personally{" "}
+        <span class="review-mark">within one working day</span>. We use your
+        details only to plan your journey.
+      </Fragment>
+      <Fragment slot="thanks">
+        <Heading variant="h3">Thank you. <em>We've got it.</em></Heading>
+        <p>
+          We'll reply personally{" "}
+          <span class="review-mark">within one working day</span>, South African
+          time.
+        </p>
+        <p data-copy-note hidden>
+          A note from us is on its way to your inbox. If you don't see it, check
+          your spam folder.
+        </p>
+      </Fragment>
+    </EnquiryForm>
+  </Section>
+
+  <!-- Question form -->
+  <Section theme="sand" id="contact" aria-labelledby="question-title">
+    <ContentWrapper variant="columns" column1Class="align-self-start">
+      <Heading id="question-title">Just have a <em>question?</em></Heading>
+      <Paragraph class="margin-top-4" maxWidth={40}>
+        Ask us anything. A travel manager will reply personally{" "}
+        <span class="review-mark">within one working day</span>.
+      </Paragraph>
+      <Paragraph class="margin-top-3">
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
+        WhatsApp <a href={WHATSAPP.href} rel="noopener">{WHATSAPP.label}</a>
+      </Paragraph>
+      <EnquiryForm
+        slot="column2"
+        kind="question"
+        submitLabel="Send my question"
+        keeps="Your question is"
+      >
+        <Textarea
+          id="ask-message"
+          name="message"
+          label="Your question"
+          rows={4}
+          maxlength={5000}
+          error="Please write your question."
+          required
+        />
+        <Fieldset variant="columns" legendStyle="hidden" legend="Your details">
+          <Input
+            id="ask-name"
+            name="name"
+            label="Your name"
+            autocomplete="name"
+            maxlength={120}
+            error={nameError}
+            required
+          />
+          <Input
+            variant="email"
+            id="ask-email"
+            name="email"
+            label="Email"
+            autocomplete="email"
+            maxlength={254}
+            error={emailError}
+            required
+          />
+        </Fieldset>
+        <Fragment slot="note">We use your details only to answer you.</Fragment>
+        <Fragment slot="thanks">
+          <Heading tag="h3">Thank you. <em>We've got it.</em></Heading>
+          <p>We'll reply to you by email.</p>
+        </Fragment>
+      </EnquiryForm>
+    </ContentWrapper>
+  </Section>
+</BaseLayout>

@@ -14,7 +14,7 @@ import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { COLLECTION, type CollectionLine } from "@/data/collection.ts";
-import { photo } from "@/utils/photo.ts";
+import { HALF, photo } from "@/utils/photo.ts";
 import { ORG_REF } from "@/utils/seo.ts";
 
 export const getStaticPaths = (() =>
@@ -67,7 +67,7 @@ const crumbs = [
     aria-labelledby="story-title"
   >
     <Heading id="story-title" maxWidth={16}>
-      How {article} {name} journey <em>feels</em>
+      {`How ${article} ${name} journey `}<em>feels</em>
     </Heading>
     <PhotoWall prints={page.prints} />
   </Section>
@@ -93,17 +93,17 @@ const crumbs = [
   <Section theme="white" aria-labelledby="close-title">
     <ContentWrapper variant="contain" class="theme-dark">
       <Heading id="close-title" maxWidth={14}>
-        What would your {name} journey <em>look like?</em>
+        {`What would your ${name} journey `}<em>look like?</em>
       </Heading>
       <Paragraph class="margin-top-3 color-faded" maxWidth={48}>
         Tell us who's coming and roughly when.
       </Paragraph>
       <ButtonWrapper>
         <Button href={`/create-my-journey?interest=${line}`}>
-          Create {article} {name} journey
+          {`Create ${article} ${name} journey`}
         </Button>
       </ButtonWrapper>
-      <Img slot="column2" src={photo(page.closingPhoto)} />
+      <Img slot="column2" variant="constrained" sizes={HALF} src={photo(page.closingPhoto)} />
     </ContentWrapper>
   </Section>
 </BaseLayout>

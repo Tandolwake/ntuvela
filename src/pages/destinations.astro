@@ -12,7 +12,7 @@ import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { DESTINATIONS } from "@/data/destinations.ts";
-import { photo } from "@/utils/photo.ts";
+import { HALF, photo } from "@/utils/photo.ts";
 
 const crumbs = [{ label: "Home", href: "/" }, { label: "Destinations" }];
 const themes = ["theme-brand", "theme-dark", undefined];
@@ -76,7 +76,7 @@ const themes = ["theme-brand", "theme-dark", undefined];
             </Button>
           </p>
           <Img
-            slot="column2"
+            slot="column2" variant="constrained" sizes={HALF}
             src={photo(place.photo)}
             alt={place.photoAlt}
             position={place.photoPosition}
@@ -113,7 +113,7 @@ const themes = ["theme-brand", "theme-dark", undefined];
       <ButtonWrapper>
         <Button href="/create-my-journey">Create My Journey</Button>
       </ButtonWrapper>
-      <Img slot="column2" src={photo("table-mountain-light")} />
+      <Img slot="column2" variant="constrained" sizes={HALF} src={photo("table-mountain-light")} />
     </ContentWrapper>
   </Section>
 </BaseLayout>

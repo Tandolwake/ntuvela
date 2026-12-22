@@ -19,3 +19,6 @@ export function photo(name: Photo): ImageMetadata {
   if (!found) throw new Error(`No photo named "${name}" in src/assets/img`);
   return found;
 }
+
+/** `sizes` for a photo that fills half a row on wide screens and the full width on small ones. */
+export const HALF = "(width >= 64rem) 55vw, 100vw";

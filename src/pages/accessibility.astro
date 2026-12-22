@@ -1,0 +1,31 @@
+---
+import LegalPart from "@/components/content/LegalPart.astro";
+import Layout from "@/layouts/LegalLayout.astro";
+---
+
+<Layout
+  heading="Accessibility statement"
+  description="The NtuVela website accessibility statement: WCAG 2.2 AA aims and how to report a problem."
+  intro="How we make our website usable for everyone, and how to tell us about a problem."
+>
+  <LegalPart id="aim" heading="Our aim">
+<p>We want everyone to be able to plan a journey with us, whatever device, browser or assistive technology they use. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+  </LegalPart>
+  <LegalPart id="done" heading="What we've built in">
+<ul>
+<li>If your device is set to reduce motion, the site's animations stop.</li>
+<li>Every page works with a keyboard alone, with a "Skip to content" link first.</li>
+<li>Headings, landmarks and labels are marked up so screen readers can find their way.</li>
+<li>Text and buttons meet AA contrast. Our gold brand colour is only used for decoration, never for text on light backgrounds.</li>
+<li>Photos have text descriptions. Decorative images are hidden from screen readers.</li>
+<li>The site zooms to 400% and reflows on small screens without sideways scrolling.</li>
+<li>Our enquiry form asks only for a name and an email, explains any errors in words, and never times out.</li>
+</ul>
+  </LegalPart>
+  <LegalPart id="limits" heading="Known limitations">
+<p><mark>[List anything found in the accessibility test before launch, e.g. third-party maps or the spam check.]</mark> We test with keyboard, screen readers <mark>[NVDA and VoiceOver]</mark> and automated tools, and we fix problems as we find them.</p>
+  </LegalPart>
+  <LegalPart id="tell" heading="Tell us if something doesn't work">
+<p>If any part of the site is hard to use, please tell us at <a href="mailto:bookings@ntuvela.com">bookings@ntuvela.com</a> or on WhatsApp <a href="https://wa.me/27736534134" rel="noopener">+27 73 653 4134</a>. We'll reply within <mark>[two working days]</mark> and help you plan your journey another way in the meantime. Accessibility needs for your journey itself, such as step-free rooms, are something we plan for every guest who asks.</p>
+  </LegalPart>
+</Layout>

@@ -15,7 +15,7 @@ import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { FAQS } from "@/data/faqs.ts";
-import { photo } from "@/utils/photo.ts";
+import { HALF, photo } from "@/utils/photo.ts";
 import { plainText } from "@/utils/seo.ts";
 
 const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
@@ -72,7 +72,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
         ]}
       />
       <Img
-        slot="column2"
+        slot="column2" variant="constrained" sizes={HALF}
         src={photo("long-lunch")}
         alt="Friends and family laughing over a long lunch"
       />
@@ -95,7 +95,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
         ]}
       />
       <Img
-        slot="column2"
+        slot="column2" variant="constrained" sizes={HALF}
         src={photo("sea-point")}
         alt="Sea Point and the Atlantic below Lion's Head"
       />
@@ -141,7 +141,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
       <ButtonWrapper>
         <Button href="/create-my-journey">Create My Journey</Button>
       </ButtonWrapper>
-      <Img slot="column2" src={photo("white-cove")} />
+      <Img slot="column2" variant="constrained" sizes={HALF} src={photo("white-cove")} />
     </ContentWrapper>
   </Section>
 </BaseLayout>

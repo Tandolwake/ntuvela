@@ -1,0 +1,389 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Button from "@/components/Button.astro";
+import { RECAPTCHA_SITE_KEY } from "@/consts.ts";
+import { EMAIL } from "@/data/site.ts";
+import { slotContent } from "@/utils/slots.ts";
+
+interface Props extends HTMLAttributes<"form"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** What is being sent. The server words its email from this. */
+  kind: "journey" | "question";
+  /** Submit button label. */
+  submitLabel: string;
+  /** What the visitor would otherwise lose, named in the error message. */
+  keeps: string;
+  /** Browser storage key. Set it to keep answers until the form is sent. */
+  saveAs?: string;
+}
+
+const {
+  render = true,
+  kind,
+  submitLabel,
+  keeps,
+  saveAs,
+  id = `${kind}-form`,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const content = await slotContent(Astro.slots);
+const note = await slotContent(Astro.slots, "note");
+const thanks = await slotContent(Astro.slots, "thanks");
+---
+
+{render && content && (
+  <div class:list={["enquiry-form_wrap", className]} data-enquiry={kind}>
+    <form
+      class="enquiry-form_card"
+      id={id}
+      action="#"
+      method="post"
+      novalidate
+      data-recaptcha={RECAPTCHA_SITE_KEY}
+      data-save={saveAs}
+      {...rest}
+    >
+      <input
+        class="enquiry-form_trap"
+        type="text"
+        name="company_website"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+      <Fragment set:html={content} />
+      <div class="enquiry-form_send">
+        <Button element="button" type="submit">{submitLabel}</Button>
+        <p class="enquiry-form_note text-style-small">
+          <Fragment set:html={note} />
+          {" "}<a href="/privacy-policy">Privacy policy</a>. This site is
+          protected by reCAPTCHA, and Google's{" "}
+          <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>
+          {" "}and{" "}
+          <a href="https://policies.google.com/terms" rel="noopener">terms</a>
+          {" "}apply.
+        </p>
+        <p class="enquiry-form_error" role="alert" data-enquiry-error hidden>
+          Sorry, that didn't send. {keeps} still here, so please try again, or
+          email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        </p>
+      </div>
+    </form>
+    <div
+      class="enquiry-form_card enquiry-form_thanks"
+      tabindex="-1"
+      data-enquiry-thanks
+      hidden
+    >
+      <Fragment set:html={thanks} />
+    </div>
+  </div>
+)}
+
+<script>
+  interface Captcha {
+    ready: (callback: () => void) => void;
+    execute: (key: string, options: { action: string }) => Promise<string>;
+  }
+  type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  type Answers = Record<string, string | string[]>;
+
+  const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const captcha = () =>
+    (window as unknown as { grecaptcha?: Captcha }).grecaptcha;
+
+  /** Google's spam check. One copy serves both forms, and the chat if it asked first. */
+  let loading: Promise<void> | undefined;
+  const loadCaptcha = (key: string) =>
+    (loading ??= new Promise<void>((resolve, reject) => {
+      const ready = () => captcha()?.ready(resolve);
+      if (captcha()) return ready();
+      const script = document.createElement("script");
+      script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(key)}`;
+      script.addEventListener("load", ready);
+      script.addEventListener("error", () => {
+        loading = undefined;
+        reject(new Error("reCAPTCHA was blocked"));
+      });
+      document.head.append(script);
+    }));
+
+  /** A pass from the spam check, or nothing after ten seconds so a slow line never blocks an enquiry. */
+  const captchaToken = async (key: string): Promise<string> => {
+    const wait = new Promise<string>((resolve) => {
+      setTimeout(resolve, 10_000, "");
+    });
+    const ask = loadCaptcha(key).then(
+      () => captcha()?.execute(key, { action: "journey" }) ?? "",
+    );
+    return Promise.race([ask, wait]).catch(() => "");
+  };
+
+  const isFilled = (field: Field) => {
+    const value = field.value.trim();
+    return value !== "" && (field.type !== "email" || EMAIL_SHAPE.test(value));
+  };
+
+  const mark = (field: Field, ok: boolean) => {
+    field.closest(".field")?.classList.toggle("invalid", !ok);
+    if (ok) field.removeAttribute("aria-invalid");
+    else field.setAttribute("aria-invalid", "true");
+  };
+
+  for (const enquiry of document.querySelectorAll<HTMLElement>(
+    "[data-enquiry]",
+  )) {
+    const form = enquiry.querySelector("form");
+    const submit = form?.querySelector<HTMLButtonElement>("[type=submit]");
+    const label = submit?.querySelector<HTMLElement>(".button_text");
+    const error = enquiry.querySelector<HTMLElement>("[data-enquiry-error]");
+    const thanks = enquiry.querySelector<HTMLElement>("[data-enquiry-thanks]");
+    if (!form || !submit || !label || !error || !thanks) continue;
+
+    const key = form.dataset.recaptcha ?? "";
+    const saveKey = form.dataset.save;
+    const boxes = [
+      ...form.querySelectorAll<HTMLInputElement>("input[type=checkbox]"),
+    ];
+
+    const answers = (): Answers => {
+      const data: Answers = {};
+      for (const [name, value] of new FormData(form)) {
+        if (typeof value !== "string" || name === "company_website") continue;
+        const isGroup = boxes.some((box) => box.name === name);
+        const others = data[name];
+        if (!isGroup) data[name] = value;
+        else data[name] = Array.isArray(others) ? [...others, value] : [value];
+      }
+      return data;
+    };
+
+    /* "Choose for me" and specific picks rule each other out. */
+    const settle = (box: HTMLInputElement) => {
+      if (!box.checked) return;
+      const isOpen = "open" in box.dataset;
+      for (const other of boxes)
+        if (
+          other !== box &&
+          other.name === box.name &&
+          (isOpen || "open" in other.dataset)
+        )
+          other.checked = false;
+    };
+
+    /* The school or company field shows only when it applies. */
+    const extra = form.querySelector<HTMLElement>("[data-shown-for]");
+    const who = form.querySelector<HTMLSelectElement>("select[name=who]");
+    const syncExtra = () => {
+      if (extra && who)
+        extra.hidden = !(extra.dataset.shownFor ?? "")
+          .split("|")
+          .includes(who.value);
+    };
+
+    const save = () => {
+      if (!saveKey) return;
+      try {
+        localStorage.setItem(saveKey, JSON.stringify(answers()));
+      } catch {
+        // Private browsing: the form still works, it just isn't remembered.
+      }
+    };
+
+    const restore = () => {
+      if (!saveKey) return;
+      try {
+        const saved = JSON.parse(localStorage.getItem(saveKey) ?? "{}");
+        for (const [name, value] of Object.entries(saved as Answers))
+          for (const field of form.querySelectorAll<Field>(
+            `[name="${CSS.escape(name)}"]`,
+          ))
+            if (field instanceof HTMLInputElement && field.type === "checkbox")
+              field.checked = [value].flat().includes(field.value);
+            else field.value = String(value);
+      } catch {
+        // Nothing usable was saved.
+      }
+    };
+
+    /* The page someone came from ticks its own line or place. */
+    const preTick = () => {
+      const query = new URLSearchParams(location.search);
+      const wanted = {
+        experience: query.get("interest"),
+        place: query.get("place"),
+      };
+      for (const [name, values] of Object.entries(wanted))
+        for (const box of boxes)
+          if (box.name === name && values?.split(",").includes(box.value)) {
+            box.checked = true;
+            settle(box);
+          }
+    };
+
+    restore();
+    preTick();
+    syncExtra();
+
+    form.addEventListener("change", (event) => {
+      if (
+        event.target instanceof HTMLInputElement &&
+        event.target.type === "checkbox"
+      )
+        settle(event.target);
+      syncExtra();
+      save();
+    });
+    form.addEventListener("input", (event) => {
+      const field = event.target as Field;
+      if (field.closest(".field.invalid") && isFilled(field)) mark(field, true);
+      save();
+    });
+    if (key)
+      form.addEventListener(
+        "focusin",
+        () => {
+          loadCaptcha(key).catch(() => {});
+        },
+        { once: true },
+      );
+
+    let sending = false;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (sending) return;
+
+      const required = [...form.querySelectorAll<Field>("[required]")];
+      for (const field of required) mark(field, isFilled(field));
+      const first = required.find((field) => !isFilled(field));
+      if (first) {
+        first.focus();
+        return;
+      }
+
+      const wording = label.textContent;
+      sending = true;
+      error.hidden = true;
+      submit.setAttribute("aria-disabled", "true");
+      label.textContent = "Sending";
+
+      let sent = false;
+      let copied = false;
+      try {
+        const trap = form.elements.namedItem(
+          "company_website",
+        ) as HTMLInputElement;
+        const response = await fetch("/api/journey", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...(enquiry.dataset.enquiry === "question" && { kind: "question" }),
+            ...answers(),
+            company_website: trap.value,
+            recaptcha: key ? await captchaToken(key) : "",
+          }),
+        });
+        const answer = await response.json();
+        sent = response.ok && answer.ok === true;
+        copied = !!answer.copy;
+      } catch {
+        // The error message below covers every way this can fail.
+      }
+
+      sending = false;
+      submit.removeAttribute("aria-disabled");
+      label.textContent = wording;
+      if (!sent) {
+        error.hidden = false;
+        return;
+      }
+
+      const copyNote = thanks.querySelector<HTMLElement>("[data-copy-note]");
+      if (copyNote) copyNote.hidden = !copied;
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.focus({ preventScroll: true });
+      thanks.scrollIntoView({ block: "center" });
+      if (saveKey)
+        try {
+          localStorage.removeItem(saveKey);
+        } catch {
+          // Nothing was saved.
+        }
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .enquiry-form_wrap {
+      width: 100%;
+      max-width: 62rem;
+      margin-inline: auto;
+    }
+
+    .enquiry-form_card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      padding: clamp(1.25rem, 4vw, 3.5rem);
+      background-color: var(--background-card);
+      border: var(--border-width) solid var(--border);
+
+      &[hidden] {
+        display: none;
+      }
+
+      & > .form-fieldset {
+        padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+        & + .form-fieldset {
+          padding-top: clamp(2rem, 4vw, 3rem);
+          border-top: var(--border-width) solid var(--border);
+        }
+      }
+    }
+
+    .enquiry-form_trap {
+      position: absolute;
+      left: -999rem;
+    }
+
+    .enquiry-form_send {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 2rem;
+      padding-top: var(--space-5);
+      border-top: var(--border-width) solid var(--border);
+      & [aria-disabled="true"] {
+        opacity: 0.6;
+        cursor: progress;
+      }
+    }
+
+    .enquiry-form_note {
+      flex: 1 1 20rem;
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .enquiry-form_error {
+      flex-basis: 100%;
+      color: var(--error);
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    .enquiry-form_thanks {
+      gap: var(--space-3);
+      text-align: center;
+      &:focus {
+        outline: 0;
+      }
+    }
+  }
+</style>

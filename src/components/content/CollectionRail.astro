@@ -43,6 +43,7 @@ const lines = COLLECTION.filter(({ line }) => line !== except);
       display: grid;
       grid-template-columns: repeat(var(--_count), minmax(11.5rem, 1fr));
       gap: var(--site-gutter);
+      width: calc(100% + var(--site-margin) * 2);
       margin-inline: calc(var(--site-margin) * -1);
       padding-inline: var(--site-margin);
       padding-bottom: var(--space-1);
@@ -50,6 +51,7 @@ const lines = COLLECTION.filter(({ line }) => line !== except);
       scroll-snap-type: x proximity;
       scroll-padding-inline: var(--site-margin);
       @media (width >= 64rem) {
+        width: 100%;
         margin-inline: 0;
         padding-inline: 0;
         overflow: visible;

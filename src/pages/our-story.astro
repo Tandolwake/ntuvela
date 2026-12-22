@@ -14,7 +14,7 @@ import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { photo } from "@/utils/photo.ts";
+import { HALF, photo } from "@/utils/photo.ts";
 import { ORG_REF } from "@/utils/seo.ts";
 
 const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
@@ -100,7 +100,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
         person looks after you.
       </Paragraph>
       <Img
-        slot="column2"
+        slot="column2" variant="constrained" sizes={HALF}
         src={photo("garden-house")}
         alt="A white house in a garden of aloes and succulents"
       />
@@ -150,7 +150,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
       <ButtonWrapper>
         <Button href="/create-my-journey">Create My Journey</Button>
       </ButtonWrapper>
-      <Img slot="column2" src={photo("kogelberg-coast")} />
+      <Img slot="column2" variant="constrained" sizes={HALF} src={photo("kogelberg-coast")} />
     </ContentWrapper>
   </Section>
 </BaseLayout>

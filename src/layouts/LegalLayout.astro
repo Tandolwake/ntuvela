@@ -1,0 +1,54 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
+import LegalBody from "@/components/content/LegalBody.astro";
+import FormattedDate from "@/components/utility/FormattedDate.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { LEGAL_UPDATED, SITE_NAME, SITE_URL } from "@/consts.ts";
+import { cleanPath, SITE_REF } from "@/utils/seo.ts";
+
+interface Props {
+  /** Page heading. */
+  heading: string;
+  /** Search result description. */
+  description: string;
+  /** One or two sentences on what the page covers. */
+  intro: string;
+}
+
+const { heading, description, intro } = Astro.props;
+const crumbs = [{ label: "Home", href: "/" }, { label: heading }];
+---
+
+<BaseLayout
+  title={`${heading} · ${SITE_NAME}`}
+  description={description}
+  crumbs={crumbs}
+  schema={{
+    "@type": "WebPage",
+    name: heading,
+    url: `${SITE_URL}${cleanPath(Astro.url.pathname)}`,
+    dateModified: LEGAL_UPDATED,
+    isPartOf: SITE_REF,
+  }}
+>
+  <Breadcrumbs crumbs={crumbs} first />
+  <Section theme="white" paddingTop="small" aria-labelledby="legal-title">
+    <ContentWrapper>
+      <Heading tag="h1" id="legal-title" variant="h2">{heading}</Heading>
+      <Paragraph class="margin-top-3 color-faded">
+        Last updated <FormattedDate date={new Date(LEGAL_UPDATED)} />. Draft for
+        review by a South African attorney before it is published.
+      </Paragraph>
+      <Paragraph class="margin-top-3" variant="large" maxWidth={68}>
+        {intro}
+      </Paragraph>
+    </ContentWrapper>
+    <LegalBody>
+      <slot />
+    </LegalBody>
+  </Section>
+</BaseLayout>

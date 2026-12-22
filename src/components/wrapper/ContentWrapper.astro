@@ -325,14 +325,14 @@ const column2 = await slotContent(Astro.slots, "column2");
         }
         @media (width >= 64rem) {
           min-height: min(38rem, 72svh);
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
           & > :last-child:not(:has(> :not(.image, .video, .overlay))) {
             order: 0;
             height: 100%;
             aspect-ratio: auto;
           }
           &.reversed {
-            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
             & > :last-child:not(:has(> :not(.image, .video, .overlay))) {
               order: -1;
             }
