@@ -202,7 +202,7 @@
   doc.body.append(launch, panel);
   // on phones the bubble shows once, after the first real scroll (see chat.css)
   const speak = () => { if (window.scrollY < window.innerHeight * .6) return; root.classList.add('nvch-spoke'); removeEventListener('scroll', speak); };
-  addEventListener('scroll', speak, { passive: true });
+  if (!doc.querySelector('[data-recaptcha]')) addEventListener('scroll', speak, { passive: true }); // not over the forms
   // the form page shows Google's reCAPTCHA badge in the same corner
   if (doc.querySelector('.captcha, .grecaptcha-badge, [data-recaptcha]')) root.classList.add('nvch-badge');
   // still open after moving to another page, except on phones where it would cover the page

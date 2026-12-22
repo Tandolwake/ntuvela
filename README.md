@@ -14,7 +14,8 @@ Static website for NtuVela Travel and Tours (ntuvela.com). Plain HTML, CSS and J
 - Legal pages are drafts for review by a South African attorney. Highlighted `[...]` items need real company details.
 - Google Analytics: put the GA4 measurement ID in `GA_ID` at the top of `assets/site-extras.js`. It loads only after a visitor accepts in the cookie bar.
 - The Create My Journey form posts to `functions/api/journey.js` (a Cloudflare Pages Function), which emails bookings@ntuvela.com through Resend. It needs one secret in the Pages project, `RESEND_API_KEY`, for Production and Preview. Until that is set the form says it didn't send. Never put the key in this repository.
-- reCAPTCHA v3 protects the form. The public site key goes in `data-recaptcha` on the form in `create-my-journey.html`; the secret key is `RECAPTCHA_SECRET_KEY` in the Pages project. The check is skipped until the secret is set.
+- Under it, `#contact` is a short question form (`assets/ask.js`). It uses the same function with `kind: 'question'`. Every "Contact us" link leads there.
+- reCAPTCHA v3 protects both forms. The public site key goes in `data-recaptcha` on the form in `create-my-journey.html`; the secret key is `RECAPTCHA_SECRET_KEY` in the Pages project. The check is skipped until the secret is set.
 - If an inline `<script>` changes, its hash in `_headers` must be regenerated, or the browser will block it.
 
 Photo credits: `img/CREDITS.md`.
