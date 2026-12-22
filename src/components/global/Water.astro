@@ -10,10 +10,10 @@ const { render = true } = Astro.props;
 {render && <span data-water-on hidden />}
 
 <script>
-  /* Photos marked `data-water` behave like still water: the pointer leaves
+  /* Every photo in `main` behaves like still water: the pointer leaves
      soft rings that spread, bend the picture a little and settle. One canvas
      serves the whole page and moves to whichever photo the mouse is on. In a
-     stack of photos, mark each layer `data-layer`: only `.current` has water. */
+     stack of photos, mark each layer `data-layer`: only `.current` has water. Small photos opt out with `data-still`. */
   const wanted =
     document.querySelector("[data-water-on]") &&
     matchMedia(
@@ -288,7 +288,9 @@ const { render = true } = Astro.props;
 
   if (wanted) {
     const photos = [
-      ...document.querySelectorAll<HTMLImageElement>("img[data-water]"),
+      ...document.querySelectorAll<HTMLImageElement>(
+        "main img.image:not(.transparent, [data-still])",
+      ),
     ];
     let water: Water | undefined;
     let wetting: HTMLImageElement | undefined;
@@ -317,7 +319,8 @@ const { render = true } = Astro.props;
       "pointermove",
       ({ clientX, clientY }) => {
         if (dry) return;
-        const photo = photos.find((each) => {
+        /* Where prints overlap, the later one lies on top. */
+        const photo = photos.findLast((each) => {
           const { left, right, top, bottom } = each.getBoundingClientRect();
           return (
             clientX >= left &&

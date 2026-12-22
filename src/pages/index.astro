@@ -4,7 +4,6 @@ import Button from "@/components/Button.astro";
 import CtaRing from "@/components/global/CtaRing.astro";
 import Glide from "@/components/global/Glide.astro";
 import Motion from "@/components/global/Motion.astro";
-import Water from "@/components/global/Water.astro";
 import Img from "@/components/media/Img.astro";
 import HeroMain from "@/components/section/HeroMain.astro";
 import CollectionScroll from "@/components/section/CollectionScroll.astro";
@@ -128,13 +127,11 @@ import { HALF, photo } from "@/utils/photo.ts";
         variant="constrained"
         sizes={HALF}
         src={photo("coast-sunrise")}
-        data-water
       />
     </ContentWrapper>
   </Section>
 
   <Motion />
   <Glide />
-  <Water />
   <CtaRing />
 </BaseLayout>
