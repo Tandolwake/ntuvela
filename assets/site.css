@@ -2360,6 +2360,8 @@ body.has-hero .site-header:not(.solid) .logo,body.has-hero .site-header:not(.sol
 .jf-thanks h2 em{color:var(--ochre-deep)}
 .jf-thanks:focus{outline:none}
 @media (max-width:760px){.jf-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.jf-grid,.jf-grid.three{grid-template-columns:1fr}.jf-tile:not(.jf-any) small{display:none}.jf-name{padding:.8rem .8rem .9rem;font-size:.95rem}.jf{padding:1.25rem;border-left:0;border-right:0;margin:0 calc(var(--gutter)*-1)}.jf-chip span{padding:.7rem .9rem;font-size:.925rem}}
+.jf-error{flex-basis:100%;margin:0;color:#9B2C1F;font-size:.95rem}.jf-error a{color:inherit}.jf-send [aria-disabled=true]{opacity:.6;cursor:progress}
+.grecaptcha-badge{visibility:hidden} /* allowed because the notice is on the form */
 
 /* ==========================================================
    Page transitions (20 Dec 2026, Kwetu: "smooth, premium, luxurious").
@@ -2395,5 +2397,3 @@ html.pt-in.pt-reveal main{opacity:1;transform:none;transition:opacity 1s ease .3
   html.pt-out main,html.pt-in main,html.pt-in.pt-reveal main{transform:none;transition:opacity .3s ease}
   html.pt-out .pt-mark,html.pt-in.pt-reveal .pt-mark,html.pt-out .pt-line,html.pt-in.pt-reveal .pt-line{transition:none}
 }
-.jf-error{flex-basis:100%;margin:0;color:#9B2C1F;font-size:.95rem}.jf-error a{color:inherit}.jf-send [aria-disabled=true]{opacity:.6;cursor:progress}
-.grecaptcha-badge{visibility:hidden} /* allowed because the notice is on the form */
