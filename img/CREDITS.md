@@ -182,3 +182,20 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 | n/valley-haze.jpg | spekboom-UacGjM9R9VE-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
 | n/misty-deck.jpg | stephan-louis-Hs8mlpVY0RA-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
 | n/grand-lounge.jpg | yakira-eppel-zYdsPVpRRR0-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+
+### Kwetu's latest photos (added 22 Dec 2026, afternoon)
+
+| File | Source file | Used on |
+|---|---|---|
+| n/cape-town-airport.jpg | 0001118772_resized_airportsacsacapetown01201910221.jpg (source not recorded: confirm rights before launch) | Homepage Touch print and Touch page: Welcome to Africa |
+| n/bunny-chow.jpg | images (1).jpeg (source not recorded: confirm rights before launch) | NtuVela Taste wall |
+| n/braai-platter.jpg | South-African-Food.jpg (source not recorded: confirm rights before launch) | NtuVela Taste wall |
+| n/city-devils-peak.jpg | anna-sullivan-ctQ0AGGdarM-unsplash.jpg (Unsplash) | NtuVela Global wall |
+| n/thatched-manor.jpg | colin-watts-IAYOF4rTR3w-unsplash.jpg (Unsplash) | NtuVela Luxe wall |
+| n/mandela-mural.jpg | gregory-fullard-H4l6KUy3E6w-unsplash.jpg (Unsplash) | NtuVela Roots wall |
+| n/hotel-gate.jpg | matt-halls-7kYfhku6X2w-unsplash.jpg (Unsplash) | NtuVela Luxe wall |
+| n/potjie-fire.jpg | sinethemba-gomba-bznQw1Aoswo-unsplash.jpg (Unsplash) | NtuVela Taste wall |
+| n/mandela-arrival.jpg | stefan-szankowski-jl_Q2K1QXVM-unsplash.jpg (Unsplash) | NtuVela Roots wall |
+| n/kitchen-together.jpg | sweet-life-iFJoOA9YiCo-unsplash.jpg (Unsplash) | Taste wall, homepage Touch print (Discover you) |
+| n/table-cheers.jpg | sweet-life-zbI9maUvcaM-unsplash.jpg (Unsplash) | Homepage couples and families card, Touch page: Discover you |
+| n/union-buildings.jpg | tommy-fogelberg-NfiHFew7OpI-unsplash.jpg (Unsplash) | NtuVela Global wall |
