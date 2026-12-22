@@ -76,6 +76,8 @@ export function confirmation(d, email, site) {
   const trip = parts.join(', ');
   const scene = SCENES[known(d.experience, SCENES)[0]];
   const photo = known(d.experience, SCENES)[0] || 'retreat';
+  // The photo travels inside the email: a link to a host other than the sender's own domain counts against us with spam filters.
+  const file = `${photo === 'choose' ? 'retreat' : photo}.jpg`;
 
   const title = name ? `${name}, we're so glad you wrote.` : "We're so glad you wrote.";
   const paras = [
@@ -94,7 +96,7 @@ export function confirmation(d, email, site) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8F4EB"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFDF9;border:1px solid #DDD1BD">
 <tr><td align="center" style="background:#203D32;padding:24px;${serif};font-size:28px;line-height:1.2;color:#F8F4EB">NtuVela</td></tr>
-<tr><td style="font-size:0;line-height:0"><img src="${site}/img/email/${photo === 'choose' ? 'retreat' : photo}.jpg" width="600" alt="${esc(SCENES[photo][1])}" style="display:block;width:100%;height:auto;border:0"></td></tr>
+<tr><td style="font-size:0;line-height:0"><img src="cid:photo" width="600" alt="${esc(SCENES[photo][1])}" style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td style="padding:40px 32px 20px">
 <h1 style="margin:0 0 24px;${serif};font-weight:normal;font-size:30px;line-height:1.25;color:#203D32">${esc(title)}</h1>
 ${paras.map(t => `<p style="margin:0 0 20px;${sans};font-size:16px;line-height:1.65;color:#262626">${esc(t)}</p>`).join('\n')}
@@ -104,7 +106,8 @@ ${paras.map(t => `<p style="margin:0 0 20px;${sans};font-size:16px;line-height:1
 </table>
 <p style="max-width:600px;margin:20px auto 0;${sans};font-size:13px;line-height:1.5;color:#57534B">${esc(ps)}</p>
 </td></tr></table></body></html>`;
-  return { from: GUEST_FROM, to: [email], reply_to: MAIL_TO, subject: name ? `${name}, we've got your enquiry` : "We've got your enquiry", text, html };
+  return { from: GUEST_FROM, to: [email], reply_to: MAIL_TO, subject: name ? `${name}, we've got your enquiry` : "We've got your enquiry", text, html,
+    attachments: [{ path: `${site}/img/email/${file}`, filename: file, content_type: 'image/jpeg', content_id: 'photo' }] };
 }
 
 // 'yes', 'no', or 'unknown' when Google can't be reached. Unknown still goes through to us: losing a guest is worse than one spam email.
