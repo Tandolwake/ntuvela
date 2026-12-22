@@ -174,6 +174,11 @@ export async function onRequestPost({ request, env }) {
     verified = check === 'yes';
   }
 
+  // The short question form on the same page sends kind: 'question' (assets/ask.js).
+  const question = d.kind === 'question';
+  if (question && !block(d.message, 5000)) return reply(422, { ok: false, error: 'fields' });
+  const intro = question ? 'New question from the website.' : 'New enquiry from the Create My Journey form.';
+
   const rows = [
     ['Name', name],
     ['Email', email],
@@ -185,29 +190,29 @@ export async function onRequestPost({ request, env }) {
     ['School, university or company', line(d.organisation, 160)],
     ['Roughly when', line(d.when, 60)],
     ['For how long', line(d.length, 60)],
-    ['Message', block(d.message, 5000)],
+    [question ? 'Question' : 'Message', block(d.message, 5000)],
   ].filter(([, v]) => v);
 
-  const text = 'New enquiry from the Create My Journey form.\nReply to this email to answer the guest directly.\n\n'
+  const text = intro + '\nReply to this email to answer the guest directly.\n\n'
     + rows.map(([k, v]) => `${k}: ${v}`).join('\n');
   const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222">'
-    + '<p>New enquiry from the Create My Journey form.<br>Reply to this email to answer the guest directly.</p>'
+    + `<p>${intro}<br>Reply to this email to answer the guest directly.</p>`
     + '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse">'
     + rows.map(([k, v]) => `<tr><th align="left" valign="top" style="padding:8px 24px 8px 0;border-top:1px solid #ddd">${esc(k)}</th>`
       + `<td valign="top" style="padding:8px 0;border-top:1px solid #ddd">${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')
     + '</table></div>';
 
   try {
-    const r = await send(env.RESEND_API_KEY, { from: MAIL_FROM, to: [MAIL_TO], reply_to: email, subject: `New journey enquiry from ${name}`, text, html });
+    const r = await send(env.RESEND_API_KEY, { from: MAIL_FROM, to: [MAIL_TO], reply_to: email, subject: `${question ? 'New question' : 'New journey enquiry'} from ${name}`, text, html });
     if (!r.ok) { console.error('Resend refused the enquiry', r.status, await r.text()); return reply(502, { ok: false, error: 'send' }); }
   } catch (e) {
     console.error('Resend could not be reached', String(e));
     return reply(502, { ok: false, error: 'send' });
   }
 
-  // The enquiry is in. The guest's copy only goes out once Google has vouched for the visitor, and if it fails the enquiry still counts.
+  // The enquiry is in. A question gets no copy, since the copy is written for a trip. The guest's copy only goes out once Google has vouched for the visitor, and if it fails the enquiry still counts.
   let copy = false;
-  if (verified) {
+  if (verified && !question) {
     try {
       const r = await send(env.RESEND_API_KEY, confirmation(d, email, new URL(request.url).origin));
       copy = r.ok;
