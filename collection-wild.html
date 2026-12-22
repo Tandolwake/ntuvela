@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#203D32">
 <meta name="format-detection" content="telephone=no">
 <script>/* page transition: cover on arrival if we came from another NtuVela page */try{if(sessionStorage.getItem('nv-pt')){sessionStorage.removeItem('nv-pt');document.documentElement.classList.add('pt-in')}}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css?v=9e28b48760">
+<link rel="stylesheet" href="assets/site.css?v=dafbdaca5b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TravelAgency", "@id": "https://ntuvela.com/#org", "name": "NtuVela Travel and Tours", "alternateName": "NtuVela", "url": "https://ntuvela.com/", "email": "bookings@ntuvela.com", "slogan": "The human touch in travel", "description": "Premium personalised travel in South Africa: journeys designed around each traveller, from safaris and the Winelands to heritage, wellness and educational travel.", "areaServed": {"@type": "Country", "name": "South Africa"}, "knowsLanguage": ["en"], "founder": [{"@type": "Person", "name": "Andy Mqoboli"}, {"@type": "Person", "name": "Libalele Mqoboli"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": "bookings@ntuvela.com", "availableLanguage": ["English"]}}, {"@type": "WebSite", "@id": "https://ntuvela.com/#website", "url": "https://ntuvela.com/", "name": "NtuVela Travel and Tours", "inLanguage": "en-ZA", "publisher": {"@id": "https://ntuvela.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ntuvela.com/"}, {"@type": "ListItem", "position": 2, "name": "NtuVela Wild", "item": "https://ntuvela.com/collection-wild"}]}, {"@type": "TouristTrip", "name": "NtuVela Wild", "description": "Safaris, game reserves and nature retreats", "provider": {"@id": "https://ntuvela.com/#org"}}]}</script>
 </head>
 <body class="inner has-hero">
@@ -142,9 +142,14 @@ function data(){const o={};new FormData(form).forEach((v,k)=>{if(k==='company_we
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data()))}catch(e){}}
 form.addEventListener('input',save);form.addEventListener('change',e=>{if(e.target===form.who)syncOrg();save()});
 function valid(){let ok=true;form.querySelectorAll('[required]').forEach(el=>{const f=el.closest('.field');let good=el.value.trim()!=='';if(good&&el.type==='email')good=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());f.classList.toggle('invalid',!good);if(!good&&ok){ok=false;el.focus()}});return ok}
-form.addEventListener('focusout',e=>{const f=e.target.closest('.field.invalid');if(f&&e.target.value.trim()&&e.target.checkValidity())f.classList.remove('invalid')});
-form.addEventListener('submit',e=>{e.preventDefault();if(form.company_website.value)return;if(!valid())return;
-  // Live site: POST to the Worker, verify reCAPTCHA server-side, send through Resend to bookings@ only, and email the guest a copy.
+form.addEventListener('input',e=>{const f=e.target.closest('.field.invalid');if(f&&e.target.value.trim()&&e.target.checkValidity())f.classList.remove('invalid')});
+const sendBtn=form.querySelector('[type=submit]'),sendErr=$('#jf-error');let sending=false;
+form.addEventListener('submit',async e=>{e.preventDefault();if(sending||!valid())return;
+  // functions/api/journey.js emails the enquiry to bookings@ through Resend. Thanks shows only once it has really been sent.
+  const label=sendBtn.textContent;sending=true;sendBtn.setAttribute('aria-disabled','true');sendBtn.textContent='Sending';sendErr.hidden=true;let ok=false;
+  try{const r=await fetch('/api/journey',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data(),company_website:form.company_website.value})});ok=r.ok&&(await r.json()).ok===true}catch(x){}
+  sending=false;sendBtn.removeAttribute('aria-disabled');sendBtn.textContent=label;
+  if(!ok){sendErr.hidden=false;return}
   form.hidden=true;$('.jf-talk').hidden=true;const th=$('#thanks');th.hidden=false;th.focus();scrollTo({top:th.getBoundingClientRect().top+scrollY-140});try{localStorage.removeItem(KEY)}catch(e){}});
 })();
 
