@@ -199,3 +199,9 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 | n/kitchen-together.jpg | sweet-life-iFJoOA9YiCo-unsplash.jpg (Unsplash) | Taste wall, homepage Touch print (Discover you) |
 | n/table-cheers.jpg | sweet-life-zbI9maUvcaM-unsplash.jpg (Unsplash) | Homepage couples and families card, Touch page: Discover you |
 | n/union-buildings.jpg | tommy-fogelberg-NfiHFew7OpI-unsplash.jpg (Unsplash) | NtuVela Global wall |
+
+## Destinations, 22 Dec 2026 (Unsplash licence, free for commercial use)
+- n/durban.jpg: surfers off a Durban pier, Moses Mabhida Stadium behind. Photo by Weyland Swart, https://unsplash.com/photos/_o9FYmM08js
+- n/cederberg.jpg: sandstone formation, Cederberg. Photo by Sean Brookes, https://unsplash.com/photos/Tn3x6xZRynM
+- n/zulu-kingdom.jpg: woman in Zulu dress dancing. Photo by IDEAL MEDIA CONTENT, https://unsplash.com/photos/6EC6sM4VW2w
+- n/robben-island.jpg: stone watchtower, Robben Island. Photo by Grant Durr, https://unsplash.com/photos/hj8851YEl1s
