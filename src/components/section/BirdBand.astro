@@ -40,9 +40,7 @@ const { render = true, theme = "dark" } = Astro.props;
           </div>
           <div>
             <dt class="text-style-h2">Two</dt>
-            <dd class="text-style-small">
-              often together, on the same ground
-            </dd>
+            <dd class="text-style-small">often together, on the same ground</dd>
           </div>
         </dl>
         <p class="bird-band_quote text-style-h5">
@@ -105,7 +103,7 @@ const { render = true, theme = "dark" } = Astro.props;
     .bird-band_facts {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+      gap: var(--space-4);
       margin-block: var(--space-3);
       padding-block: var(--space-5);
       border-block: var(--border-width) solid var(--border);

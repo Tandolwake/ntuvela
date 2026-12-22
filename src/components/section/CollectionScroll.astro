@@ -21,7 +21,9 @@ const titleId = `${id}-title`;
   >
     <div class="collection-scroll_pin">
       <div class="collection-scroll_top">
-        <Heading id={titleId} data-motion="words">The NtuVela Collection</Heading>
+        <Heading id={titleId} data-motion="words">
+          The NtuVela Collection
+        </Heading>
         <div class="collection-scroll_names text-style-h6">
           {COLLECTION.map(({ name }, i) => (
             <button
@@ -34,7 +36,7 @@ const titleId = `${id}-title`;
           ))}
         </div>
       </div>
-      <ol class="collection-scroll_track" role="list">
+      <ol class="collection-scroll_track">
         {COLLECTION.map((line, i) => (
           <li class="collection-scroll_card">
             <a
@@ -43,12 +45,15 @@ const titleId = `${id}-title`;
               data-cursor="Explore"
             >
               <div class="collection-scroll_photo" data-motion="zoom">
-                <Img
-                  src={photo(line.photo)}
-                  variant="constrained"
-                  sizes="(width >= 48rem) 50rem, 84vw"
-                  loading={i < 2 ? "eager" : "lazy"}
-                />
+                <div class="collection-scroll_zoom motion_photo">
+                  <Img
+                    src={photo(line.photo)}
+                    variant="constrained"
+                    sizes="(width >= 48rem) 50rem, 84vw"
+                    loading={i < 2 ? "eager" : "lazy"}
+                    fill
+                  />
+                </div>
               </div>
               <div class="collection-scroll_text">
                 <h3 class="text-style-h4">NtuVela {line.name}</h3>
@@ -164,7 +169,7 @@ const titleId = `${id}-title`;
     }
 
     .collection-scroll_name {
-      padding-block: 0.25rem;
+      padding-block: var(--space-1);
       color: var(--stone-500);
       transition: color 600ms var(--hover-ease);
       &:is(:hover, .current) {
@@ -199,7 +204,7 @@ const titleId = `${id}-title`;
       }
       @media (hover: hover) {
         &:hover {
-          & .image {
+          & .collection-scroll_zoom {
             scale: 1.04;
           }
           & .collection-scroll_more::after {
@@ -210,20 +215,21 @@ const titleId = `${id}-title`;
     }
 
     .collection-scroll_photo {
+      position: relative;
       grid-column: 1 / -1;
       height: clamp(14rem, 100svh - 24rem, 36rem);
       overflow: clip;
-      & > .image {
-        width: 100%;
-        height: 100%;
-        transition: scale 1600ms var(--hover-ease);
-      }
+    }
+
+    .collection-scroll_zoom {
+      height: 100%;
+      transition: scale 1600ms var(--hover-ease);
     }
 
     .collection-scroll_text {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: var(--space-1);
       & > p {
         max-width: 34rem;
         color: var(--text-2);
@@ -236,7 +242,7 @@ const titleId = `${id}-title`;
     .collection-scroll_more {
       display: inline-flex;
       align-items: center;
-      gap: 1rem;
+      gap: var(--space-3);
       color: var(--link-text);
       &::after {
         content: "";

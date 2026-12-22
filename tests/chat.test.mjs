@@ -11,6 +11,11 @@ const chat = await import('../functions/api/chat.js');
 const hand = await import('../functions/api/handover.js');
 const DATA = JSON.parse(readFileSync(new URL('../functions/_chat/answers.json', import.meta.url)));
 const ORIGIN = 'https://ntuvela.com';
+// Each page is one file in src/pages; the six Collection pages come from src/data/collection.ts.
+const source = f => new URL('../src/' + f, import.meta.url);
+const LINES = readFileSync(source('data/collection.ts'), 'utf8');
+const pageExists = href => { const slug = href.replace('.html', '');
+  return existsSync(source(`pages/${slug}.astro`)) || (slug.startsWith('collection-') && LINES.includes(`"${slug.slice(11)}"`)); };
 let ip = 0;
 const post = (fn, body, env = {}, origin = ORIGIN) => fn.onRequestPost({ env, request: new Request(ORIGIN + '/api/x', {
   method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': String(ip++) }, body: typeof body === 'string' ? body : JSON.stringify(body) }) });
@@ -28,7 +33,7 @@ test('answers file is sound', () => {
     assert.ok(!/\[|confirm|working day/i.test(a.answer), `${a.id} holds a placeholder or an unconfirmed promise`);
     // "Is it safe to swim there?" must never be met with "Yes. We go there."
     assert.ok(!/^(yes|no)\b/i.test(a.answer), `${a.id} starts with yes or no`);
-    if (a.link) assert.ok(existsSync(new URL('../' + a.link.href, import.meta.url)), a.link.href);
+    if (a.link) assert.ok(pageExists(a.link.href), a.link.href);
   });
 });
 test('a sure match returns the approved words exactly', async () => {

@@ -72,7 +72,9 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
         ]}
       />
       <Img
-        slot="column2" variant="constrained" sizes={HALF}
+        slot="column2"
+        variant="constrained"
+        sizes={HALF}
         src={photo("long-lunch")}
         alt="Friends and family laughing over a long lunch"
       />
@@ -82,7 +84,9 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
   <!-- Travelling with confidence -->
   <Section theme="light" id="safety" aria-labelledby="safety-title">
     <ContentWrapper variant="contain" class="theme-dark">
-      <Heading id="safety-title" variant="h3">Travelling with confidence</Heading>
+      <Heading id="safety-title" variant="h3">
+        Travelling with confidence
+      </Heading>
       <Paragraph class="margin-block-3">
         Most worries come from not knowing which places, routes and times are
         fine. That is what we plan for.
@@ -95,7 +99,9 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
         ]}
       />
       <Img
-        slot="column2" variant="constrained" sizes={HALF}
+        slot="column2"
+        variant="constrained"
+        sizes={HALF}
         src={photo("sea-point")}
         alt="Sea Point and the Atlantic below Lion's Head"
       />
@@ -116,15 +122,13 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
         Ask us something else
       </Button>
       <Accordion slot="column2" openFirst>
-        {
-          FAQS.map(({ question, answer }) => (
-            <AccordionItem heading={question}>
-              <Paragraph>
-                <Fragment set:html={answer} />
-              </Paragraph>
-            </AccordionItem>
-          ))
-        }
+        {FAQS.map(({ question, answer }) => (
+          <AccordionItem heading={question}>
+            <Paragraph>
+              <Fragment set:html={answer} />
+            </Paragraph>
+          </AccordionItem>
+        ))}
       </Accordion>
     </ContentWrapper>
   </Section>
@@ -141,7 +145,12 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
       <ButtonWrapper>
         <Button href="/create-my-journey">Create My Journey</Button>
       </ButtonWrapper>
-      <Img slot="column2" variant="constrained" sizes={HALF} src={photo("white-cove")} />
+      <Img
+        slot="column2"
+        variant="constrained"
+        sizes={HALF}
+        src={photo("white-cove")}
+      />
     </ContentWrapper>
   </Section>
 </BaseLayout>

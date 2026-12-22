@@ -36,10 +36,12 @@
   --line-height-small: 1.04;
   --line-height-medium: 1.12;
   --line-height-large: 1.4;
+  --line-height-text: 1.55;
   --line-height-huge: 1.7;
 
   /* Borders & focus */
   --border-width: 0.0625rem;
+  --border-width-strong: 0.09375rem;
   --focus-width: 0.125rem;
   --focus-offset: 0.1875rem;
   --focus-offset-inner: calc(var(--focus-width) * -1);
@@ -255,6 +257,44 @@
   --section-space-nav-overlap: clamp(var(--section-space-nav-overlap-min) / 16 * 1rem, ((var(--section-space-nav-overlap-min) - ((var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-nav-overlap-max) / 16 * 1rem);
   --section-space-nav-overlap-min: 128;
   --section-space-nav-overlap-max: 176;
+
+  /* Fixed looks: the same in every theme, because they sit on a photo, a white
+     print or a solid mark rather than on the section behind them. */
+  --logo-size: clamp(1.5rem, 1.35rem + 0.65vw, 1.95rem);
+
+  --solid: var(--dark-700);
+  --on-solid: var(--light-300);
+  --on-accent: var(--dark-900);
+  --background-footer: var(--dark-800);
+
+  --print: var(--light-100);
+  --on-print: var(--dark-900);
+  --on-print-2: var(--stone-700);
+  --print-accent: var(--brand-700);
+  --shadow-print: 0 1.875rem 3.75rem -1.125rem color-mix(in srgb, var(--dark-900) 22%, transparent), 0 0.625rem 1.375rem -0.625rem color-mix(in srgb, var(--dark-900) 12%, transparent), 0 0.0625rem 0.125rem color-mix(in srgb, var(--dark-900) 6%, transparent);
+  --shadow-bar: 0 -0.5rem 2rem color-mix(in srgb, black 18%, transparent);
+
+  --on-photo: var(--light-100);
+  --on-photo-2: color-mix(in srgb, white 92%, transparent);
+  --on-photo-line: color-mix(in srgb, white 35%, transparent);
+  --shade: #0a1410;
+  --photo-shade: linear-gradient(color-mix(in srgb, var(--shade) 45%, transparent), color-mix(in srgb, var(--shade) 0%, transparent) 25%, color-mix(in srgb, var(--shade) 7%, transparent) 43%, color-mix(in srgb, var(--shade) 61%, transparent) 77%, color-mix(in srgb, var(--shade) 73%, transparent));
+
+  /* Names the chat window reads (public/assets/chat.css) */
+  --bone: var(--light-300);
+  --paper: var(--light-200);
+  --slate: var(--dark-700);
+  --ink: var(--dark-900);
+  --ink-soft: var(--stone-700);
+  --sand: var(--light-600);
+  --ochre: var(--brand-500);
+  --ochre-deep: var(--brand-700);
+  --on-dark: var(--light-300);
+  --on-dark-soft: color-mix(in srgb, var(--light-300) 78%, transparent);
+  --rule: var(--light-700);
+  --serif: var(--secondary-family);
+  --sans: var(--primary-family);
+  --ease: var(--hover-ease);
 }
 
 /* Color themes
@@ -375,11 +415,6 @@
   color: var(--text);
 }
 
-body {
-  background: var(--background-texture) 0 0 / 64rem repeat var(--background);
-  background-blend-mode: multiply;
-}
-
 /* Reset & base */
 *,
 ::before,
@@ -392,6 +427,8 @@ body {
 }
 
 body {
+  background: var(--background-texture) 0 0 / 64rem repeat var(--background);
+  background-blend-mode: multiply;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
@@ -682,22 +719,4 @@ h6 {
    text-box yet, so trimming everything would give it different spacing. */
 .text-style-trim {
   text-box: trim-both cap alphabetic;
-}
-
-/* Names the chat window reads (public/assets/chat.css) */
-:root {
-  --bone: var(--light-300);
-  --paper: var(--light-200);
-  --slate: var(--dark-700);
-  --ink: var(--dark-900);
-  --ink-soft: var(--stone-700);
-  --sand: var(--light-600);
-  --ochre: var(--brand-500);
-  --ochre-deep: var(--brand-700);
-  --on-dark: var(--light-300);
-  --on-dark-soft: color-mix(in srgb, var(--light-300) 78%, transparent);
-  --rule: var(--light-700);
-  --serif: var(--secondary-family);
-  --sans: var(--primary-family);
-  --ease: var(--hover-ease);
 }

@@ -20,7 +20,6 @@ const lines = COLLECTION.filter(({ line }) => line !== except);
   <ul
     class:list={["collection-rail_wrap", className]}
     style={`--_count: ${lines.length}`}
-    role="list"
   >
     {lines.map(({ line, name, photo: cover }) => (
       <li class="collection-rail_item">

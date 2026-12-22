@@ -41,7 +41,8 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
   <Section theme="white" paddingTop="small" aria-labelledby="name-title">
     <ContentWrapper variant="columns">
       <Heading id="name-title" variant="display">
-        <em>Ntu</em>, a person.<br />
+        <em>Ntu</em>, a person.
+        <br />
         <em>Vela</em>, to emerge.
       </Heading>
       <Paragraph class="margin-top-5" variant="large" maxWidth={44}>
@@ -93,14 +94,18 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
   <!-- No two journeys alike -->
   <Section theme="light" aria-labelledby="belief-title">
     <ContentWrapper variant="contain" class="theme-brand" reverse>
-      <Heading id="belief-title" variant="h3">No two journeys alike</Heading>
+      <Heading id="belief-title" variant="h3">
+        No two journeys alike
+      </Heading>
       <Paragraph class="margin-top-3">
         We listen first, then plan around your interests, your pace and your
         reasons for coming. From the first message to your flight home, one
         person looks after you.
       </Paragraph>
       <Img
-        slot="column2" variant="constrained" sizes={HALF}
+        slot="column2"
+        variant="constrained"
+        sizes={HALF}
         src={photo("garden-house")}
         alt="A white house in a garden of aloes and succulents"
       />
@@ -110,7 +115,9 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
   <!-- What we value -->
   <Section theme="white" aria-labelledby="values-title">
     <ContentWrapper centered>
-      <Heading id="values-title" variant="h1">What we <em>value</em></Heading>
+      <Heading id="values-title" variant="h1">
+        What we <em>value</em>
+      </Heading>
     </ContentWrapper>
     <ValuePrints />
   </Section>
@@ -150,7 +157,12 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
       <ButtonWrapper>
         <Button href="/create-my-journey">Create My Journey</Button>
       </ButtonWrapper>
-      <Img slot="column2" variant="constrained" sizes={HALF} src={photo("kogelberg-coast")} />
+      <Img
+        slot="column2"
+        variant="constrained"
+        sizes={HALF}
+        src={photo("kogelberg-coast")}
+      />
     </ContentWrapper>
   </Section>
 </BaseLayout>

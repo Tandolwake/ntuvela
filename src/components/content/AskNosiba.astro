@@ -30,8 +30,9 @@ const { render = true, class: className } = Astro.props;
       Looking for something else? Ask{" "}
       <button class="ask-nosiba_name" type="button" data-chat-open>
         Nosiba
-      </button>, our website assistant. You'll find Nosiba at the bottom right of
-      your screen.
+      </button>
+      , our website assistant. You'll find Nosiba at the bottom right of your
+      screen.
     </p>
   </div>
 )}
@@ -41,7 +42,7 @@ const { render = true, class: className } = Astro.props;
     .ask-nosiba_wrap {
       display: flex;
       align-items: center;
-      gap: 1.75rem;
+      gap: var(--space-5);
       max-width: 28rem;
     }
 
@@ -51,8 +52,8 @@ const { render = true, class: className } = Astro.props;
       flex: none;
       width: var(--_size);
       height: var(--_size);
-      margin: 1rem 0 0 0.6rem;
-      background-color: var(--dark-700);
+      margin: var(--space-3) 0 0 var(--space-2);
+      background-color: var(--solid);
       border-radius: var(--radius-round);
       box-shadow: 0 0 0 var(--border-width) var(--accent);
       & > img {

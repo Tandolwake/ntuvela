@@ -215,7 +215,7 @@ const column2 = await slotContent(Astro.slots, "column2");
       }
       &.heading {
         display: grid;
-        column-gap: 6rem;
+        column-gap: var(--space-7);
         row-gap: var(--space-4);
         & > * {
           align-self: end;
@@ -306,6 +306,7 @@ const column2 = await slotContent(Astro.slots, "column2");
         }
       }
       &.contain {
+        --_visual-ratio: 1 / 1;
         display: grid;
         column-gap: 0;
         row-gap: 0;

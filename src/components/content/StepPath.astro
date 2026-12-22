@@ -14,7 +14,7 @@ const { render = true, class: className } = Astro.props;
 ---
 
 {render && (
-  <ol class:list={["step-path_wrap", className]} role="list">
+  <ol class:list={["step-path_wrap", className]}>
     {TOUCH_STEPS.map((step, i) => (
       <li class="step-path_item">
         <div class="step-path_print">
@@ -43,7 +43,7 @@ const { render = true, class: className } = Astro.props;
   @layer components {
     .step-path_wrap {
       display: grid;
-      gap: 4rem;
+      gap: var(--space-7);
       padding-top: var(--space-3);
       @media (width >= 64rem) {
         gap: var(--space-5);
@@ -52,7 +52,7 @@ const { render = true, class: className } = Astro.props;
 
     .step-path_item {
       display: grid;
-      gap: 1.75rem;
+      gap: var(--space-5);
       align-items: center;
       @media (width >= 64rem) {
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -64,10 +64,10 @@ const { render = true, class: className } = Astro.props;
           }
         }
         &:nth-child(4n + 1) .step-path_print {
-          margin-inline-end: 8%;
+          margin-inline-end: clamp(0rem, 4vw, 4rem);
         }
         &:nth-child(4n + 3) .step-path_print {
-          margin-inline-start: 8%;
+          margin-inline-start: clamp(0rem, 4vw, 4rem);
         }
       }
     }
@@ -79,7 +79,7 @@ const { render = true, class: className } = Astro.props;
     .step-path_number {
       display: block;
       margin-bottom: var(--space-2);
-      line-height: 0.95;
+      line-height: var(--line-height-small);
       color: var(--accent);
     }
 

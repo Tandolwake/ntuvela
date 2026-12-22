@@ -62,16 +62,18 @@ const looks = [
     {...rest}
   >
     {taped && (
-      <Img
-        class="print_tape"
-        src={tape}
-        width={192}
-        variant="densities"
-        transparent
-      />
+      <div class="print_tape">
+        <Img src={tape} width={192} variant="densities" transparent />
+      </div>
     )}
     <div class="print_photo">
-      <Img src={image} alt={imageAlt} variant="constrained" sizes={sizes} />
+      <Img
+        src={image}
+        alt={imageAlt}
+        variant="constrained"
+        sizes={sizes}
+        fill
+      />
     </div>
     {(heading || text || place) && (
       <figcaption class="print_caption">
@@ -90,13 +92,10 @@ const looks = [
       position: relative;
       width: 100%;
       padding: var(--_mat);
-      background-color: var(--light-100);
-      color: var(--dark-900);
+      background-color: var(--print);
+      color: var(--on-print);
       rotate: var(--_tilt, 0deg);
-      box-shadow:
-        0 1.875rem 3.75rem -1.125rem rgb(38 38 38 / 22%),
-        0 0.625rem 1.375rem -0.625rem rgb(38 38 38 / 12%),
-        0 0.0625rem 0.125rem rgb(38 38 38 / 6%);
+      box-shadow: var(--shadow-print);
       transition:
         rotate 900ms var(--hover-ease),
         scale 900ms var(--hover-ease);
@@ -108,7 +107,7 @@ const looks = [
       }
     }
 
-    .print_wrap > .print_tape {
+    .print_tape {
       position: absolute;
       top: -1.4rem;
       left: 50%;
@@ -118,41 +117,37 @@ const looks = [
       translate: -50% 0;
       rotate: -2.5deg;
       opacity: 0.92;
-      object-fit: contain;
       pointer-events: none;
     }
 
     .print_photo {
       aspect-ratio: var(--_ratio, 4 / 3);
+      position: relative;
       overflow: clip;
-      & > .image {
-        width: 100%;
-        height: 100%;
-      }
     }
 
     .print_caption {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      padding: 1rem 0.3rem 0.5rem;
+      gap: var(--space-1);
+      padding: var(--space-3) var(--space-1) var(--space-1);
     }
 
     .print_caption em {
       font-style: italic;
-      color: var(--brand-700);
+      color: var(--print-accent);
     }
 
     .print_text {
-      line-height: 1.5;
-      color: var(--stone-700);
+      line-height: var(--line-height-text);
+      color: var(--on-print-2);
     }
 
     .print_place {
       font-family: var(--secondary-family);
       font-style: italic;
-      line-height: 1.3;
-      color: var(--brand-700);
+      line-height: var(--line-height-large);
+      color: var(--print-accent);
     }
   }
 </style>

@@ -34,7 +34,9 @@ const emailError = "Please enter an email address like name@example.com.";
   <!-- Journey form -->
   <Section theme="white" paddingTop="small" aria-labelledby="journey-title">
     <ContentWrapper centered>
-      <Heading tag="h1" id="journey-title">Create My <em>Journey</em></Heading>
+      <Heading tag="h1" id="journey-title">
+        Create My <em>Journey</em>
+      </Heading>
       <Paragraph class="margin-top-3 color-faded" maxWidth={64}>
         Four short parts. Only your name and email are required, and nothing is
         owed until you're ready to book.
@@ -52,18 +54,16 @@ const emailError = "Please enter an email address like name@example.com.";
         hint="Tick as many as you like. A bit of safari and a bit of luxury is a fine mix."
       >
         <TickGrid>
-          {
-            COLLECTION.map((line) => (
-              <Choice
-                variant="tile"
-                name="experience"
-                value={line.line}
-                label={line.name}
-                hint={line.formText}
-                image={photo(line.photo)}
-              />
-            ))
-          }
+          {COLLECTION.map((line) => (
+            <Choice
+              variant="tile"
+              name="experience"
+              value={line.line}
+              label={line.name}
+              hint={line.formText}
+              image={photo(line.photo)}
+            />
+          ))}
           <Choice
             variant="banner"
             name="experience"
@@ -77,11 +77,9 @@ const emailError = "Please enter an email address like name@example.com.";
 
       <Fieldset step={2} legend="Anywhere in particular?" optional>
         <TickGrid variant="chips">
-          {
-            FORM_PLACES.map(({ value, label }) => (
-              <Choice variant="chip" name="place" value={value} label={label} />
-            ))
-          }
+          {FORM_PLACES.map(({ value, label }) => (
+            <Choice variant="chip" name="place" value={value} label={label} />
+          ))}
           <Choice
             variant="chip"
             name="place"
@@ -152,7 +150,7 @@ const emailError = "Please enter an email address like name@example.com.";
           id="message"
           name="message"
           label="Anything else we should know?"
-          rows={4}
+          minLines={4}
           placeholder="A milestone, a place you've always wanted to see, how you like your days"
           optional
         />
@@ -199,7 +197,9 @@ const emailError = "Please enter an email address like name@example.com.";
         details only to plan your journey.
       </Fragment>
       <Fragment slot="thanks">
-        <Heading variant="h3">Thank you. <em>We've got it.</em></Heading>
+        <Heading variant="h3">
+          Thank you. <em>We've got it.</em>
+        </Heading>
         <p>
           We'll reply personally{" "}
           <span class="review-mark">within one working day</span>, South African
@@ -216,14 +216,20 @@ const emailError = "Please enter an email address like name@example.com.";
   <!-- Question form -->
   <Section theme="sand" id="contact" aria-labelledby="question-title">
     <ContentWrapper variant="columns" column1Class="align-self-start">
-      <Heading id="question-title">Just have a <em>question?</em></Heading>
+      <Heading id="question-title">
+        Just have a <em>question?</em>
+      </Heading>
       <Paragraph class="margin-top-4" maxWidth={40}>
         Ask us anything. A travel manager will reply personally{" "}
         <span class="review-mark">within one working day</span>.
       </Paragraph>
       <Paragraph class="margin-top-3">
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
-        WhatsApp <a href={WHATSAPP.href} rel="noopener">{WHATSAPP.label}</a>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <br />
+        WhatsApp{" "}
+        <a href={WHATSAPP.href} rel="noopener">
+          {WHATSAPP.label}
+        </a>
       </Paragraph>
       <EnquiryForm
         slot="column2"
@@ -235,7 +241,7 @@ const emailError = "Please enter an email address like name@example.com.";
           id="ask-message"
           name="message"
           label="Your question"
-          rows={4}
+          minLines={4}
           maxlength={5000}
           error="Please write your question."
           required
@@ -263,7 +269,9 @@ const emailError = "Please enter an email address like name@example.com.";
         </Fieldset>
         <Fragment slot="note">We use your details only to answer you.</Fragment>
         <Fragment slot="thanks">
-          <Heading tag="h3">Thank you. <em>We've got it.</em></Heading>
+          <Heading tag="h3">
+            Thank you. <em>We've got it.</em>
+          </Heading>
           <p>We'll reply to you by email.</p>
         </Fragment>
       </EnquiryForm>

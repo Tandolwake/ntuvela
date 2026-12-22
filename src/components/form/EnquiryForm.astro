@@ -56,15 +56,21 @@ const thanks = await slotContent(Astro.slots, "thanks");
       />
       <Fragment set:html={content} />
       <div class="enquiry-form_send">
-        <Button element="button" type="submit">{submitLabel}</Button>
+        <Button element="button" type="submit">
+          {submitLabel}
+        </Button>
         <p class="enquiry-form_note text-style-small">
-          <Fragment set:html={note} />
-          {" "}<a href="/privacy-policy">Privacy policy</a>. This site is
-          protected by reCAPTCHA, and Google's{" "}
-          <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>
-          {" "}and{" "}
-          <a href="https://policies.google.com/terms" rel="noopener">terms</a>
-          {" "}apply.
+          <Fragment set:html={note} />{" "}
+          <a href="/privacy-policy">Privacy policy</a>. This site is protected
+          by reCAPTCHA, and Google's{" "}
+          <a href="https://policies.google.com/privacy" rel="noopener">
+            privacy policy
+          </a>{" "}
+          and{" "}
+          <a href="https://policies.google.com/terms" rel="noopener">
+            terms
+          </a>{" "}
+          apply.
         </p>
         <p class="enquiry-form_error" role="alert" data-enquiry-error hidden>
           Sorry, that didn't send. {keeps} still here, so please try again, or
@@ -337,12 +343,9 @@ const thanks = await slotContent(Astro.slots, "thanks");
         display: none;
       }
 
-      & > .form-fieldset {
-        padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
-        & + .form-fieldset {
-          padding-top: clamp(2rem, 4vw, 3rem);
-          border-top: var(--border-width) solid var(--border);
-        }
+      & > fieldset + fieldset {
+        padding-top: var(--space-6);
+        border-top: var(--border-width) solid var(--border);
       }
     }
 
@@ -355,7 +358,7 @@ const thanks = await slotContent(Astro.slots, "thanks");
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1rem 2rem;
+      gap: var(--space-3) var(--space-5);
       padding-top: var(--space-5);
       border-top: var(--border-width) solid var(--border);
       & [aria-disabled="true"] {
@@ -366,7 +369,7 @@ const thanks = await slotContent(Astro.slots, "thanks");
 
     .enquiry-form_note {
       flex: 1 1 20rem;
-      line-height: 1.55;
+      line-height: var(--line-height-text);
       color: var(--text-2);
     }
 

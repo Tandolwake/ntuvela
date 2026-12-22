@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
       </a>
       <p class="footer_tagline">{TAGLINE}</p>
       <nav aria-label="Footer">
-        <ul class="footer_main text-style-h6" role="list">
+        <ul class="footer_main text-style-h6">
           {MAIN_NAV.map(({ label, href }) => (
             <li>
               <a class="footer_link" href={href}>
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
             </li>
           ))}
         </ul>
-        <ul class="footer_more text-style-label" role="list">
+        <ul class="footer_more text-style-label">
           {MORE_NAV.map(({ label, href }) => (
             <li>
               <a class="footer_link" href={href}>
@@ -70,7 +70,7 @@ const year = new Date().getFullYear();
         <span>
           © {year} {SITE_NAME}
         </span>
-        <ul class="footer_policies" role="list">
+        <ul class="footer_policies">
           {LEGAL_NAV.map(({ label, href }) => (
             <li>
               <a class="footer_link" href={href}>
@@ -108,7 +108,9 @@ const year = new Date().getFullYear();
     });
     const update = () => {
       const now = Object.fromEntries(
-        format.formatToParts(new Date()).map(({ type, value }) => [type, value]),
+        format
+          .formatToParts(new Date())
+          .map(({ type, value }) => [type, value]),
       );
       const hour = Number(now.hour);
       const open =
@@ -127,7 +129,7 @@ const year = new Date().getFullYear();
   @layer components {
     .footer_wrap {
       padding: var(--section-space-medium) var(--site-margin) var(--space-6);
-      background-color: var(--dark-800);
+      background-color: var(--background-footer);
       text-align: center;
     }
 
@@ -160,13 +162,13 @@ const year = new Date().getFullYear();
     }
 
     .footer_main {
-      gap: var(--space-2) 3rem;
+      gap: var(--space-2) var(--space-6);
       margin-bottom: var(--space-4);
       color: var(--text);
     }
 
     .footer_more {
-      gap: var(--space-2) 2.25rem;
+      gap: var(--space-2) var(--space-5);
       margin-bottom: var(--space-6);
     }
 
@@ -218,11 +220,11 @@ const year = new Date().getFullYear();
     }
 
     .footer_policies {
-      gap: var(--space-1) 1.25rem;
+      gap: var(--space-1) var(--space-4);
     }
 
     .footer_social {
-      gap: 1.25rem;
+      gap: var(--space-4);
     }
   }
 </style>

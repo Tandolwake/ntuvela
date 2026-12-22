@@ -56,34 +56,31 @@ const themes = ["theme-brand", "theme-dark", undefined];
     gap="large"
     aria-label="Places in South Africa"
   >
-    {
-      DESTINATIONS.map((place, i) => (
-        <ContentWrapper
-          variant="contain"
-          class={themes[i % themes.length]}
-          reverse={i % 2 === 0}
-          id={place.id}
-        >
-          <Heading variant="h3">{place.name}</Heading>
-          <Paragraph class="margin-top-3">{place.text}</Paragraph>
-          <WhenToGo text={place.whenToGo} />
-          <p>
-            <Button
-              variant="text"
-              href={`/create-my-journey?place=${place.id}`}
-            >
-              {place.addLabel}
-            </Button>
-          </p>
-          <Img
-            slot="column2" variant="constrained" sizes={HALF}
-            src={photo(place.photo)}
-            alt={place.photoAlt}
-            position={place.photoPosition}
-          />
-        </ContentWrapper>
-      ))
-    }
+    {DESTINATIONS.map((place, i) => (
+      <ContentWrapper
+        variant="contain"
+        class={themes[i % themes.length]}
+        reverse={i % 2 === 0}
+        id={place.id}
+      >
+        <Heading variant="h3">{place.name}</Heading>
+        <Paragraph class="margin-top-3">{place.text}</Paragraph>
+        <WhenToGo text={place.whenToGo} />
+        <p>
+          <Button variant="text" href={`/create-my-journey?place=${place.id}`}>
+            {place.addLabel}
+          </Button>
+        </p>
+        <Img
+          slot="column2"
+          variant="constrained"
+          sizes={HALF}
+          src={photo(place.photo)}
+          alt={place.photoAlt}
+          position={place.photoPosition}
+        />
+      </ContentWrapper>
+    ))}
   </Section>
 
   <!-- Beyond South Africa -->
@@ -113,7 +110,12 @@ const themes = ["theme-brand", "theme-dark", undefined];
       <ButtonWrapper>
         <Button href="/create-my-journey">Create My Journey</Button>
       </ButtonWrapper>
-      <Img slot="column2" variant="constrained" sizes={HALF} src={photo("table-mountain-light")} />
+      <Img
+        slot="column2"
+        variant="constrained"
+        sizes={HALF}
+        src={photo("table-mountain-light")}
+      />
     </ContentWrapper>
   </Section>
 </BaseLayout>

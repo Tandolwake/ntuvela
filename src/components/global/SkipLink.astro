@@ -10,8 +10,11 @@ interface Props {
   label?: string;
 }
 
-const { render = true, target = "main", label = "Skip to content" } =
-  Astro.props;
+const {
+  render = true,
+  target = "main",
+  label = "Skip to content",
+} = Astro.props;
 ---
 
 {render && (

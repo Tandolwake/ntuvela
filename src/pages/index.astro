@@ -32,7 +32,9 @@ import { HALF, photo } from "@/utils/photo.ts";
     image={photo("lodge-terrace")}
   >
     <Button href="/create-my-journey">Create My Journey</Button>
-    <Button variant="link" href="#collection">Explore the Collection</Button>
+    <Button variant="link" href="#collection">
+      Explore the Collection
+    </Button>
   </HeroMain>
 
   <!-- The Collection -->
@@ -50,7 +52,9 @@ import { HALF, photo } from "@/utils/photo.ts";
       </Paragraph>
     </ContentWrapper>
     <TouchPrints />
-    <Button variant="link" href="/the-ntuvela-touch">See all six steps</Button>
+    <Button variant="link" href="/the-ntuvela-touch">
+      See all six steps
+    </Button>
   </Section>
 
   <!-- Our story -->
@@ -70,7 +74,9 @@ import { HALF, photo } from "@/utils/photo.ts";
   <!-- Who we host -->
   <Section theme="white" id="who" aria-labelledby="who-title">
     <ContentWrapper variant="heading">
-      <Heading id="who-title" data-motion="words">Who we <em>host</em></Heading>
+      <Heading id="who-title" data-motion="words">
+        Who we <em>host</em>
+      </Heading>
       <Paragraph slot="column2" data-motion="rise">
         No two guests are alike. These are some of the people we plan for,
         including students, academics and institutions through{" "}
@@ -78,19 +84,17 @@ import { HALF, photo } from "@/utils/photo.ts";
       </Paragraph>
     </ContentWrapper>
     <Grid xsmall={1} small={2} large={3}>
-      {
-        HOSTED.map(({ photo: name, title, text }) => (
-          <div data-motion="rise">
-            <Card
-              variant="stacked"
-              image={photo(name)}
-              heading={title}
-              text={text}
-              sizes="(width >= 64rem) 33vw, (width >= 30rem) 50vw, 100vw"
-            />
-          </div>
-        ))
-      }
+      {HOSTED.map(({ photo: name, title, text }) => (
+        <div data-motion="rise">
+          <Card
+            variant="stacked"
+            image={photo(name)}
+            heading={title}
+            text={text}
+            sizes="(width >= 64rem) 33vw, (width >= 30rem) 50vw, 100vw"
+          />
+        </div>
+      ))}
     </Grid>
   </Section>
 
@@ -105,9 +109,16 @@ import { HALF, photo } from "@/utils/photo.ts";
         the people we'd like you to meet.
       </Paragraph>
       <ButtonWrapper>
-        <Button href="/destinations" emphasis="secondary">Destinations</Button>
+        <Button href="/destinations" emphasis="secondary">
+          Destinations
+        </Button>
       </ButtonWrapper>
-      <Img slot="column2" variant="constrained" sizes={HALF} src={photo("camps-bay-dusk")} />
+      <Img
+        slot="column2"
+        variant="constrained"
+        sizes={HALF}
+        src={photo("camps-bay-dusk")}
+      />
     </ContentWrapper>
   </Section>
 
@@ -125,7 +136,12 @@ import { HALF, photo } from "@/utils/photo.ts";
       <ButtonWrapper>
         <Button href="/create-my-journey">Create My Journey</Button>
       </ButtonWrapper>
-      <Img slot="column2" variant="constrained" sizes={HALF} src={photo("coast-sunrise")} />
+      <Img
+        slot="column2"
+        variant="constrained"
+        sizes={HALF}
+        src={photo("coast-sunrise")}
+      />
     </ContentWrapper>
   </Section>
 

@@ -34,12 +34,16 @@ const { render = true } = Astro.props;
           <p>
             Nothing beyond the essentials runs until you accept. You can change
             your mind at any time under "Cookie settings" at the bottom of every
-            page. Read more in our <a href="/cookie-policy">cookie policy</a> and{" "}
-            <a href="/privacy-policy">privacy policy</a>.
+            page. Read more in our <a href="/cookie-policy">cookie policy</a>{" "}
+            and <a href="/privacy-policy">privacy policy</a>.
           </p>
         </div>
         <div class="cookie-bar_actions">
-          <button class="cookie-bar_choice" type="button" data-consent="decline">
+          <button
+            class="cookie-bar_choice"
+            type="button"
+            data-consent="decline"
+          >
             Decline
           </button>
           <button class="cookie-bar_choice" type="button" data-consent="accept">
@@ -75,7 +79,6 @@ const { render = true } = Astro.props;
     const queue = (page.dataLayer ??= []);
     // Google's tag reads the `arguments` object itself, so this can't be an arrow function.
     page.gtag = function () {
-      // eslint-disable-next-line prefer-rest-params
       queue.push(arguments);
     };
     page.gtag("consent", "default", {
@@ -176,9 +179,8 @@ const { render = true } = Astro.props;
       position: fixed;
       inset: auto 0 0;
       z-index: 90;
-      border-top: var(--border-width) solid
-        color-mix(in srgb, var(--brand-500) 55%, transparent);
-      box-shadow: 0 -0.5rem 2rem rgb(0 0 0 / 18%);
+      border-top: var(--border-width) solid var(--accent);
+      box-shadow: var(--shadow-bar);
     }
 
     .cookie-bar_layout {
@@ -195,7 +197,7 @@ const { render = true } = Astro.props;
         flex-direction: row;
         justify-content: space-between;
         align-items: end;
-        gap: 2.5rem;
+        gap: var(--space-6);
       }
     }
 
@@ -204,7 +206,7 @@ const { render = true } = Astro.props;
       flex-direction: column;
       gap: var(--space-1);
       max-width: 54rem;
-      line-height: 1.6;
+      line-height: var(--line-height-text);
       color: var(--text-2);
       & a {
         color: var(--text);
@@ -214,16 +216,16 @@ const { render = true } = Astro.props;
     .cookie-bar_actions {
       display: flex;
       flex: none;
-      gap: 0.75rem;
+      gap: var(--space-2);
     }
 
     .cookie-bar_choice {
       flex: 1;
       min-width: 7.5rem;
       min-height: 2.75rem;
-      padding: 0.6rem 1.25rem;
+      padding: var(--space-2) var(--space-4);
       text-align: center;
-      border: 0.09375rem solid var(--text);
+      border: var(--border-width-strong) solid var(--text);
       font-weight: var(--primary-bold);
       color: var(--text);
       cursor: pointer;

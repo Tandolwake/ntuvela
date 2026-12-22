@@ -17,7 +17,7 @@ const drift = [0.05, -0.04, 0.08, -0.06];
 ---
 
 {render && (
-  <ol class:list={["touch-prints_wrap", className]} role="list">
+  <ol class:list={["touch-prints_wrap", className]}>
     {TOUCH_PREVIEW.map((step, i) => (
       <li class="touch-prints_item" data-drift={drift[i % 4]}>
         <div data-motion="rise">
@@ -59,18 +59,18 @@ const drift = [0.05, -0.04, 0.08, -0.06];
       }
       @media (width >= 64rem) {
         &:nth-child(1) {
-          margin-top: 3.5rem;
+          margin-top: var(--space-7);
         }
         &:nth-child(2) {
           margin-top: 0;
-          margin-inline: -0.5rem;
+          margin-inline: calc(var(--space-1) * -1);
         }
         &:nth-child(3) {
-          margin-top: 6rem;
+          margin-top: var(--space-7);
         }
         &:nth-child(4) {
-          margin-top: 1.5rem;
-          margin-inline-start: -0.75rem;
+          margin-top: var(--space-4);
+          margin-inline-start: calc(var(--space-2) * -1);
         }
       }
     }

@@ -3,147 +3,147 @@
 Free images from Unsplash (Unsplash licence), used only to present the homepage draft. Replace with NtuVela's own photography before launch.
 Chosen on 20 Dec 2026 to match the brand strategy's mood: contemporary African lodges in stone and timber, warm interiors, a single figure in a wide landscape, long tables, heritage villages. No animal-print or safari-cliché styling, no AI images.
 
-| File | Unsplash image | Used for |
-|---|---|---|
-| hero-lodge.jpg | photo-1667987566780-3b31fa5485c8 | Hero: infinity pool over the bushveld |
-| col-wild.jpg | photo-1577971132997-c10be9372519 | NtuVela Wild |
-| col-roots.jpg | photo-1785679626344-1873df34daf6 | NtuVela Roots |
-| col-taste.jpg | photo-1738034950582-271276c5af7d | NtuVela Taste |
-| col-luxe.jpg | photo-1734362815901-24bdeb199da5 | NtuVela Luxe |
-| lodge-lounge.jpg | photo-1779216175784-a67b6da108bb | Luxe (fan) |
-| col-retreat.jpg | photo-1694771169926-abc9a56508c1 | NtuVela Retreat, the anniversary journey |
-| arch-walkway.jpg | photo-1694771170458-3487497fc7d6 | Our Story print, corporate travellers |
-| mood-figure.jpg | photo-1777954129295-0bee766ae9fe | Our Story print, discerning travellers |
-| touch-consult.jpg | photo-1692158962133-6c97ee651ab9 | Touch: Discover you; students and academics |
-| touch-proposal.jpg | photo-1524850011238-e3d235c7d4c9 | Touch: Imagine your journey |
-| touch-welcome.jpg | photo-1786907516173-4528b9c70881 | Touch: Welcome to Africa |
-| hero-coast-road.jpg | photo-1609096782124-22df93809f6a | Touch: Curate every detail |
-| welcome-hills.jpg | photo-1623650149411-3fec3f73ca3d | |
-| care-walkway.jpg | photo-1691883364613-d627099e4d4c | (no longer used) |
-| region-winelands.jpg | photo-1551035929-2e3203e0991b | |
-| region-wild-coast.jpg | photo-1613469148451-f6fdc3206fe0 | |
-| region-learning.jpg | photo-1579109698486-c18c10e509ac | |
-| trip-cape-point.jpg | photo-1682354499691-3ebb4f6da3ee | |
-| trip-ferry.jpg | photo-1579109490876-ccb424b93ad5 | |
-| trip-coast-to-coast.jpg | photo-1680866514940-6383e638270e | |
-| words-oak-road.jpg | photo-1704037184953-89794b28d081 | |
-| invite-dusk.jpg | photo-1581596326467-be575967dbfa | |
-| host-andy.jpg | photo-1767396857504-99375ab21c1a (stock stand-in for Andy) | |
-| host-libalele.jpg | photo-1781040493590-2c73dd49f8b2 (stock stand-in for Libalele) | |
-| region-kruger.jpg | photo-1682397995089-c90be0061192 | |
-| region-kruger-elephants.jpg | photo-1559303971-79e61ad9750d | |
-| region-drakensberg.jpg | photo-1542878909-b444d587c249 | |
-| region-drakensberg-2.jpg | photo-1625750010410-a9359021775c | |
-| region-soweto.jpg | photo-1729766123598-d6d0c2c1d75c | |
-| region-garden-route.jpg | photo-1690969986201-56acaa3794a4 | |
+| File                        | Unsplash image                                                 | Used for                                    |
+| --------------------------- | -------------------------------------------------------------- | ------------------------------------------- |
+| hero-lodge.jpg              | photo-1667987566780-3b31fa5485c8                               | Hero: infinity pool over the bushveld       |
+| col-wild.jpg                | photo-1577971132997-c10be9372519                               | NtuVela Wild                                |
+| col-roots.jpg               | photo-1785679626344-1873df34daf6                               | NtuVela Roots                               |
+| col-taste.jpg               | photo-1738034950582-271276c5af7d                               | NtuVela Taste                               |
+| col-luxe.jpg                | photo-1734362815901-24bdeb199da5                               | NtuVela Luxe                                |
+| lodge-lounge.jpg            | photo-1779216175784-a67b6da108bb                               | Luxe (fan)                                  |
+| col-retreat.jpg             | photo-1694771169926-abc9a56508c1                               | NtuVela Retreat, the anniversary journey    |
+| arch-walkway.jpg            | photo-1694771170458-3487497fc7d6                               | Our Story print, corporate travellers       |
+| mood-figure.jpg             | photo-1777954129295-0bee766ae9fe                               | Our Story print, discerning travellers      |
+| touch-consult.jpg           | photo-1692158962133-6c97ee651ab9                               | Touch: Discover you; students and academics |
+| touch-proposal.jpg          | photo-1524850011238-e3d235c7d4c9                               | Touch: Imagine your journey                 |
+| touch-welcome.jpg           | photo-1786907516173-4528b9c70881                               | Touch: Welcome to Africa                    |
+| hero-coast-road.jpg         | photo-1609096782124-22df93809f6a                               | Touch: Curate every detail                  |
+| welcome-hills.jpg           | photo-1623650149411-3fec3f73ca3d                               |                                             |
+| care-walkway.jpg            | photo-1691883364613-d627099e4d4c                               | (no longer used)                            |
+| region-winelands.jpg        | photo-1551035929-2e3203e0991b                                  |                                             |
+| region-wild-coast.jpg       | photo-1613469148451-f6fdc3206fe0                               |                                             |
+| region-learning.jpg         | photo-1579109698486-c18c10e509ac                               |                                             |
+| trip-cape-point.jpg         | photo-1682354499691-3ebb4f6da3ee                               |                                             |
+| trip-ferry.jpg              | photo-1579109490876-ccb424b93ad5                               |                                             |
+| trip-coast-to-coast.jpg     | photo-1680866514940-6383e638270e                               |                                             |
+| words-oak-road.jpg          | photo-1704037184953-89794b28d081                               |                                             |
+| invite-dusk.jpg             | photo-1581596326467-be575967dbfa                               |                                             |
+| host-andy.jpg               | photo-1767396857504-99375ab21c1a (stock stand-in for Andy)     |                                             |
+| host-libalele.jpg           | photo-1781040493590-2c73dd49f8b2 (stock stand-in for Libalele) |                                             |
+| region-kruger.jpg           | photo-1682397995089-c90be0061192                               |                                             |
+| region-kruger-elephants.jpg | photo-1559303971-79e61ad9750d                                  |                                             |
+| region-drakensberg.jpg      | photo-1542878909-b444d587c249                                  |                                             |
+| region-drakensberg-2.jpg    | photo-1625750010410-a9359021775c                               |                                             |
+| region-soweto.jpg           | photo-1729766123598-d6d0c2c1d75c                               |                                             |
+| region-garden-route.jpg     | photo-1690969986201-56acaa3794a4                               |                                             |
 
 ## Collection journey pages (21 Dec 2026)
 
 Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global and Retreat images were dropped). Unsplash licence, free images only.
 
-| File | Unsplash image | Used for |
-|---|---|---|
-| c/wild-0.jpg | photo-1709402606682-400133d92ab2 | NtuVela Wild journey page |
-| c/wild-1.jpg | photo-1569691105751-88df003de7a4 | NtuVela Wild journey page |
-| c/wild-2.jpg | photo-1781646293333-e9659472a6c7 | NtuVela Wild journey page |
-| c/wild-3.jpg | photo-1784026932532-64c9f62aa8f2 | NtuVela Wild journey page |
-| c/wild-4.jpg | photo-1594916105020-b28f829993b7 | NtuVela Wild journey page |
-| c/wild-5.jpg | photo-1696334872500-3968a5feb631 | NtuVela Wild journey page |
-| c/wild-6.jpg | photo-1516426122078-c23e76319801 | NtuVela Wild journey page |
-| c/wild-7.jpg | photo-1689479665089-91a925c94526 | NtuVela Wild journey page |
-| c/roots-0.jpg | photo-1619024566045-daa214333059 | NtuVela Roots journey page |
-| c/roots-1.jpg | photo-1604614765191-02ea6bdb941b | NtuVela Roots journey page |
-| c/roots-2.jpg | photo-1666990833771-6bb1c3d1ea1e | NtuVela Roots journey page |
-| c/roots-3.jpg | photo-1666991041002-a1faef2d6de0 | NtuVela Roots journey page |
-| c/roots-4.jpg | photo-1771442843497-e69149f26fb2 | NtuVela Roots journey page |
-| c/roots-5.jpg | photo-1646419613733-2a25c0211cd8 | NtuVela Roots journey page |
-| c/roots-6.jpg | photo-1663414278309-e3208f78eedc | NtuVela Roots journey page |
-| c/roots-7.jpg | photo-1733491762566-701553a88e7d | NtuVela Roots journey page |
-| c/roots-8.jpg | photo-1566317866215-abf25901b96c | NtuVela Roots journey page |
-| c/taste-0.jpg | photo-1781935047996-c34074ee9e81 | NtuVela Taste journey page |
-| c/taste-1.jpg | photo-1784451053330-d9b36ff77188 | NtuVela Taste journey page |
-| c/taste-2.jpg | photo-1783443799503-e1587f423bd0 | NtuVela Taste journey page |
-| c/taste-3.jpg | photo-1577106263724-2c8e03bfe9cf | NtuVela Taste journey page |
-| c/taste-4.jpg | photo-1768497262022-2afdf6b1266f | NtuVela Taste journey page |
-| c/taste-5.jpg | photo-1795492340379-78a296cafdc1 | NtuVela Taste journey page |
-| c/taste-6.jpg | photo-1547585758-1b0ca46e0b24 | NtuVela Taste journey page |
-| c/taste-7.jpg | photo-1505685509042-16b1b75030cf | NtuVela Taste journey page |
-| c/taste-8.jpg | photo-1741550865369-e9f6c2c4a084 | NtuVela Taste journey page |
-| c/luxe-0.jpg | photo-1764977224678-65ab06ea020a | NtuVela Luxe journey page |
-| c/luxe-1.jpg | photo-1543261534-09e5f83a86c2 | NtuVela Luxe journey page |
-| c/luxe-2.jpg | photo-1778205015308-1ed324aea202 | NtuVela Luxe journey page |
-| c/luxe-3.jpg | photo-1614576981990-2421cc903807 | NtuVela Luxe journey page |
-| c/luxe-4.jpg | photo-1760564019103-81cd3c225cd1 | NtuVela Luxe journey page |
-| c/luxe-5.jpg | photo-1595708323549-85635381d0d1 | NtuVela Luxe journey page |
-| c/luxe-6.jpg | photo-1774280954999-9758f11f3d41 | NtuVela Luxe journey page |
-| c/luxe-7.jpg | photo-1580060860976-ad392479a766 | NtuVela Luxe journey page |
-| c/global-0.jpg | photo-1728206415817-edd426280277 | NtuVela Global journey page |
-| c/global-1.jpg | photo-1661324992305-afec62cd1b52 | NtuVela Global journey page |
-| c/global-2.jpg | photo-1758270704763-22072a90d3b6 | NtuVela Global journey page |
-| c/global-3.jpg | photo-1758599669009-5a9002c09487 | NtuVela Global journey page |
-| c/global-4.jpg | photo-1663162550974-aaf76bcdeedf | NtuVela Global journey page |
-| c/global-5.jpg | photo-1717525666803-a9886669cbdb | NtuVela Global journey page |
-| c/global-6.jpg | photo-1758270705518-b61b40527e76 | NtuVela Global journey page |
-| c/retreat-0.jpg | photo-1566840021279-9713abd97c05 | NtuVela Retreat journey page |
-| c/retreat-1.jpg | photo-1600334129128-685c5582fd35 | NtuVela Retreat journey page |
-| c/retreat-2.jpg | photo-1524863479829-916d8e77f114 | NtuVela Retreat journey page |
-| c/retreat-3.jpg | photo-1568429584856-c7b4f3849b2b | NtuVela Retreat journey page |
-| c/retreat-4.jpg | photo-1701401942416-bea590efe2ad | NtuVela Retreat journey page |
-| c/retreat-5.jpg | photo-1653485583946-1f6cb7a83650 | NtuVela Retreat journey page |
-| c/retreat-6.jpg | photo-1605122228444-5b0ecb70d404 | NtuVela Retreat journey page |
-| tape.png | Kwetu's own graphic (website graphics/transparent-adhesive-tape-strips-collection) | Tape on prints |
-| paper.jpg | Drawn for NtuVela | Quiet paper texture behind the photo walls (contours.svg is no longer used) |
-| c/wild-8.jpg | https://unsplash.com/photos/1586943353950-95bdbe3207a1 | Collection journey wall (added 21 Dec) |
-| c/wild-9.jpg | https://unsplash.com/photos/1551969014-7d2c4cddf0b6 | Collection journey wall (added 21 Dec) |
-| c/wild-10.jpg | https://unsplash.com/photos/1580737204647-c30845d38436 | Collection journey wall (added 21 Dec) |
-| c/roots-9.jpg | https://unsplash.com/photos/1551779074-800dfbabe013 | Collection journey wall (added 21 Dec) |
-| c/roots-10.jpg | https://unsplash.com/photos/1761416182901-b4fae3717e70 | Collection journey wall (added 21 Dec) |
-| c/taste-9.jpg | https://unsplash.com/photos/1506377247377-2a5b3b417ebb | Collection journey wall (added 21 Dec) |
-| c/taste-10.jpg | https://unsplash.com/photos/1553653760-d787a53b4bbe | Collection journey wall (added 21 Dec) |
-| c/luxe-8.jpg | https://unsplash.com/photos/1474302770737-173ee21bab63 | Collection journey wall (added 21 Dec) |
-| c/luxe-9.jpg | https://unsplash.com/photos/1625513123245-fcb02d69ad12 | Collection journey wall (added 21 Dec) |
-| c/luxe-10.jpg | https://unsplash.com/photos/1757924330358-a48d65664dac | Collection journey wall (added 21 Dec) |
-| c/global-7.jpg | https://unsplash.com/photos/1580644906000-6e953181e153 | Collection journey wall (added 21 Dec) |
-| c/global-8.jpg | https://unsplash.com/photos/1549057446-9f5c6ac91a04 | Collection journey wall (added 21 Dec) |
-| c/global-9.jpg | https://unsplash.com/photos/1627556704353-016baeb12c79 | Collection journey wall (added 21 Dec) |
-| c/retreat-7.jpg | https://unsplash.com/photos/1563196638-8c9457546e5f | Collection journey wall (added 21 Dec) |
-| c/retreat-8.jpg | https://unsplash.com/photos/1690969986201-56acaa3794a4 | Collection journey wall (added 21 Dec) |
-| c/retreat-9.jpg | https://unsplash.com/photos/1773423386572-4ad451dc6c26 | Collection journey wall (added 21 Dec) |
-| touch-discover.jpg | https://unsplash.com/photos/1653762381632-2945469edb7b | Homepage Touch: Discover you |
-| touch-plan.jpg | https://unsplash.com/photos/1488646953014-85cb44e25828 | Homepage Touch: Imagine your journey |
-| touch-detail.jpg | https://unsplash.com/photos/1586718520704-f7f9db04b8c0 | Homepage Touch: Curate every detail |
-| touch-arrive.jpg | https://unsplash.com/photos/1790276319667-f6daf9eb1266 | Homepage Touch: Welcome to Africa |
+| File               | Unsplash image                                                                     | Used for                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| c/wild-0.jpg       | photo-1709402606682-400133d92ab2                                                   | NtuVela Wild journey page                                                   |
+| c/wild-1.jpg       | photo-1569691105751-88df003de7a4                                                   | NtuVela Wild journey page                                                   |
+| c/wild-2.jpg       | photo-1781646293333-e9659472a6c7                                                   | NtuVela Wild journey page                                                   |
+| c/wild-3.jpg       | photo-1784026932532-64c9f62aa8f2                                                   | NtuVela Wild journey page                                                   |
+| c/wild-4.jpg       | photo-1594916105020-b28f829993b7                                                   | NtuVela Wild journey page                                                   |
+| c/wild-5.jpg       | photo-1696334872500-3968a5feb631                                                   | NtuVela Wild journey page                                                   |
+| c/wild-6.jpg       | photo-1516426122078-c23e76319801                                                   | NtuVela Wild journey page                                                   |
+| c/wild-7.jpg       | photo-1689479665089-91a925c94526                                                   | NtuVela Wild journey page                                                   |
+| c/roots-0.jpg      | photo-1619024566045-daa214333059                                                   | NtuVela Roots journey page                                                  |
+| c/roots-1.jpg      | photo-1604614765191-02ea6bdb941b                                                   | NtuVela Roots journey page                                                  |
+| c/roots-2.jpg      | photo-1666990833771-6bb1c3d1ea1e                                                   | NtuVela Roots journey page                                                  |
+| c/roots-3.jpg      | photo-1666991041002-a1faef2d6de0                                                   | NtuVela Roots journey page                                                  |
+| c/roots-4.jpg      | photo-1771442843497-e69149f26fb2                                                   | NtuVela Roots journey page                                                  |
+| c/roots-5.jpg      | photo-1646419613733-2a25c0211cd8                                                   | NtuVela Roots journey page                                                  |
+| c/roots-6.jpg      | photo-1663414278309-e3208f78eedc                                                   | NtuVela Roots journey page                                                  |
+| c/roots-7.jpg      | photo-1733491762566-701553a88e7d                                                   | NtuVela Roots journey page                                                  |
+| c/roots-8.jpg      | photo-1566317866215-abf25901b96c                                                   | NtuVela Roots journey page                                                  |
+| c/taste-0.jpg      | photo-1781935047996-c34074ee9e81                                                   | NtuVela Taste journey page                                                  |
+| c/taste-1.jpg      | photo-1784451053330-d9b36ff77188                                                   | NtuVela Taste journey page                                                  |
+| c/taste-2.jpg      | photo-1783443799503-e1587f423bd0                                                   | NtuVela Taste journey page                                                  |
+| c/taste-3.jpg      | photo-1577106263724-2c8e03bfe9cf                                                   | NtuVela Taste journey page                                                  |
+| c/taste-4.jpg      | photo-1768497262022-2afdf6b1266f                                                   | NtuVela Taste journey page                                                  |
+| c/taste-5.jpg      | photo-1795492340379-78a296cafdc1                                                   | NtuVela Taste journey page                                                  |
+| c/taste-6.jpg      | photo-1547585758-1b0ca46e0b24                                                      | NtuVela Taste journey page                                                  |
+| c/taste-7.jpg      | photo-1505685509042-16b1b75030cf                                                   | NtuVela Taste journey page                                                  |
+| c/taste-8.jpg      | photo-1741550865369-e9f6c2c4a084                                                   | NtuVela Taste journey page                                                  |
+| c/luxe-0.jpg       | photo-1764977224678-65ab06ea020a                                                   | NtuVela Luxe journey page                                                   |
+| c/luxe-1.jpg       | photo-1543261534-09e5f83a86c2                                                      | NtuVela Luxe journey page                                                   |
+| c/luxe-2.jpg       | photo-1778205015308-1ed324aea202                                                   | NtuVela Luxe journey page                                                   |
+| c/luxe-3.jpg       | photo-1614576981990-2421cc903807                                                   | NtuVela Luxe journey page                                                   |
+| c/luxe-4.jpg       | photo-1760564019103-81cd3c225cd1                                                   | NtuVela Luxe journey page                                                   |
+| c/luxe-5.jpg       | photo-1595708323549-85635381d0d1                                                   | NtuVela Luxe journey page                                                   |
+| c/luxe-6.jpg       | photo-1774280954999-9758f11f3d41                                                   | NtuVela Luxe journey page                                                   |
+| c/luxe-7.jpg       | photo-1580060860976-ad392479a766                                                   | NtuVela Luxe journey page                                                   |
+| c/global-0.jpg     | photo-1728206415817-edd426280277                                                   | NtuVela Global journey page                                                 |
+| c/global-1.jpg     | photo-1661324992305-afec62cd1b52                                                   | NtuVela Global journey page                                                 |
+| c/global-2.jpg     | photo-1758270704763-22072a90d3b6                                                   | NtuVela Global journey page                                                 |
+| c/global-3.jpg     | photo-1758599669009-5a9002c09487                                                   | NtuVela Global journey page                                                 |
+| c/global-4.jpg     | photo-1663162550974-aaf76bcdeedf                                                   | NtuVela Global journey page                                                 |
+| c/global-5.jpg     | photo-1717525666803-a9886669cbdb                                                   | NtuVela Global journey page                                                 |
+| c/global-6.jpg     | photo-1758270705518-b61b40527e76                                                   | NtuVela Global journey page                                                 |
+| c/retreat-0.jpg    | photo-1566840021279-9713abd97c05                                                   | NtuVela Retreat journey page                                                |
+| c/retreat-1.jpg    | photo-1600334129128-685c5582fd35                                                   | NtuVela Retreat journey page                                                |
+| c/retreat-2.jpg    | photo-1524863479829-916d8e77f114                                                   | NtuVela Retreat journey page                                                |
+| c/retreat-3.jpg    | photo-1568429584856-c7b4f3849b2b                                                   | NtuVela Retreat journey page                                                |
+| c/retreat-4.jpg    | photo-1701401942416-bea590efe2ad                                                   | NtuVela Retreat journey page                                                |
+| c/retreat-5.jpg    | photo-1653485583946-1f6cb7a83650                                                   | NtuVela Retreat journey page                                                |
+| c/retreat-6.jpg    | photo-1605122228444-5b0ecb70d404                                                   | NtuVela Retreat journey page                                                |
+| tape.png           | Kwetu's own graphic (website graphics/transparent-adhesive-tape-strips-collection) | Tape on prints                                                              |
+| paper.jpg          | Drawn for NtuVela                                                                  | Quiet paper texture behind the photo walls (contours.svg is no longer used) |
+| c/wild-8.jpg       | https://unsplash.com/photos/1586943353950-95bdbe3207a1                             | Collection journey wall (added 21 Dec)                                      |
+| c/wild-9.jpg       | https://unsplash.com/photos/1551969014-7d2c4cddf0b6                                | Collection journey wall (added 21 Dec)                                      |
+| c/wild-10.jpg      | https://unsplash.com/photos/1580737204647-c30845d38436                             | Collection journey wall (added 21 Dec)                                      |
+| c/roots-9.jpg      | https://unsplash.com/photos/1551779074-800dfbabe013                                | Collection journey wall (added 21 Dec)                                      |
+| c/roots-10.jpg     | https://unsplash.com/photos/1761416182901-b4fae3717e70                             | Collection journey wall (added 21 Dec)                                      |
+| c/taste-9.jpg      | https://unsplash.com/photos/1506377247377-2a5b3b417ebb                             | Collection journey wall (added 21 Dec)                                      |
+| c/taste-10.jpg     | https://unsplash.com/photos/1553653760-d787a53b4bbe                                | Collection journey wall (added 21 Dec)                                      |
+| c/luxe-8.jpg       | https://unsplash.com/photos/1474302770737-173ee21bab63                             | Collection journey wall (added 21 Dec)                                      |
+| c/luxe-9.jpg       | https://unsplash.com/photos/1625513123245-fcb02d69ad12                             | Collection journey wall (added 21 Dec)                                      |
+| c/luxe-10.jpg      | https://unsplash.com/photos/1757924330358-a48d65664dac                             | Collection journey wall (added 21 Dec)                                      |
+| c/global-7.jpg     | https://unsplash.com/photos/1580644906000-6e953181e153                             | Collection journey wall (added 21 Dec)                                      |
+| c/global-8.jpg     | https://unsplash.com/photos/1549057446-9f5c6ac91a04                                | Collection journey wall (added 21 Dec)                                      |
+| c/global-9.jpg     | https://unsplash.com/photos/1627556704353-016baeb12c79                             | Collection journey wall (added 21 Dec)                                      |
+| c/retreat-7.jpg    | https://unsplash.com/photos/1563196638-8c9457546e5f                                | Collection journey wall (added 21 Dec)                                      |
+| c/retreat-8.jpg    | https://unsplash.com/photos/1690969986201-56acaa3794a4                             | Collection journey wall (added 21 Dec)                                      |
+| c/retreat-9.jpg    | https://unsplash.com/photos/1773423386572-4ad451dc6c26                             | Collection journey wall (added 21 Dec)                                      |
+| touch-discover.jpg | https://unsplash.com/photos/1653762381632-2945469edb7b                             | Homepage Touch: Discover you                                                |
+| touch-plan.jpg     | https://unsplash.com/photos/1488646953014-85cb44e25828                             | Homepage Touch: Imagine your journey                                        |
+| touch-detail.jpg   | https://unsplash.com/photos/1586718520704-f7f9db04b8c0                             | Homepage Touch: Curate every detail                                         |
+| touch-arrive.jpg   | https://unsplash.com/photos/1790276319667-f6daf9eb1266                             | Homepage Touch: Welcome to Africa                                           |
 
 ## Kwetu's new photos (added 22 Dec 2026, from img/new images)
 
-| File | Source file (licence) | Used on |
-|---|---|---|
-| n/lodge-terrace.jpg | matthias-wesselmann-nYfBQMMEaIw-unsplash.jpg (Unsplash) | Homepage hero |
-| n/camps-bay-dusk.jpg | finding-dan-dan-grinwis-d6QlQivhZWA-unsplash.jpg (Unsplash) | Destinations hero |
-| n/cape-town-aerial.jpg | marlin-clark-kpdWINVf3JI-unsplash.jpg (Unsplash) | Destinations: Cape Town |
-| n/winelands-vineyard.jpg | AdobeStock_1158374287.jpeg (Adobe Stock, supplied by Kwetu) | Destinations: Winelands, Create My Journey |
-| n/robberg.jpg | AdobeStock_205263612.jpeg (Adobe Stock, supplied by Kwetu) | Destinations: Garden Route |
-| n/rhino-calf.jpg | andrew-liu-EunFGVJLPmQ-unsplash.jpg (Unsplash) | Destinations: Kruger |
-| n/hout-bay-coast.jpg | simon-barber-xEBbRY2J_Bo-unsplash.jpg (Unsplash) | Homepage "Yiza, sikubonise" |
-| n/table-mountain-light.jpg | thomas-bennie-B21WLsX6a5c-unsplash.jpg (Unsplash) | Homepage Destinations banner |
-| n/soweto-signpost.jpg | martijn-vonk-ShmrSpIj8kI-unsplash.jpg (Unsplash) | Homepage who card (diaspora) |
-| n/coast-lookout.jpg | tim-johnson-MBPbRnc_3S8-unsplash.jpg (Unsplash) | Homepage who card, Our Story hero |
-| n/long-lunch.jpg | AdobeStock_398511938.jpeg (Adobe Stock, supplied by Kwetu) | Homepage who card (families) |
-| n/joburg-skyline.jpg | pexels-kelly-33622143.jpg (Pexels) | Homepage who card (corporate) |
-| n/rural-hills.jpg | joshua-gaunt-foB8u91Kgrc-unsplash.jpg (Unsplash) | Homepage Roots card, Journeys hero, Create My Journey |
-| n/game-drive.jpg | redcharlie-WQRdXOBJLV0-unsplash.jpg (Unsplash) | Homepage Wild card, Touch step 5, Create My Journey |
-| n/garden-house.jpg | jean-van-wyk-Ad_ICA4VVLk-unsplash.jpg (Unsplash) | Our Story: No two journeys alike |
-| n/kogelberg-coast.jpg | cara-rodriguez-HkdbVykp_Bs-unsplash.jpg (Unsplash) | Inner-page closing banners |
-| n/coast-sunrise.jpg | AdobeStock_677401412.jpeg (Adobe Stock, supplied by Kwetu) | Homepage closing banner, inner closing banners |
-| n/winelands-valley.jpg | matthias-wesselmann-gTL2Xhpnf3E-unsplash.jpg (Unsplash) | Inner-page closing banners |
-| n/white-cove.jpg | AdobeStock_641390311.jpeg (Adobe Stock, supplied by Kwetu) | Inner-page closing banners |
-| n/blyde-canyon.jpg | AdobeStock_533018025.jpeg (Adobe Stock, supplied by Kwetu) | Inner-page closing banners |
-| n/namaqua-flowers.jpg | AdobeStock_893106025.jpeg (Adobe Stock, supplied by Kwetu) | Inner-page closing banners |
-| n/vineyard-peak.jpg | nenad-gataric-2GZvGZh4dJc-unsplash.jpg (Unsplash) | Inner-page closing banners |
-| n/mountain-lake.jpg | craig-frank-7HBYlRq0C7M-unsplash.jpg (Unsplash) | Inner-page closing banners |
-| n/lodge-suite.jpg | despina-galani-dmBzB_RF_nk-unsplash.jpg (Unsplash), cropped | NtuVela Luxe cover (Kwetu asked for a more luxurious photo, 22 Dec) |
-| n/lions-head-clouds.jpg | thomas-bennie-R1_Rt0Xz1_I-unsplash.jpg (Unsplash), cropped | NtuVela Global cover and Educational Travel hero (22 Dec) |
-| col-taste.jpg | (existing) | NtuVela Taste cover now, replacing the vineyard photo (22 Dec) |
+| File                       | Source file (licence)                                       | Used on                                                             |
+| -------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------- |
+| n/lodge-terrace.jpg        | matthias-wesselmann-nYfBQMMEaIw-unsplash.jpg (Unsplash)     | Homepage hero                                                       |
+| n/camps-bay-dusk.jpg       | finding-dan-dan-grinwis-d6QlQivhZWA-unsplash.jpg (Unsplash) | Destinations hero                                                   |
+| n/cape-town-aerial.jpg     | marlin-clark-kpdWINVf3JI-unsplash.jpg (Unsplash)            | Destinations: Cape Town                                             |
+| n/winelands-vineyard.jpg   | AdobeStock_1158374287.jpeg (Adobe Stock, supplied by Kwetu) | Destinations: Winelands, Create My Journey                          |
+| n/robberg.jpg              | AdobeStock_205263612.jpeg (Adobe Stock, supplied by Kwetu)  | Destinations: Garden Route                                          |
+| n/rhino-calf.jpg           | andrew-liu-EunFGVJLPmQ-unsplash.jpg (Unsplash)              | Destinations: Kruger                                                |
+| n/hout-bay-coast.jpg       | simon-barber-xEBbRY2J_Bo-unsplash.jpg (Unsplash)            | Homepage "Yiza, sikubonise"                                         |
+| n/table-mountain-light.jpg | thomas-bennie-B21WLsX6a5c-unsplash.jpg (Unsplash)           | Homepage Destinations banner                                        |
+| n/soweto-signpost.jpg      | martijn-vonk-ShmrSpIj8kI-unsplash.jpg (Unsplash)            | Homepage who card (diaspora)                                        |
+| n/coast-lookout.jpg        | tim-johnson-MBPbRnc_3S8-unsplash.jpg (Unsplash)             | Homepage who card, Our Story hero                                   |
+| n/long-lunch.jpg           | AdobeStock_398511938.jpeg (Adobe Stock, supplied by Kwetu)  | Homepage who card (families)                                        |
+| n/joburg-skyline.jpg       | pexels-kelly-33622143.jpg (Pexels)                          | Homepage who card (corporate)                                       |
+| n/rural-hills.jpg          | joshua-gaunt-foB8u91Kgrc-unsplash.jpg (Unsplash)            | Homepage Roots card, Journeys hero, Create My Journey               |
+| n/game-drive.jpg           | redcharlie-WQRdXOBJLV0-unsplash.jpg (Unsplash)              | Homepage Wild card, Touch step 5, Create My Journey                 |
+| n/garden-house.jpg         | jean-van-wyk-Ad_ICA4VVLk-unsplash.jpg (Unsplash)            | Our Story: No two journeys alike                                    |
+| n/kogelberg-coast.jpg      | cara-rodriguez-HkdbVykp_Bs-unsplash.jpg (Unsplash)          | Inner-page closing banners                                          |
+| n/coast-sunrise.jpg        | AdobeStock_677401412.jpeg (Adobe Stock, supplied by Kwetu)  | Homepage closing banner, inner closing banners                      |
+| n/winelands-valley.jpg     | matthias-wesselmann-gTL2Xhpnf3E-unsplash.jpg (Unsplash)     | Inner-page closing banners                                          |
+| n/white-cove.jpg           | AdobeStock_641390311.jpeg (Adobe Stock, supplied by Kwetu)  | Inner-page closing banners                                          |
+| n/blyde-canyon.jpg         | AdobeStock_533018025.jpeg (Adobe Stock, supplied by Kwetu)  | Inner-page closing banners                                          |
+| n/namaqua-flowers.jpg      | AdobeStock_893106025.jpeg (Adobe Stock, supplied by Kwetu)  | Inner-page closing banners                                          |
+| n/vineyard-peak.jpg        | nenad-gataric-2GZvGZh4dJc-unsplash.jpg (Unsplash)           | Inner-page closing banners                                          |
+| n/mountain-lake.jpg        | craig-frank-7HBYlRq0C7M-unsplash.jpg (Unsplash)             | Inner-page closing banners                                          |
+| n/lodge-suite.jpg          | despina-galani-dmBzB_RF_nk-unsplash.jpg (Unsplash), cropped | NtuVela Luxe cover (Kwetu asked for a more luxurious photo, 22 Dec) |
+| n/lions-head-clouds.jpg    | thomas-bennie-R1_Rt0Xz1_I-unsplash.jpg (Unsplash), cropped  | NtuVela Global cover and Educational Travel hero (22 Dec)           |
+| col-taste.jpg              | (existing)                                                  | NtuVela Taste cover now, replacing the vineyard photo (22 Dec)      |
 
 ### More of Kwetu's new photos (22 Dec 2026: Kwetu asked to use all of them, replacing every older photo except the hosts' portraits)
 
@@ -185,26 +185,28 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 
 ### Kwetu's latest photos (added 22 Dec 2026, afternoon)
 
-| File | Source file | Used on |
-|---|---|---|
-| n/cape-town-airport.jpg | 0001118772_resized_airportsacsacapetown01201910221.jpg (source not recorded: confirm rights before launch) | Homepage Touch print and Touch page: Welcome to Africa |
-| n/bunny-chow.jpg | images (1).jpeg (source not recorded: confirm rights before launch) | NtuVela Taste wall |
-| n/braai-platter.jpg | South-African-Food.jpg (source not recorded: confirm rights before launch) | NtuVela Taste wall |
-| n/city-devils-peak.jpg | anna-sullivan-ctQ0AGGdarM-unsplash.jpg (Unsplash) | NtuVela Global wall |
-| n/thatched-manor.jpg | colin-watts-IAYOF4rTR3w-unsplash.jpg (Unsplash) | NtuVela Luxe wall |
-| n/mandela-mural.jpg | gregory-fullard-H4l6KUy3E6w-unsplash.jpg (Unsplash) | NtuVela Roots wall |
-| n/hotel-gate.jpg | matt-halls-7kYfhku6X2w-unsplash.jpg (Unsplash) | NtuVela Luxe wall |
-| n/potjie-fire.jpg | sinethemba-gomba-bznQw1Aoswo-unsplash.jpg (Unsplash) | NtuVela Taste wall |
-| n/mandela-arrival.jpg | stefan-szankowski-jl_Q2K1QXVM-unsplash.jpg (Unsplash) | NtuVela Roots wall |
-| n/kitchen-together.jpg | sweet-life-iFJoOA9YiCo-unsplash.jpg (Unsplash) | Taste wall, homepage Touch print (Discover you) |
-| n/table-cheers.jpg | sweet-life-zbI9maUvcaM-unsplash.jpg (Unsplash) | Homepage couples and families card, Touch page: Discover you |
-| n/union-buildings.jpg | tommy-fogelberg-NfiHFew7OpI-unsplash.jpg (Unsplash) | NtuVela Global wall |
+| File                    | Source file                                                                                                | Used on                                                      |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| n/cape-town-airport.jpg | 0001118772_resized_airportsacsacapetown01201910221.jpg (source not recorded: confirm rights before launch) | Homepage Touch print and Touch page: Welcome to Africa       |
+| n/bunny-chow.jpg        | images (1).jpeg (source not recorded: confirm rights before launch)                                        | NtuVela Taste wall                                           |
+| n/braai-platter.jpg     | South-African-Food.jpg (source not recorded: confirm rights before launch)                                 | NtuVela Taste wall                                           |
+| n/city-devils-peak.jpg  | anna-sullivan-ctQ0AGGdarM-unsplash.jpg (Unsplash)                                                          | NtuVela Global wall                                          |
+| n/thatched-manor.jpg    | colin-watts-IAYOF4rTR3w-unsplash.jpg (Unsplash)                                                            | NtuVela Luxe wall                                            |
+| n/mandela-mural.jpg     | gregory-fullard-H4l6KUy3E6w-unsplash.jpg (Unsplash)                                                        | NtuVela Roots wall                                           |
+| n/hotel-gate.jpg        | matt-halls-7kYfhku6X2w-unsplash.jpg (Unsplash)                                                             | NtuVela Luxe wall                                            |
+| n/potjie-fire.jpg       | sinethemba-gomba-bznQw1Aoswo-unsplash.jpg (Unsplash)                                                       | NtuVela Taste wall                                           |
+| n/mandela-arrival.jpg   | stefan-szankowski-jl_Q2K1QXVM-unsplash.jpg (Unsplash)                                                      | NtuVela Roots wall                                           |
+| n/kitchen-together.jpg  | sweet-life-iFJoOA9YiCo-unsplash.jpg (Unsplash)                                                             | Taste wall, homepage Touch print (Discover you)              |
+| n/table-cheers.jpg      | sweet-life-zbI9maUvcaM-unsplash.jpg (Unsplash)                                                             | Homepage couples and families card, Touch page: Discover you |
+| n/union-buildings.jpg   | tommy-fogelberg-NfiHFew7OpI-unsplash.jpg (Unsplash)                                                        | NtuVela Global wall                                          |
 
 ## Destinations, 22 Dec 2026 (Unsplash licence, free for commercial use)
+
 - n/durban.jpg: surfers off a Durban pier, Moses Mabhida Stadium behind. Photo by Weyland Swart, https://unsplash.com/photos/_o9FYmM08js
 - n/cederberg.jpg: sandstone formation, Cederberg. Photo by Sean Brookes, https://unsplash.com/photos/Tn3x6xZRynM
 - n/zulu-kingdom.jpg: woman in Zulu dress dancing. Photo by IDEAL MEDIA CONTENT, https://unsplash.com/photos/6EC6sM4VW2w
 - n/robben-island.jpg: stone watchtower, Robben Island. Photo by Grant Durr, https://unsplash.com/photos/hj8851YEl1s
 
 ## Secretary bird cut-outs, 22 Dec 2026
+
 - chat-bird.webp and n/secretary-bird-cut.webp: cut from n/secretary-bird.jpg (Adobe Stock 1855193130, supplied by Kwetu). Not for use in the logo.

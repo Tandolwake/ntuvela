@@ -20,7 +20,7 @@ import { ORG_REF } from "@/utils/seo.ts";
 export const getStaticPaths = (() =>
   COLLECTION.map((line) => ({
     params: { line: line.line },
-    props: line,
+    props: { ...line },
   }))) satisfies GetStaticPaths;
 
 type Props = CollectionLine;
@@ -55,7 +55,9 @@ const crumbs = [
     image={photo(page.photo)}
     imageAlt={page.photoAlt}
   >
-    <Button variant="link" href="#story">See the journey</Button>
+    <Button variant="link" href="#story">
+      See the journey
+    </Button>
   </HeroMain>
   <Breadcrumbs crumbs={crumbs} />
 
@@ -67,7 +69,8 @@ const crumbs = [
     aria-labelledby="story-title"
   >
     <Heading id="story-title" maxWidth={16}>
-      {`How ${article} ${name} journey `}<em>feels</em>
+      {`How ${article} ${name} journey `}
+      <em>feels</em>
     </Heading>
     <PhotoWall prints={page.prints} />
   </Section>
@@ -85,7 +88,9 @@ const crumbs = [
 
   <!-- More of the Collection -->
   <Section theme="light" aria-labelledby="more-title">
-    <Heading id="more-title">More of the <em>Collection</em></Heading>
+    <Heading id="more-title">
+      More of the <em>Collection</em>
+    </Heading>
     <CollectionRail except={line} />
   </Section>
 
@@ -93,7 +98,8 @@ const crumbs = [
   <Section theme="white" aria-labelledby="close-title">
     <ContentWrapper variant="contain" class="theme-dark">
       <Heading id="close-title" maxWidth={14}>
-        {`What would your ${name} journey `}<em>look like?</em>
+        {`What would your ${name} journey `}
+        <em>look like?</em>
       </Heading>
       <Paragraph class="margin-top-3 color-faded" maxWidth={48}>
         Tell us who's coming and roughly when.
@@ -103,7 +109,12 @@ const crumbs = [
           {`Create ${article} ${name} journey`}
         </Button>
       </ButtonWrapper>
-      <Img slot="column2" variant="constrained" sizes={HALF} src={photo(page.closingPhoto)} />
+      <Img
+        slot="column2"
+        variant="constrained"
+        sizes={HALF}
+        src={photo(page.closingPhoto)}
+      />
     </ContentWrapper>
   </Section>
 </BaseLayout>

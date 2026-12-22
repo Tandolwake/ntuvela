@@ -11,8 +11,7 @@ const { render = true, text } = Astro.props;
 
 {render && text && (
   <p class="when-to-go_wrap">
-    <b class="text-style-label">When to go</b>
-    {text}
+    <b class="text-style-label">When to go</b> {text}
   </p>
 )}
 
@@ -23,7 +22,7 @@ const { render = true, text } = Astro.props;
       margin-block: var(--space-4) var(--space-5);
       & > b {
         display: block;
-        margin-bottom: 0.5rem;
+        margin-bottom: var(--space-1);
       }
     }
   }

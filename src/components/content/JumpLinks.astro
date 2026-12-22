@@ -13,7 +13,7 @@ const { render = true, label, links } = Astro.props;
 
 {render && links.length > 0 && (
   <nav class="jump-links_wrap theme-white surface" aria-label={label}>
-    <ul class="jump-links_list text-style-h6" role="list">
+    <ul class="jump-links_list text-style-h6">
       {links.map(({ href, label: name }) => (
         <li>
           <a class="jump-links_link" href={href}>
@@ -29,7 +29,7 @@ const { render = true, label, links } = Astro.props;
   @layer components {
     .jump-links_list {
       display: flex;
-      gap: 0.5rem 1.75rem;
+      gap: var(--space-1) var(--space-5);
       width: var(--site-width);
       max-width: var(--max-width-main);
       margin-inline: auto;

@@ -12,7 +12,7 @@ const { render = true, items, class: className } = Astro.props;
 ---
 
 {render && items.length > 0 && (
-  <ul class:list={["line-list_wrap", className]} role="list">
+  <ul class:list={["line-list_wrap", className]}>
     {items.map((item) => (
       <li class="line-list_item" set:html={item} />
     ))}
@@ -26,9 +26,9 @@ const { render = true, items, class: className } = Astro.props;
     }
 
     .line-list_item {
-      padding-block: 0.95rem;
+      padding-block: var(--space-3);
       border-top: var(--border-width) solid var(--border);
-      line-height: 1.55;
+      line-height: var(--line-height-text);
       &:last-child {
         border-bottom: var(--border-width) solid var(--border);
       }

@@ -100,13 +100,18 @@ const { render = true } = Astro.props;
 
     .motion [data-motion="zoom"] {
       overflow: clip;
-      & .image {
+      & > .motion_photo {
         scale: 1.1;
         transition: scale 2200ms var(--hover-ease);
       }
-      &.motion-in .image {
+      &.motion-in > .motion_photo {
         scale: 1;
       }
+    }
+
+    .motion_photo {
+      position: absolute;
+      inset: 0;
     }
 
     .motion_word {

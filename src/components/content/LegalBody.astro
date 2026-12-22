@@ -21,7 +21,7 @@ const parts = [
   <div class="legal-body_wrap">
     <nav class="legal-body_contents text-style-small" aria-label="On this page">
       <p class="legal-body_label">On this page</p>
-      <ol class="legal-body_list" role="list">
+      <ol class="legal-body_list">
         {parts.map(({ id, heading }) => (
           <li>
             <a class="legal-body_link" href={`#${id}`} set:html={heading} />
@@ -39,7 +39,7 @@ const parts = [
   @layer components {
     .legal-body_wrap {
       display: grid;
-      gap: 2.5rem 5rem;
+      gap: var(--space-6) var(--space-7);
       align-items: start;
       @media (width >= 64rem) {
         grid-template-columns: 15rem minmax(0, 46rem);
@@ -54,7 +54,7 @@ const parts = [
     }
 
     .legal-body_label {
-      margin-bottom: 0.75rem;
+      margin-bottom: var(--space-2);
       font-weight: var(--primary-bold);
     }
 
@@ -67,10 +67,10 @@ const parts = [
 
     .legal-body_link {
       display: block;
-      padding: 0.35rem 0 0.35rem 1rem;
+      padding: var(--space-1) 0 var(--space-1) var(--space-3);
       margin-inline-start: calc(var(--border-width) * -1);
       border-inline-start: var(--focus-width) solid transparent;
-      line-height: 1.5;
+      line-height: var(--line-height-text);
       color: var(--text-2);
       &:is(:hover, :focus-visible) {
         border-color: var(--heading);

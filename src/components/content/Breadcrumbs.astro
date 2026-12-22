@@ -16,10 +16,15 @@ const path = cleanPath(Astro.url.pathname);
 
 {render && crumbs.length > 0 && (
   <nav
-    class:list={["breadcrumbs_wrap", "theme-white", "surface", first && "first"]}
+    class:list={[
+      "breadcrumbs_wrap",
+      "theme-white",
+      "surface",
+      first && "first",
+    ]}
     aria-label="Breadcrumb"
   >
-    <ol class="breadcrumbs_list text-style-small" role="list">
+    <ol class="breadcrumbs_list text-style-small">
       {crumbs.map(({ label, href = path }) => (
         <li class="breadcrumbs_item">
           {href === path ? (
@@ -46,7 +51,7 @@ const path = cleanPath(Astro.url.pathname);
     .breadcrumbs_list {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: var(--space-1);
       width: var(--site-width);
       max-width: var(--max-width-main);
       margin-inline: auto;
@@ -56,11 +61,14 @@ const path = cleanPath(Astro.url.pathname);
 
     .breadcrumbs_item + .breadcrumbs_item::before {
       content: "/" / "";
-      margin-inline-end: 0.5rem;
+      margin-inline-end: var(--space-1);
       opacity: 0.6;
     }
 
     .breadcrumbs_link {
+      display: inline-block;
+      padding-block: var(--space-1);
+      margin-block: calc(var(--space-1) * -1);
       text-underline-offset: 0.3em;
       @media (hover: hover) {
         &:hover {

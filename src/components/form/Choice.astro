@@ -124,8 +124,8 @@ const {
     .form-choice_mark {
       --_mark: transparent;
       --_mark-hover: var(--background-2);
-      --_mark-chosen: var(--dark-700);
-      --_ink: var(--light-100);
+      --_mark-chosen: var(--solid);
+      --_ink: var(--on-photo);
 
       flex: none;
       display: grid;
@@ -133,7 +133,7 @@ const {
       width: 1.2rem;
       height: 1.2rem;
       background-color: var(--_mark);
-      border: 0.09375rem solid var(--border-strong);
+      border: var(--border-width-strong) solid var(--border-strong);
       border-radius: var(--radius-small);
       transition:
         background-color var(--hover-duration) var(--hover-ease),
@@ -237,23 +237,32 @@ const {
       }
     }
 
+    /* A chosen chip fills, so it needs no box of its own. */
     .form-choice.chip {
-      padding: 0.75rem 1.1rem;
+      & > .form-choice_mark {
+        display: none;
+      }
+      &:has(:checked) {
+        background-color: var(--solid);
+        color: var(--on-solid);
+      }
+      padding: var(--space-2) var(--space-3);
     }
 
     .form-choice.tile {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-rows: auto auto minmax(0, 1fr);
-      column-gap: 0.65rem;
+      column-gap: var(--space-2);
       row-gap: var(--space-1);
-      padding: 0 1rem 1.1rem;
+      padding: 0 var(--space-3) var(--space-3);
       & .form-choice_text {
         font-weight: var(--primary-bold);
       }
       & .form-choice_hint {
         display: none;
         grid-column: 2;
+        align-self: start;
       }
       @media (width >= 48rem) {
         & .form-choice_hint {
@@ -269,7 +278,7 @@ const {
 
     .form-choice_photo {
       grid-column: 1 / -1;
-      margin: 0 -1rem var(--space-2);
+      margin: 0 calc(var(--space-3) * -1) var(--space-2);
       aspect-ratio: 4 / 3;
       overflow: clip;
       & > .image {
@@ -287,12 +296,12 @@ const {
     .form-choice.banner {
       grid-column: 1 / -1;
       flex-wrap: wrap;
-      gap: var(--space-1) 0.75rem;
-      padding: 1.1rem 1.25rem;
+      gap: var(--space-1) var(--space-2);
+      padding: var(--space-3) var(--space-4);
       background-color: var(--background);
       & .form-choice_mark {
-        --_mark-chosen: var(--brand-500);
-        --_ink: var(--dark-900);
+        --_mark-chosen: var(--accent);
+        --_ink: var(--on-accent);
       }
       & .form-choice_text {
         margin-inline-end: var(--space-3);

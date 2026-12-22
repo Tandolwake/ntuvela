@@ -109,9 +109,7 @@ const {
 
 const isLink = element === "link";
 const Tag = isLink ? "a" : "button";
-const tagAttrs = isLink
-  ? { href: href || "#" }
-  : { type: type === "submit" ? undefined : type };
+const tagAttrs = isLink ? { href: href || "#" } : { type };
 
 const marks = { play, close, arrow };
 /* main, link and text are written, the rest are marks with a label. */
@@ -177,7 +175,7 @@ const named = {
       justify-content: center;
       align-items: center;
       gap: var(--space-1);
-      padding: 1.2rem 1.75rem;
+      padding: var(--space-4) var(--space-5);
       background: linear-gradient(
           var(--button-background-hover),
           var(--button-background-hover)
@@ -224,7 +222,7 @@ const named = {
         text-align: start;
       }
       &.link {
-        gap: 1rem;
+        gap: var(--space-3);
         padding-block: var(--space-2);
       }
       & .button_line {

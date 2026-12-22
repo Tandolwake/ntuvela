@@ -52,7 +52,11 @@ const drawerNav: NavItem[] = [
           <span class="nav_bars" aria-hidden="true" />
           Menu
         </button>
-        <a class="nav_logo" href="/" aria-label="NtuVela Travel and Tours, home">
+        <a
+          class="nav_logo"
+          href="/"
+          aria-label="NtuVela Travel and Tours, home"
+        >
           NtuVela
         </a>
         <div class="nav_action">
@@ -66,16 +70,12 @@ const drawerNav: NavItem[] = [
     <dialog class="menu_wrap theme-light" id="menu" aria-label="Menu">
       <div class="menu_top">
         <span class="nav_logo">NtuVela</span>
-        <button
-          class="nav_menu text-style-label"
-          type="button"
-          data-menu-close
-        >
+        <button class="nav_menu text-style-label" type="button" data-menu-close>
           Close
         </button>
       </div>
       <nav class="menu_nav" aria-label="Main">
-        <ul class="menu_list" role="list">
+        <ul class="menu_list">
           {drawerNav.map(({ label, href }) => (
             <li>
               <a
@@ -89,7 +89,7 @@ const drawerNav: NavItem[] = [
             </li>
           ))}
         </ul>
-        <ul class="menu_more" role="list">
+        <ul class="menu_more">
           {MORE_NAV.map(({ label, href }) => (
             <li>
               <a href={href}>{label}</a>
@@ -182,18 +182,14 @@ const drawerNav: NavItem[] = [
       }
 
       &.over:not(.solid) {
-        --button-2-border: color-mix(
-          in srgb,
-          var(--light-100) 75%,
-          transparent
-        );
-        --button-2-text: var(--light-100);
-        --button-2-background-hover: var(--brand-500);
-        --button-2-text-hover: var(--dark-900);
-        --focus: var(--light-100);
+        --button-2-border: color-mix(in srgb, var(--on-photo) 75%, transparent);
+        --button-2-text: var(--on-photo);
+        --button-2-background-hover: var(--accent);
+        --button-2-text-hover: var(--on-accent);
+        --focus: var(--on-photo);
 
         background-color: transparent;
-        color: var(--light-100);
+        color: var(--on-photo);
         box-shadow: none;
       }
 
@@ -219,8 +215,8 @@ const drawerNav: NavItem[] = [
 
     .nav_logo {
       font-family: var(--secondary-family);
-      font-size: 1.5rem;
-      font-weight: 500;
+      font-size: var(--logo-size);
+      font-weight: var(--primary-medium);
       line-height: 1;
       color: inherit;
       text-decoration: none;
@@ -228,7 +224,7 @@ const drawerNav: NavItem[] = [
         order: -1;
       }
       @media (width >= 64rem) {
-        font-size: 1.95rem;
+        font-size: var(--logo-size);
         .nav_layout > & {
           order: 0;
         }
@@ -239,7 +235,7 @@ const drawerNav: NavItem[] = [
       display: inline-flex;
       align-items: center;
       justify-self: start;
-      gap: 0.85rem;
+      gap: var(--space-3);
       min-height: 2.75rem;
       padding: 0;
       background: none;
@@ -310,7 +306,7 @@ const drawerNav: NavItem[] = [
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-block: 0.8rem;
+      padding-block: var(--space-2);
       border-bottom: var(--border-width) solid var(--border);
       color: inherit;
       text-decoration: none;

@@ -7,7 +7,9 @@ import { fileURLToPath } from "node:url";
 
 const INLINE = /<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g;
 
-const headers = (hashes) => `# Written by integrations/security-headers.mjs on every build.
+const headers = (
+  hashes,
+) => `# Written by integrations/security-headers.mjs on every build.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' ${hashes.join(" ")} https://www.googletagmanager.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -50,7 +52,9 @@ export default function securityHeaders() {
           }
         }
         await writeFile(`${root}/_headers`, headers([...hashes].sort()));
-        logger.info(`_headers written, ${hashes.size} inline script(s) allowed`);
+        logger.info(
+          `_headers written, ${hashes.size} inline script(s) allowed`,
+        );
       },
     },
   };
