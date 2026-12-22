@@ -141,3 +141,6 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 | n/namaqua-flowers.jpg | AdobeStock_893106025.jpeg (Adobe Stock, supplied by Kwetu) | Inner-page closing banners |
 | n/vineyard-peak.jpg | nenad-gataric-2GZvGZh4dJc-unsplash.jpg (Unsplash) | Inner-page closing banners |
 | n/mountain-lake.jpg | craig-frank-7HBYlRq0C7M-unsplash.jpg (Unsplash) | Inner-page closing banners |
+| n/lodge-suite.jpg | despina-galani-dmBzB_RF_nk-unsplash.jpg (Unsplash), cropped | NtuVela Luxe cover (Kwetu asked for a more luxurious photo, 22 Dec) |
+| n/lions-head-clouds.jpg | thomas-bennie-R1_Rt0Xz1_I-unsplash.jpg (Unsplash), cropped | NtuVela Global cover and Educational Travel hero (22 Dec) |
+| col-taste.jpg | (existing) | NtuVela Taste cover now, replacing the vineyard photo (22 Dec) |
