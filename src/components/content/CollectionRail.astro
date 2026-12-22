@@ -50,6 +50,7 @@ const lines = COLLECTION.filter(({ line }) => line !== except);
       scroll-snap-type: x proximity;
       scroll-padding-inline: var(--site-margin);
       @media (width >= 64rem) {
+        grid-template-columns: repeat(var(--_count), minmax(0, 1fr));
         width: 100%;
         margin-inline: 0;
         padding-inline: 0;

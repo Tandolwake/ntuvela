@@ -4,6 +4,14 @@ This is **Lumos for Astro**, an Astro component framework styled with plain CSS
 and custom properties. Do not apply conventions from **Lumos for Webflow**.
 Project conventions live in `LUMOS.md` and `.agents/skills/`.
 
+## This project
+
+This is the NtuVela website. Read `README.md` first: it says where words, photos
+and settings live. After any change run `npm run check`, `npm run lint`,
+`npm test` and `npm run build`, and commit `dist/` with the change, because
+Cloudflare publishes it as committed. The repository is public: no secrets,
+client documents or private details.
+
 ## Development
 
 Start the dev server in background mode:

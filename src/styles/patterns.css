@@ -194,7 +194,7 @@
 }
 
 .field-label {
-  display: flex;
+  display: block;
 }
 
 .field-note {

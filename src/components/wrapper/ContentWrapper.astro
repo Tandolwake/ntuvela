@@ -307,6 +307,9 @@ const column2 = await slotContent(Astro.slots, "column2");
       }
       &.contain {
         --_visual-ratio: 1 / 1;
+        @media (width >= 30rem) {
+          --_visual-ratio: 5 / 3;
+        }
         display: grid;
         column-gap: 0;
         row-gap: 0;
