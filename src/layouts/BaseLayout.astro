@@ -2,6 +2,7 @@
 import "@/styles/global.css";
 import BaseHead from "@/components/utility/BaseHead.astro";
 import SkipLink from "@/components/global/SkipLink.astro";
+import Opening from "@/components/global/Opening.astro";
 import PageCurtain from "@/components/global/PageCurtain.astro";
 import Nav from "@/components/global/Nav.astro";
 import Footer from "@/components/global/Footer.astro";
@@ -15,13 +16,27 @@ type Props = SeoProps & {
   theme?: "inherit" | "light" | "white" | "sand" | "dark" | "brand";
   /** Clear header over the page's first section, solid after it. Use when the page opens with `HeroMain`. */
   navOver?: boolean;
+  /** Smaller headings and more room between sections. */
+  calm?: boolean;
+  /** Opening screen with the name, shown once a visit. */
+  opening?: boolean;
 };
 
-const { theme = "inherit", navOver = false, ...seo } = Astro.props;
+const {
+  theme = "inherit",
+  navOver = false,
+  calm = false,
+  opening = false,
+  ...seo
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class:list={[theme !== "inherit" && `theme-${theme}`]}>
+<html
+  lang="en"
+  class:list={[theme !== "inherit" && `theme-${theme}`, calm && "scale-calm"]}
+  data-opening={opening ? "" : undefined}
+>
   <head>
     <BaseHead {...seo} />
     <script is:inline>
@@ -29,7 +44,14 @@ const { theme = "inherit", navOver = false, ...seo } = Astro.props;
         if (sessionStorage.getItem("nv-pt")) {
           sessionStorage.removeItem("nv-pt");
           document.documentElement.classList.add("curtain-in");
-        }
+        } else if (
+          "opening" in document.documentElement.dataset &&
+          !sessionStorage.getItem("nv-open") &&
+          !location.hash &&
+          matchMedia("(prefers-reduced-motion: no-preference)").matches
+        )
+          document.documentElement.classList.add("opening");
+        sessionStorage.setItem("nv-open", "1");
       } catch (e) {}
       if (/[?&]review\b/.test(location.search))
         document.documentElement.classList.add("review");
@@ -38,6 +60,7 @@ const { theme = "inherit", navOver = false, ...seo } = Astro.props;
   </head>
   <body>
     <PageCurtain />
+    <Opening render={opening} />
     <SkipLink />
     <Nav over={navOver} />
     <main id="main" tabindex="-1">

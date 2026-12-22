@@ -46,13 +46,15 @@ const titleId = `${id}-title`;
             >
               <div class="collection-scroll_photo" data-motion="zoom">
                 <div class="collection-scroll_zoom motion_photo">
-                  <Img
-                    src={photo(line.photo)}
-                    variant="constrained"
-                    sizes="(width >= 48rem) 50rem, 84vw"
-                    loading={i < 2 ? "eager" : "lazy"}
-                    fill
-                  />
+                  <div class="collection-scroll_view">
+                    <Img
+                      src={photo(line.photo)}
+                      variant="constrained"
+                      sizes="(width >= 48rem) 56rem, 94vw"
+                      loading={i < 2 ? "eager" : "lazy"}
+                      fill
+                    />
+                  </div>
                 </div>
               </div>
               <div class="collection-scroll_text">
@@ -95,6 +97,13 @@ const titleId = `${id}-title`;
           : 0;
         track.style.translate = `${-progress * distance}px 0`;
         const current = Math.round(progress * last);
+        /* Each view slides a little against its card, as if seen from a window. */
+        cards.forEach((card, i) =>
+          card.style.setProperty(
+            "--_view",
+            `${Math.min(1, Math.max(-1, i - progress * last)) * -5}%`,
+          ),
+        );
         names.forEach((name, i) =>
           name.classList.toggle("current", i === current),
         );
@@ -105,8 +114,13 @@ const titleId = `${id}-title`;
         top = section.getBoundingClientRect().top + scrollY;
         move();
       };
-      const goTo = (i: number) =>
-        scrollTo({ top: top + (distance * i) / last });
+      const goTo = (i: number) => {
+        const y = top + (distance * i) / last;
+        /* Where the page glides, the glide has to do the moving. */
+        if (document.documentElement.classList.contains("glide"))
+          dispatchEvent(new CustomEvent("glide-to", { detail: y }));
+        else scrollTo({ top: y });
+      };
 
       section.classList.add("pinned");
       addEventListener("scroll", () => requestAnimationFrame(move), {
@@ -228,6 +242,12 @@ const titleId = `${id}-title`;
     .collection-scroll_zoom {
       height: 100%;
       transition: scale 1600ms var(--hover-ease);
+    }
+
+    .collection-scroll_view {
+      position: absolute;
+      inset: 0 -6%;
+      translate: var(--_view, 0) 0;
     }
 
     .collection-scroll_text {

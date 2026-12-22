@@ -1,0 +1,117 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+const letters = [..."NtuVela"];
+---
+
+{render && (
+  <div class="opening_wrap theme-light" aria-hidden="true">
+    <span class="opening_name text-style-h1">
+      {letters.map((letter, i) => (
+        <span class="opening_letter" style={`--_delay: ${i * 55}ms`}>
+          <span>{letter}</span>
+        </span>
+      ))}
+    </span>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    /* `opening` is set in the page head, once a visit. The window in this
+       screen starts closed, opens as a small frame, then grows past the edges. */
+    .opening_wrap {
+      display: none;
+      .opening & {
+        position: fixed;
+        inset: 0;
+        z-index: 150;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        animation: opening-window 3100ms both;
+      }
+    }
+
+    .opening_name {
+      display: flex;
+      animation: opening-leave 500ms ease 1000ms both;
+    }
+
+    .opening_letter {
+      overflow: clip;
+      padding-block: 0.1em;
+      & > span {
+        display: inline-block;
+        animation: opening-letter 900ms var(--hover-ease) var(--_delay) both;
+      }
+    }
+  }
+
+  @keyframes opening-letter {
+    from {
+      translate: 0 120%;
+    }
+  }
+
+  @keyframes opening-leave {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes opening-window {
+    0%,
+    34% {
+      clip-path: polygon(
+        evenodd,
+        0% 0%,
+        100% 0%,
+        100% 100%,
+        0% 100%,
+        0% 0%,
+        36% 50%,
+        64% 50%,
+        64% 50%,
+        36% 50%,
+        36% 50%
+      );
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    60% {
+      clip-path: polygon(
+        evenodd,
+        0% 0%,
+        100% 0%,
+        100% 100%,
+        0% 100%,
+        0% 0%,
+        36% 30%,
+        64% 30%,
+        64% 70%,
+        36% 70%,
+        36% 30%
+      );
+      animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    100% {
+      clip-path: polygon(
+        evenodd,
+        0% 0%,
+        100% 0%,
+        100% 100%,
+        0% 100%,
+        0% 0%,
+        0% 0%,
+        100% 0%,
+        100% 100%,
+        0% 100%,
+        0% 0%
+      );
+    }
+  }
+</style>

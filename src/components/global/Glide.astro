@@ -1,0 +1,78 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && <span data-glide-on hidden />}
+
+<script>
+  import Lenis from "lenis";
+
+  /* Mouse-wheel scrolling glides to a stop, and anything marked `data-progress`
+     gets a `--progress` from 0 to 1 as it passes. Touch keeps its own scroll. */
+  const wanted =
+    document.querySelector("[data-glide-on]") &&
+    matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+  if (wanted) {
+    document.documentElement.classList.add("glide");
+
+    const lenis = new Lenis({
+      lerp: 0.085,
+      anchors: true,
+      allowNestedScroll: true,
+      prevent: (node) => !!node.closest("dialog"),
+    });
+
+    addEventListener("glide-to", (event) =>
+      lenis.scrollTo((event as CustomEvent<number>).detail),
+    );
+
+    /* How far each kind has travelled, from its box and the screen height. */
+    const travel: Record<string, (box: DOMRect, screen: number) => number> = {
+      leave: (box) => -box.top / box.height,
+      arrive: (box, screen) => (screen - box.top) / screen,
+      pin: (box, screen) => -box.top / (box.height - screen),
+    };
+    const items = [
+      ...document.querySelectorAll<HTMLElement>("[data-progress]"),
+    ].map((element) => ({
+      element,
+      measure: travel[element.dataset.progress ?? ""],
+      last: -1,
+    }));
+
+    const update = () => {
+      for (const item of items) {
+        if (!item.measure) continue;
+        const raw = item.measure(
+          item.element.getBoundingClientRect(),
+          innerHeight,
+        );
+        const progress = Math.min(1, Math.max(0, raw));
+        if (Math.abs(progress - item.last) < 0.0005) continue;
+        item.last = progress;
+        item.element.style.setProperty("--progress", progress.toFixed(4));
+      }
+    };
+    const frame = (time: number) => {
+      lenis.raf(time);
+      update();
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    /* The glide does the smoothing, so the browser's own must stay out of it. */
+    .glide {
+      scroll-behavior: auto;
+    }
+  }
+</style>

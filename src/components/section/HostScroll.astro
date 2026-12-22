@@ -1,0 +1,198 @@
+---
+import type { ComponentProps } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Img from "@/components/media/Img.astro";
+import { HOSTED } from "@/data/hosts.ts";
+import { photo } from "@/utils/photo.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "id">;
+
+const { render = true, theme = "white", id = "who" } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+{render && (
+  <section
+    class:list={["host-scroll_wrap", "surface", `theme-${theme}`]}
+    id={id}
+    aria-labelledby={titleId}
+  >
+    <div class="host-scroll_top margin-trim">
+      <Heading id={titleId} data-motion="words">
+        Who we <em>host</em>
+      </Heading>
+      <Paragraph
+        class="margin-top-4 color-faded"
+        maxWidth={48}
+        data-motion="rise"
+      >
+        No two guests are alike. These are some of the people we plan for,
+        including students, academics and institutions through{" "}
+        <a href="/collection-global">NtuVela Global</a>.
+      </Paragraph>
+    </div>
+    <ul class="host-scroll_list" style={`--_count: ${HOSTED.length}`}>
+      {HOSTED.map(({ photo: name, title, text }, i) => (
+        <li class="host-scroll_item">
+          <div class="host-scroll_frame">
+            <div class="host-scroll_photo" data-motion="unveil">
+              <div class="motion_photo">
+                <Img
+                  src={photo(name)}
+                  variant="constrained"
+                  sizes="(width >= 64rem) 48vw, 100vw"
+                  fill
+                />
+              </div>
+            </div>
+          </div>
+          <div class:list={["host-scroll_text", i === 0 && "current"]}>
+            <h3 class="text-style-h3">{title}</h3>
+            <p>{text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<script>
+  /* The guest whose words are nearest the middle of the screen has the photo. */
+  const texts = [
+    ...document.querySelectorAll<HTMLElement>(".host-scroll_text"),
+  ];
+  const frames = [
+    ...document.querySelectorAll<HTMLElement>(".host-scroll_frame"),
+  ];
+  const middle = new IntersectionObserver(
+    (entries) => {
+      const found = entries.find((entry) => entry.isIntersecting);
+      if (!found) return;
+      const current = texts.indexOf(found.target as HTMLElement);
+      texts.forEach((text, i) =>
+        text.classList.toggle("current", i === current),
+      );
+      frames.forEach((frame, i) =>
+        frame.classList.toggle("shown", i <= current),
+      );
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  texts.forEach((text) => middle.observe(text));
+</script>
+
+<style is:global>
+  @layer components {
+    .host-scroll_wrap {
+      display: block;
+      padding: var(--section-space-medium) 0;
+    }
+
+    .host-scroll_top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-inline: var(--site-margin);
+      text-align: center;
+    }
+
+    .host-scroll_list {
+      display: grid;
+      gap: var(--space-7) var(--site-gutter);
+      width: 100%;
+      max-width: calc(var(--max-width-main) + var(--site-margin) * 2);
+      margin: var(--space-7) auto 0;
+      padding-inline: var(--site-margin);
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .glide & {
+        @media (width >= 64rem) {
+          grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+          column-gap: clamp(4rem, 8vw, 8rem);
+          row-gap: 0;
+        }
+      }
+    }
+
+    /* On wide screens the photos share one frame that holds still while the
+       words pass, and each photo is drawn up over the one before. */
+    .host-scroll_item {
+      .glide & {
+        @media (width >= 64rem) {
+          display: contents;
+        }
+      }
+    }
+
+    .host-scroll_frame {
+      .glide & {
+        @media (width >= 64rem) {
+          position: sticky;
+          top: 14svh;
+          grid-column: 1;
+          grid-row: 1 / span var(--_count);
+          height: 72svh;
+          clip-path: inset(100% 0 0);
+          transition: clip-path var(--slow-duration) var(--hover-ease);
+          &.shown,
+          .host-scroll_item:first-child > & {
+            clip-path: inset(0);
+          }
+        }
+      }
+    }
+
+    .host-scroll_photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: clip;
+      .glide & {
+        @media (width >= 64rem) {
+          aspect-ratio: auto;
+          height: 100%;
+        }
+      }
+    }
+
+    .host-scroll_text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding-top: var(--space-4);
+      & > h3 {
+        color: var(--heading);
+      }
+      & > p {
+        max-width: 30rem;
+        color: var(--text-2);
+      }
+      .glide & {
+        @media (width >= 64rem) {
+          grid-column: 2;
+          justify-content: center;
+          gap: var(--space-4);
+          min-height: 58svh;
+          padding: 0;
+          & > h3 {
+            transition: color 900ms var(--hover-ease);
+          }
+          &:not(.current) > h3 {
+            color: var(--border-strong);
+          }
+        }
+      }
+    }
+
+    /* The first and last words stop level with the middle of the photo. */
+    .host-scroll_item:is(:first-child, :last-child) > .host-scroll_text {
+      .glide & {
+        @media (width >= 64rem) {
+          min-height: 72svh;
+        }
+      }
+    }
+  }
+</style>

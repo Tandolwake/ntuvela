@@ -1,0 +1,204 @@
+---
+import type { ComponentProps } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import Button from "@/components/Button.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Img from "@/components/media/Img.astro";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "id"> & {
+  /** Section heading. Supports inline markup. */
+  heading: string;
+  /** Body text. Supports inline markup. */
+  text: string;
+  /** Button label. */
+  buttonLabel: string;
+  /** Button destination. */
+  buttonHref: string;
+  /** Six photos. They pass the words in turn, left then right. */
+  photos: { image: ImageMetadata; alt: string }[];
+};
+
+const {
+  render = true,
+  theme = "light",
+  id = "story",
+  heading,
+  text,
+  buttonLabel,
+  buttonHref,
+  photos,
+} = Astro.props;
+
+const titleId = `${id}-title`;
+---
+
+{render && photos.length > 0 && (
+  <section
+    class:list={["story-drift_wrap", "surface", `theme-${theme}`]}
+    id={id}
+    aria-labelledby={titleId}
+    data-progress="pin"
+  >
+    <div class="story-drift_pin">
+      <div class="story-drift_text margin-trim">
+        <Heading id={titleId} variant="h1" data-motion="words">
+          <Fragment set:html={heading} />
+        </Heading>
+        <Paragraph
+          class="margin-block-4 color-faded"
+          maxWidth={40}
+          data-motion="rise"
+        >
+          <Fragment set:html={text} />
+        </Paragraph>
+        <Button variant="link" href={buttonHref} data-motion="rise">
+          {buttonLabel}
+        </Button>
+      </div>
+      <ul class="story-drift_photos">
+        {photos.map(({ image, alt }) => (
+          <li class="story-drift_item">
+            <div class="story-drift_photo" data-motion="unveil">
+              <div class="motion_photo">
+                <Img
+                  src={image}
+                  alt={alt}
+                  fill
+                  variant="constrained"
+                  sizes="(width >= 64rem) 28vw, 50vw"
+                />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .story-drift_wrap {
+      display: block;
+      padding: 0;
+      .glide & {
+        @media (width >= 64rem) {
+          height: 300svh;
+        }
+      }
+    }
+
+    .story-drift_pin {
+      padding: var(--section-space-medium) var(--site-margin);
+      .glide & {
+        @media (width >= 64rem) {
+          position: sticky;
+          top: 0;
+          display: grid;
+          place-items: center;
+          height: 100svh;
+          min-height: 34rem;
+          overflow: clip;
+        }
+      }
+    }
+
+    .story-drift_text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 40rem;
+      margin-inline: auto;
+      text-align: center;
+      @media (width >= 64rem) {
+        max-width: 40vw;
+      }
+    }
+
+    .story-drift_photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5) var(--site-gutter);
+      align-items: start;
+      margin-top: var(--space-7);
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .glide & {
+        @media (width >= 64rem) {
+          position: absolute;
+          inset: 0;
+          display: block;
+          margin: 0;
+          pointer-events: none;
+        }
+      }
+    }
+
+    /* On wide screens each photo rises at its own pace, always beside the words
+       and never over them. `--_start` is where it begins, in screen heights. */
+    .story-drift_item {
+      --_ratio: 4 / 5;
+      &:nth-child(even) {
+        margin-top: var(--space-7);
+      }
+      &:nth-child(3n) {
+        --_ratio: 1 / 1;
+      }
+      .glide & {
+        @media (width >= 64rem) {
+          position: absolute;
+          top: 0;
+          margin: 0;
+          width: var(--_width);
+          translate: 0
+            calc((var(--_start) - var(--progress, 0) * var(--_travel)) * 1svh);
+          will-change: translate;
+          &:nth-child(1) {
+            --_width: 21vw;
+            --_start: 30;
+            --_travel: 125;
+            left: 4vw;
+          }
+          &:nth-child(2) {
+            --_width: 17vw;
+            --_start: 58;
+            --_travel: 150;
+            right: 9vw;
+          }
+          &:nth-child(3) {
+            --_width: 15vw;
+            --_start: 122;
+            --_travel: 190;
+            left: 12vw;
+          }
+          &:nth-child(4) {
+            --_width: 23vw;
+            --_start: 142;
+            --_travel: 170;
+            right: 3vw;
+          }
+          &:nth-child(5) {
+            --_width: 20vw;
+            --_start: 176;
+            --_travel: 160;
+            left: 5vw;
+          }
+          &:nth-child(6) {
+            --_width: 16vw;
+            --_start: 224;
+            --_travel: 180;
+            right: 10vw;
+          }
+        }
+      }
+    }
+
+    .story-drift_photo {
+      position: relative;
+      aspect-ratio: var(--_ratio);
+      overflow: clip;
+    }
+  }
+</style>
