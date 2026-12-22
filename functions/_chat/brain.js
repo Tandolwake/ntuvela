@@ -25,6 +25,7 @@ export const opening = () => ({
 
 const answer = a => ({ kind: 'answer', id: a.id, text: a.answer, link: a.link || null, offerTeam: !!a.partial });
 const handover = reason => ({ kind: 'handover', reason, text: reason === 'person' ? '' : DATA[reason] });
+const round = n => Math.round(n * 100) / 100;
 
 async function ask(ai, state, questions) {
   let timer;
@@ -53,18 +54,24 @@ export async function reply(ai, message, history = []) {
     const sure = topic.probabilities[topic.choice] ?? 0;
     if (topic.choice === 'person' && sure >= PICK_MIN) return handover('person');
     const found = BY_ID.get(topic.choice);
-    if (!found || sure < PICK_MIN) return handover('unknown');
-    if (found.social || found.partial) return answer(found);
+    // `scores` isn't shown to visitors. It helps when adjusting PICK_MIN and FIT_MIN.
+    const scores = { topic: topic.choice, pick: round(sure) };
+    if (!found || sure < PICK_MIN) return { ...handover('unknown'), scores };
+    if (found.social || found.partial) return { ...answer(found), scores };
 
     // Second look: the right topic can still miss what was asked ("Do you plan safaris?" / "Is a safari safe?").
     const { fits } = await ask(ai, state, {
       fits: {
         type: 'noul',
-        instructions: { question: 'Does reply fully answer everything the visitor asks in latest_visitor_message?', reply: found.answer },
-        criteria: { true: 'The reply answers the whole question', false: 'Part of the question, or a detail the visitor asks for, is not answered by the reply' }
+        instructions: { question: 'Would reply be a truthful and useful response to what the visitor asks in latest_visitor_message?', reply: found.answer },
+        criteria: {
+          true: 'The reply responds to the main thing the visitor wants to know, even if it is general',
+          false: 'The visitor asks about something the reply does not mention, such as safety, a price, a date, a rule or a named place, and would be left without an answer'
+        }
       }
     });
-    return fits.noul >= FIT_MIN ? answer(found) : handover('unknown');
+    scores.fit = round(fits.noul);
+    return { ...(fits.noul >= FIT_MIN ? answer(found) : handover('unknown')), scores };
   } catch (e) {
     // Includes the daily free allowance running out (error 3036): the visitor goes to the team instead.
     console.error('chat model unavailable:', e && e.message);
