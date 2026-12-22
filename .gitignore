@@ -1,5 +1,5 @@
 # build output and generated types
-dist/
+# dist/ is committed while Cloudflare has no build command
 .astro/
 
 # dependencies
