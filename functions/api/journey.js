@@ -44,15 +44,16 @@ const send = (key, mail) => fetch('https://api.resend.com/emails', {
   body: JSON.stringify(mail),
 });
 
-// One line per Collection choice; the first choice also picks the photo at the top.
+// Per Collection choice: a line of welcome, and what its prints show. The first two choices pick the picture at the top
+// (img/email/wild-taste.jpg and so on).
 const SCENES = {
-  wild: ["There's a moment in the bush, just before sunrise, when everything goes quiet. We hope you get to hear it.", 'A safari vehicle on the plains at sunset, with a lion walking past'],
-  roots: ['The stories that stay with you here are the ones told by the people who live them.', 'Green hills and homesteads seen from above'],
-  taste: ['Come hungry. The best conversations in this country tend to happen around a table.', 'Vineyards below a mountain'],
-  luxe: ["We hope you're ready to slow down and let someone else think of everything.", 'A bath on a wooden deck looking out over the bush'],
-  global: ['The lessons people remember longest are often the ones they travelled for.', 'Students on a sunny campus lawn'],
-  retreat: ["Here's to a slower pace, clean air and room to think.", 'Mountains above a still river pool'],
-  choose: ["You've left the choosing to us. Thank you for that trust, we don't take it lightly.", 'Mountains above a still river pool'],
+  wild: ["There's a moment in the bush, just before sunrise, when everything goes quiet. We hope you get to hear it.", 'a safari vehicle at sunset'],
+  roots: ['The stories that stay with you here are the ones told by the people who live them.', 'the painted houses of Bo-Kaap'],
+  taste: ['Come hungry. The best conversations in this country tend to happen around a table.', 'vineyards and a shared table'],
+  luxe: ["We hope you're ready to slow down and let someone else think of everything.", 'the Cape coast from above'],
+  global: ['The lessons people remember longest are often the ones they travelled for.', 'students out exploring together'],
+  retreat: ["Here's to a slower pace, clean air and room to think.", 'a turquoise lagoon'],
+  choose: ["You've left the choosing to us. Thank you for that trust, we don't take it lightly.", ''],
 };
 const PARTY = {
   'Just me': 'just you', 'Two of us': 'the two of you', Family: 'your family', Friends: 'you and your friends',
@@ -69,42 +70,61 @@ export function confirmation(d, email, site) {
   const first = line(d.name, 120).split(' ')[0];
   const name = /^[\p{L}\p{M}'’-]{1,30}$/u.test(first) ? first : '';
 
-  // "The two of you, about a week, with Kruger and the Winelands in mind."
+  // Their trip, a line at a time: "The two of you" / "About a week" / "Kruger and the Winelands"
   const places = known(d.place, PLACES).filter(k => k !== 'suggest').map(k => PLACES[k].replace(/^The /, 'the '));
-  const parts = [of(d.who, PARTY), of(d.length, STAY)].filter(Boolean);
-  if (places.length) parts.push(`${parts.length ? 'with ' : ''}${places.length > 3 ? `${places.slice(0, 3).join(', ')} and more` : list(places)} in mind`);
-  const trip = parts.join(', ');
-  const scene = SCENES[known(d.experience, SCENES)[0]];
-  const photo = known(d.experience, SCENES)[0] || 'retreat';
+  const trip = [of(d.who, PARTY), of(d.length, STAY), places.length > 3 ? `${places.slice(0, 3).join(', ')} and more` : list(places)]
+    .filter(Boolean).map(t => (t.startsWith('iS') ? t : t[0].toUpperCase() + t.slice(1))); // iSimangaliso keeps its own capitals
+  const loves = known(d.experience, SCENES);
+  const scene = loves.length ? SCENES[loves[0]][0] : '';
+  const prints = Object.keys(SCENES).filter(k => k !== 'choose' && loves.slice(0, 2).includes(k));
+  const file = `${prints.join('-') || 'mix'}.jpg`;
+  const alt = `Photo prints taped together: ${prints.map(k => SCENES[k][1]).join(', ') || 'the Cape coast, a shared table and zebras at a waterhole'}`;
 
-  const title = name ? `${name}, we're so glad you wrote.` : "We're so glad you wrote.";
-  const paras = [
-    `Your enquiry has reached us, and it's in good hands.${trip ? ` ${trip[0].toUpperCase()}${trip.slice(1)}: we can already start to picture it.` : ''}`,
-    scene ? scene[0] : '',
-    "One of us will read every word you wrote and write back to you personally. Until then, there's nothing you need to do.",
-    "If something else comes to mind, a birthday along the way, a favourite dish, a place you've wanted to see since you were small, just reply to this email. Those are the details we love most.",
-  ].filter(Boolean);
+  const hello = name ? `${name},` : 'Hello,', glad = "we're so glad you wrote.";
+  const got = "Your enquiry has reached us, and it's in good hands. One of us will read every word you wrote and write back to you personally.";
+  const more = "If something else comes to mind, a birthday along the way, a favourite dish, a place you've wanted to see since you were small, just reply to this email. Those are the details we love most.";
+  const picture = 'We can already start to picture it.';
   const ps = "If you didn't send us an enquiry, someone may have typed your address by mistake. You can ignore this email.";
 
-  const text = [title, ...paras, 'Warmly,\nAll of us at NtuVela', 'NtuVela Travel and Tours\nThe human touch in travel\nbookings@ntuvela.com', ps].join('\n\n');
+  const text = [`${hello} ${glad}`, trip.length ? `${trip.join('\n')}\n${picture}` : '', scene, got, more, 'Warmly,\nAll of us at NtuVela',
+    `NtuVela Travel and Tours\nThe human touch in travel\n${MAIL_TO}`, ps].filter(Boolean).join('\n\n');
 
+  // Forest and gold here are the exact colours of the picture's edges, so the prints sit across the two bands.
+  const FOREST = '#1F3D31', GOLD = '#C2A667', SAND = '#DCC9AC', IVORY = '#F8F4EB';
   const serif = "font-family:'Playfair Display',Georgia,'Times New Roman',serif", sans = 'font-family:Montserrat,Arial,Helvetica,sans-serif';
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
-<body style="margin:0;padding:0;background:#F8F4EB">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8F4EB"><tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFDF9;border:1px solid #DDD1BD">
-<tr><td align="center" style="background:#203D32;padding:24px;${serif};font-size:28px;line-height:1.2;color:#F8F4EB">NtuVela</td></tr>
-<tr><td style="font-size:0;line-height:0"><img src="${site}/img/email/${photo === 'choose' ? 'retreat' : photo}.jpg" width="600" alt="${esc(SCENES[photo][1])}" style="display:block;width:100%;height:auto;border:0"></td></tr>
-<tr><td style="padding:40px 32px 20px">
-<h1 style="margin:0 0 24px;${serif};font-weight:normal;font-size:30px;line-height:1.25;color:#203D32">${esc(title)}</h1>
-${paras.map(t => `<p style="margin:0 0 20px;${sans};font-size:16px;line-height:1.65;color:#262626">${esc(t)}</p>`).join('\n')}
-<p style="margin:32px 0 20px;${sans};font-size:16px;line-height:1.65;color:#262626">Warmly,<br><span style="${serif};font-style:italic;font-size:24px;line-height:1.5;color:#203D32">All of us at NtuVela</span></p>
+  const para = t => `<p style="margin:0 0 20px;${sans};font-size:17px;line-height:1.65;color:#262626">${esc(t)}</p>`;
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>${esc(`${hello} ${glad}`)}</title>
+<style>@media (max-width:480px){.pad{padding-left:24px!important;padding-right:24px!important}.h1{font-size:42px!important}.trip{font-size:30px!important}.scene{font-size:25px!important}}</style>
+<!--[if mso]><style>h1,.trip,.scene,.brand{font-family:Georgia,serif!important}p,a{font-family:Arial,sans-serif!important}</style><![endif]--></head>
+<body style="margin:0;padding:0;background:${IVORY}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${IVORY}" style="background:${IVORY}"><tr><td align="center">
+<!--[if mso]><table role="presentation" width="640" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px">
+<tr><td class="pad" bgcolor="${FOREST}" style="background:${FOREST};padding:32px 40px 24px">
+<p class="brand" style="margin:0 0 40px;${serif};font-size:24px;line-height:1.2;color:${IVORY}">NtuVela</p>
+<h1 class="h1" style="margin:0;${serif};font-weight:normal;font-size:60px;line-height:1.08;color:${IVORY}">${esc(hello)}<br><em style="color:${SAND}">${esc(glad).replace('you wrote', 'you&nbsp;wrote')}</em></h1>
 </td></tr>
-<tr><td style="padding:24px 32px 32px;border-top:1px solid #DDD1BD;${sans};font-size:14px;line-height:1.6;color:#57534B">NtuVela Travel and Tours<br>The human touch in travel<br><a href="mailto:${MAIL_TO}" style="color:#203D32">${MAIL_TO}</a></td></tr>
+<tr><td bgcolor="${FOREST}" style="background:${FOREST};font-size:0;line-height:0"><img src="cid:photo" width="640" alt="${esc(alt)}" style="display:block;width:100%;height:auto;border:0"></td></tr>
+${trip.length ? `<tr><td class="pad" bgcolor="${GOLD}" style="background:${GOLD};padding:16px 40px 44px">
+${trip.map(t => `<p class="trip" style="margin:0;padding:12px 0;border-bottom:1px solid ${FOREST};${serif};font-size:36px;line-height:1.2;color:${FOREST}">${esc(t)}</p>`).join('\n')}
+<p style="margin:20px 0 0;${sans};font-size:17px;line-height:1.5;color:${FOREST}">${picture}</p>
+</td></tr>` : `<tr><td height="24" bgcolor="${GOLD}" style="background:${GOLD};height:24px;font-size:0;line-height:0">&nbsp;</td></tr>`}
+<tr><td class="pad" bgcolor="#FFFDF9" style="background:#FFFDF9;padding:48px 40px 32px">
+${scene ? `<p class="scene" style="margin:0 0 32px;${serif};font-style:italic;font-size:30px;line-height:1.35;color:${FOREST}">${esc(scene)}</p>` : ''}
+${para(got)}
+${para(more)}
+</td></tr>
+<tr><td class="pad" bgcolor="${FOREST}" style="background:${FOREST};padding:40px">
+<p style="margin:0;${sans};font-size:17px;line-height:1.6;color:${IVORY}">Warmly,</p>
+<p class="scene" style="margin:4px 0 28px;${serif};font-style:italic;font-size:34px;line-height:1.3;color:${SAND}">All of us at NtuVela</p>
+<p style="margin:0;${sans};font-size:14px;line-height:1.7;color:${IVORY}">NtuVela Travel and Tours<br>The human touch in travel<br><a href="mailto:${MAIL_TO}" style="color:${IVORY}">${MAIL_TO}</a></p>
+</td></tr>
+<tr><td class="pad" style="padding:20px 40px 32px"><p style="margin:0;${sans};font-size:13px;line-height:1.5;color:#57534B">${esc(ps)}</p></td></tr>
 </table>
-<p style="max-width:600px;margin:20px auto 0;${sans};font-size:13px;line-height:1.5;color:#57534B">${esc(ps)}</p>
+<!--[if mso]></td></tr></table><![endif]-->
 </td></tr></table></body></html>`;
-  return { from: GUEST_FROM, to: [email], reply_to: MAIL_TO, subject: name ? `${name}, we've got your enquiry` : "We've got your enquiry", text, html };
+  return { from: GUEST_FROM, to: [email], reply_to: MAIL_TO, subject: name ? `${name}, we've got your enquiry` : "We've got your enquiry", text, html,
+    attachments: [{ path: `${site}/img/email/${file}`, filename: file, content_type: 'image/jpeg', content_id: 'photo' }] };
 }
 
 // 'yes', 'no', or 'unknown' when Google can't be reached. Unknown still goes through to us: losing a guest is worse than one spam email.
