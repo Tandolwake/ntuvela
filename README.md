@@ -19,3 +19,13 @@ Static website for NtuVela Travel and Tours (ntuvela.com). Plain HTML, CSS and J
 Photo credits: `img/CREDITS.md`.
 
 Homepage refresh (Dec 2026): photo hero with ivory panel, side-scroll Collection, Touch prints and a split section.
+
+## Chat ("Ask us")
+
+- **Answers:** `functions/_chat/answers.json`. Each entry has the `question`, what it `matches` (this helps the bot recognise it and is never shown) and the `answer`, shown word for word. Only add what the client has confirmed. An entry with `"partial": true` also offers the team.
+- **How it answers:** a Cloudflare Workers AI decision model (`clef-flash`) picks one entry or none. It can't write text of its own. A second check asks whether that answer really covers the question. If not, the chat goes to the team. How strict it is: `PICK_MIN` and `FIT_MIN` in `functions/_chat/brain.js`.
+- **Cost:** Workers AI has a free daily allowance. On the Workers Free plan it stops when used up, and the chat then offers email. On a paid plan it would be billed instead.
+- **Hand-over:** `functions/api/handover.js` emails the chat to `CHAT_TO` through Resend once the secret `RESEND_API_KEY` is set in Cloudflare Pages and the `CHAT_FROM` domain is verified. Until then visitors get a ready-written email to send themselves.
+- `wrangler.jsonc` holds the bindings and plain settings, so they can't be edited in the dashboard. Never put secrets in it.
+- Before launch: put a server-side reCAPTCHA check on the hand-over together with the Create My Journey form.
+- Tests: `node --test tests/*.test.mjs`
