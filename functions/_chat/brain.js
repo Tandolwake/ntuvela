@@ -5,7 +5,7 @@ import DATA from './answers.json';
 export const MODEL = 'clef-flash';
 // How sure the model must be (0 to 1). Raise these to hand more questions to the team.
 export const PICK_MIN = 0.5;
-export const FIT_MIN = 0.5;
+export const FIT_MIN = 0.65;
 // Above these, the question goes to the team: RISKY_MAX for safety, health and legal questions,
 // MISSING_MAX for a detail the approved answer doesn't give. Lower them to hand over more.
 export const RISKY_MAX = 0.5;
