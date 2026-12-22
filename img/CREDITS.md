@@ -144,3 +144,41 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 | n/lodge-suite.jpg | despina-galani-dmBzB_RF_nk-unsplash.jpg (Unsplash), cropped | NtuVela Luxe cover (Kwetu asked for a more luxurious photo, 22 Dec) |
 | n/lions-head-clouds.jpg | thomas-bennie-R1_Rt0Xz1_I-unsplash.jpg (Unsplash), cropped | NtuVela Global cover and Educational Travel hero (22 Dec) |
 | col-taste.jpg | (existing) | NtuVela Taste cover now, replacing the vineyard photo (22 Dec) |
+
+### More of Kwetu's new photos (22 Dec 2026: Kwetu asked to use all of them, replacing every older photo except the hosts' portraits)
+
+| n/bo-kaap.jpg | AdobeStock_1147861019.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/secretary-bird.jpg | AdobeStock_1855193130.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/taal-monument.jpg | AdobeStock_256166393.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/bantry-bay.jpg | AdobeStock_302660914.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/victoria-falls.jpg | AdobeStock_336405966.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/church-square.jpg | AdobeStock_338819039.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/va-waterfront.jpg | AdobeStock_363668516.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/potjie-pots.jpg | AdobeStock_378064156.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/dinner-lights.jpg | AdobeStock_384757552.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/gorge-drive.jpg | AdobeStock_403265439.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/cape-town-panorama.jpg | AdobeStock_435298525.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/zebra-impala.jpg | AdobeStock_445551861.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/bourkes-luck.jpg | AdobeStock_445857368.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/friends-toast.jpg | AdobeStock_467572037.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/sani-pass.jpg | AdobeStock_489006557.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/rock-stream.jpg | AdobeStock_495935358.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/city-hall.jpg | AdobeStock_523874510.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/umhlanga.jpg | AdobeStock_535360997.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/sea-point.jpg | AdobeStock_641447964.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/cape-flats.jpg | AdobeStock_708518122.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/canopy-walkway.jpg | aldo-loya-giI9fqi95xg-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/africa-map.jpg | etienne-swanepoel-ZLeNR6bdkls-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/coast-cabins.jpg | grant-durr-G_28gqta_-U-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/waterfall-gorge.jpg | hanzala-hafeji-yc9_PI_i4Sk-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/cave-arch.jpg | hc-digital-74SU58RNlYk-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/penguins.jpg | jack-young-aw0zJL143SI-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/wild-coast-aerial.jpg | joshua-gaunt-6b5YSkp0Wuo-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/twelve-apostles.jpg | kylefromthenorth-UrhglJ-2Q8M-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/blyde-panorama.jpg | matthias-mullie-bUOMCTiUymE-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/bath-deck.jpg | mounish-raja-ITdHSBGUWo4-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/joburg-street.jpg | pexels-sipho-ndebele-61451738-13035140.jpg (Pexels) | Collection pages and site-wide swaps |
+| n/rhinos-road.jpg | redcharlie-xtvo0ffGKlI-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/valley-haze.jpg | spekboom-UacGjM9R9VE-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/misty-deck.jpg | stephan-louis-Hs8mlpVY0RA-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
+| n/grand-lounge.jpg | yakira-eppel-zYdsPVpRRR0-unsplash.jpg (Unsplash) | Collection pages and site-wide swaps |
