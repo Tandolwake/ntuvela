@@ -45,8 +45,8 @@ const titleId = `${id}-title`;
               <h3 class="collection-scroll_title">
                 NtuVela <em>{line.name}</em>
               </h3>
-              <p class="collection-scroll_text">{line.cardText}</p>
-              <div class="collection-scroll_action theme-dark">
+              <div class="collection-scroll_body theme-dark">
+                <p>{line.cardText}</p>
                 <Button href={`/collection-${line.line}`} emphasis="secondary">
                   {`Explore ${line.name}`}
                 </Button>
@@ -55,17 +55,6 @@ const titleId = `${id}-title`;
           ))}
         </ol>
         <span class="collection-scroll_line" aria-hidden="true" />
-        <div class="collection-scroll_names text-style-h6">
-          {COLLECTION.map(({ name }, i) => (
-            <button
-              class:list={["collection-scroll_name", i === 0 && "current"]}
-              type="button"
-              aria-label={`Show NtuVela ${name}`}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   </section>
@@ -83,7 +72,6 @@ const titleId = `${id}-title`;
       const [run] = all("run");
       const items = all("item");
       const titles = all("title");
-      const names = all("name");
       const last = items.length - 1;
       if (!run || last < 1 || calm) return;
 
@@ -110,9 +98,6 @@ const titleId = `${id}-title`;
           item.classList.toggle("current", i === current);
           item.classList.toggle("shown", i <= current);
         });
-        names.forEach((name, i) =>
-          name.classList.toggle("current", i === current),
-        );
         section.style.setProperty("--_done", progress.toFixed(4));
         section.classList.toggle("open", top < innerHeight * 0.12);
       };
@@ -142,7 +127,6 @@ const titleId = `${id}-title`;
       });
       new ResizeObserver(measure).observe(document.body);
       document.fonts.ready.then(measure);
-      names.forEach((name, i) => name.addEventListener("click", () => goTo(i)));
       items.forEach((item, i) =>
         item.addEventListener("focusin", () => {
           if (item.querySelector(":focus-visible")) goTo(i);
@@ -157,7 +141,7 @@ const titleId = `${id}-title`;
     .collection-scroll_wrap {
       --_mat: clamp(0.75rem, 1.7vw, 2rem);
       --_edge: calc(var(--_mat) + clamp(1rem, 3vw, 3.5rem));
-      --_title-size: min(12vw, 4rem + 5.5vw);
+      --_title-size: min(11vw, 3rem + 3.6vw);
       display: block;
       padding: 0;
     }
@@ -193,9 +177,9 @@ const titleId = `${id}-title`;
         position: absolute;
         inset: 0;
         background: linear-gradient(
-          color-mix(in srgb, var(--shade) 34%, transparent),
-          color-mix(in srgb, var(--shade) 58%, transparent) 48%,
-          color-mix(in srgb, var(--shade) 64%, transparent)
+          color-mix(in srgb, var(--shade) 12%, transparent) 20%,
+          color-mix(in srgb, var(--shade) 64%, transparent) 60%,
+          color-mix(in srgb, var(--shade) 72%, transparent)
         );
       }
     }
@@ -219,20 +203,22 @@ const titleId = `${id}-title`;
       }
     }
 
-    .collection-scroll_text {
+    .collection-scroll_body {
       position: relative;
-      max-width: 30rem;
-      font-size: var(--text-large);
-      line-height: var(--line-height-text);
-    }
-
-    .collection-scroll_action {
-      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-5);
+      max-width: 34rem;
       background: none;
+      color: inherit;
+      & > p {
+        font-size: 0.92em;
+        line-height: var(--line-height-huge);
+      }
     }
 
-    .collection-scroll_line,
-    .collection-scroll_names {
+    .collection-scroll_line {
       display: none;
     }
 
@@ -242,7 +228,8 @@ const titleId = `${id}-title`;
       }
 
       & .collection-scroll_stage {
-        --_line: 48%;
+        /* Always leaves room for the words and the button below the line. */
+        --_line: min(62%, 100% - 21rem);
         position: sticky;
         top: 0;
         height: 100svh;
@@ -296,33 +283,21 @@ const titleId = `${id}-title`;
         transition: opacity 700ms ease;
       }
 
-      & .collection-scroll_text,
-      & .collection-scroll_action {
+      & .collection-scroll_body {
         position: absolute;
+        top: calc(var(--_line) + var(--space-5));
+        left: var(--_edge);
         z-index: 2;
+        max-width: min(34rem, 100% - var(--_edge) * 2);
         opacity: 0;
         pointer-events: none;
         translate: 0 1.75rem;
         transition:
           opacity 350ms ease,
           translate 350ms ease;
-      }
-
-      & .collection-scroll_text {
-        top: calc(var(--_line) + var(--space-5));
-        left: var(--_edge);
-        max-width: min(30rem, 100% - var(--_edge) * 2);
         @media (width >= 48rem) {
           left: 50%;
-          max-width: min(30rem, 50% - var(--_edge));
-        }
-      }
-
-      & .collection-scroll_action {
-        bottom: calc(var(--_edge) + var(--space-3));
-        left: var(--_edge);
-        @media (width >= 48rem) {
-          left: 50%;
+          max-width: min(34rem, 50% - var(--_edge));
         }
       }
 
@@ -346,34 +321,6 @@ const titleId = `${id}-title`;
           transform-origin: left;
         }
       }
-
-      & .collection-scroll_names {
-        position: absolute;
-        top: calc(var(--_line) + var(--space-5));
-        left: var(--_edge);
-        z-index: 3;
-        flex-direction: column;
-        align-items: start;
-        opacity: 0;
-        transition: opacity 900ms ease;
-        @media (width >= 48rem) {
-          display: flex;
-        }
-      }
-    }
-
-    .collection-scroll_name {
-      opacity: 0.75;
-      transition:
-        opacity 600ms var(--hover-ease),
-        translate 600ms var(--hover-ease);
-      &:is(:hover, .current) {
-        opacity: 1;
-      }
-      &.current {
-        font-style: italic;
-        translate: 0.75rem 0;
-      }
     }
 
     /* The words wait until the photo has filled the screen. */
@@ -384,7 +331,7 @@ const titleId = `${id}-title`;
       & .current > .collection-scroll_title {
         opacity: 1;
       }
-      & .current > :is(.collection-scroll_text, .collection-scroll_action) {
+      & .current > .collection-scroll_body {
         opacity: 1;
         pointer-events: auto;
         translate: 0 0;
@@ -394,9 +341,6 @@ const titleId = `${id}-title`;
       }
       & .collection-scroll_line {
         scale: 1 1;
-      }
-      & .collection-scroll_names {
-        opacity: 1;
       }
     }
   }
