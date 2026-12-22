@@ -182,7 +182,7 @@ const token=()=>RK?Promise.race([loadRc().then(()=>grecaptcha.execute(RK,{action
 form.addEventListener('submit',async e=>{e.preventDefault();if(sending||!valid())return;
   // functions/api/journey.js emails the enquiry to bookings@ through Resend. Thanks shows only once it has really been sent.
   const label=sendBtn.textContent;sending=true;sendBtn.setAttribute('aria-disabled','true');sendBtn.textContent='Sending';sendErr.hidden=true;let ok=false;
-  try{const r=await fetch('/api/journey',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data(),company_website:form.company_website.value,recaptcha:await token()})});ok=r.ok&&(await r.json()).ok===true}catch(x){}
+  try{const r=await fetch('/api/journey',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data(),company_website:form.company_website.value,recaptcha:await token()})});const a=await r.json();ok=r.ok&&a.ok===true;$('#copy-note').hidden=!a.copy}catch(x){}
   sending=false;sendBtn.removeAttribute('aria-disabled');sendBtn.textContent=label;
   if(!ok){sendErr.hidden=false;return}
   form.hidden=true;$('.jf-talk').hidden=true;const th=$('#thanks');th.hidden=false;th.focus();scrollTo({top:th.getBoundingClientRect().top+scrollY-140});try{localStorage.removeItem(KEY)}catch(e){}});
