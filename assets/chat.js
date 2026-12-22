@@ -31,8 +31,11 @@
   const save = () => store.set(chat);
 
   /* ---------------- The window ---------------- */
-  const launch = el('button', { type: 'button', class: 'nvch-launch', 'aria-expanded': 'false', 'aria-controls': 'nv-chat', text: 'Ask us' });
-  const title = el('h2', { id: 'nvch-title', tabindex: '-1', text: 'Ask NtuVela' });
+  const NAME = 'Nosiba'; // working name, waiting for Kwetu
+  const bird = () => el('span', { class: 'nvch-bird', 'aria-hidden': 'true' }, el('img', { src: 'img/chat-bird.webp', alt: '', width: '390', height: '335' }));
+  const launch = el('button', { type: 'button', class: 'nvch-launch', 'aria-expanded': 'false', 'aria-controls': 'nv-chat' },
+    el('span', { class: 'nvch-say', text: 'Ask me' }), bird());
+  const title = el('h2', { id: 'nvch-title', tabindex: '-1', text: NAME });
   const log = el('div', { class: 'nvch-log', role: 'log', 'aria-live': 'polite', 'aria-labelledby': 'nvch-title', tabindex: '0' });
   const input = el('textarea', { id: 'nvch-q', rows: '1', maxlength: String(MAX), placeholder: 'Type your question', autocomplete: 'off', enterkeyhint: 'send' });
   const send = el('button', { type: 'submit', class: 'nvch-send', text: 'Send' });
@@ -40,7 +43,8 @@
     el('label', { for: 'nvch-q', class: 'sr-only', text: 'Your question' }), input, send);
   const panel = el('div', { id: 'nv-chat', class: 'nvch', role: 'dialog', 'aria-labelledby': 'nvch-title', hidden: true },
     el('div', { class: 'nvch-head' },
-      el('div', {}, title, el('p', { text: 'Automated answers, with our team by email' })),
+      bird(),
+      el('div', { class: 'nvch-who' }, title, el('p', { text: 'Automated answers, with our team by email' })),
       el('button', { type: 'button', class: 'nvch-close', text: 'Close', onclick: () => toggle(false) })),
     log,
     form,
@@ -194,6 +198,9 @@
   panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggle(false); } });
 
   doc.body.append(launch, panel);
+  // on phones the bubble shows once, after the first real scroll (see chat.css)
+  const speak = () => { if (window.scrollY < window.innerHeight * .6) return; root.classList.add('nvch-spoke'); removeEventListener('scroll', speak); };
+  addEventListener('scroll', speak, { passive: true });
   // the form page shows Google's reCAPTCHA badge in the same corner
   if (doc.querySelector('.captcha, .grecaptcha-badge, [data-recaptcha]')) root.classList.add('nvch-badge');
   // still open after moving to another page, except on phones where it would cover the page
