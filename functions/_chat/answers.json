@@ -1,5 +1,5 @@
 {
-  "greeting": "Hello, and welcome to NtuVela. I'm an automated assistant with a short list of answers. If I don't have yours, I'll pass you to our team.",
+  "greeting": "Molo, and welcome to NtuVela. I'm Nosiba, an automated assistant with a short list of answers. If I don't have yours, I'll pass you to our team.",
   "unknown": "I don't have an answer to that yet, and I'd rather not guess. Our team can answer it by email.",
   "busy": "I can't look that up right now. Our team can answer it by email.",
   "suggestions": ["what-is-ntuvela", "how-it-works", "western-cape", "price"],
