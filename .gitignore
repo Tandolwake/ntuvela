@@ -1,6 +1,20 @@
+# build output and generated types
+# dist/ is committed while Cloudflare has no build command
+.astro/
+
+# dependencies
+node_modules/
+npm-debug.log*
+
+# secrets stay in the Cloudflare dashboard
+.env
+.env.*
+.dev.vars
+.wrangler/
+
+# local files
 .DS_Store
 Thumbs.db
 *.bak*
-.env
-.env.*
-node_modules/
+.idea/
+.claude/settings.local.json

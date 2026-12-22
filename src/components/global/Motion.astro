@@ -1,0 +1,134 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && <span data-motion-on hidden />}
+
+<script>
+  const wanted =
+    document.querySelector("[data-motion-on]") &&
+    matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+  /** Wraps each word so it can rise from behind a mask, and keeps the whole heading readable. */
+  const splitWords = (heading: HTMLElement) => {
+    let index = 0;
+    const walk = (node: Node) => {
+      for (const child of [...node.childNodes]) {
+        if (child instanceof Text) {
+          const parts = child.data.split(/(\s+)/).map((part) => {
+            if (!part.trim()) return document.createTextNode(part);
+            const mask = document.createElement("span");
+            const word = document.createElement("span");
+            mask.className = "motion_word";
+            word.textContent = part;
+            word.style.setProperty("--_delay", `${index++ * 45}ms`);
+            mask.append(word);
+            return mask;
+          });
+          child.replaceWith(...parts);
+        } else walk(child);
+      }
+    };
+    heading.setAttribute(
+      "aria-label",
+      (heading.textContent ?? "").replace(/\s+/g, " ").trim(),
+    );
+    walk(heading);
+  };
+
+  if (wanted) {
+    const moving = document.querySelectorAll<HTMLElement>("[data-motion]");
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          target.classList.add("motion-in");
+          seen.unobserve(target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    for (const element of moving) {
+      if (element.dataset.motion === "words") splitWords(element);
+      seen.observe(element);
+    }
+    document.documentElement.classList.add("motion");
+
+    const wide = matchMedia("(width >= 64rem)");
+    const drifting = [
+      ...document.querySelectorAll<HTMLElement>("[data-drift]"),
+    ].map((element) => ({
+      element,
+      speed: Number(element.dataset.drift),
+      offset: 0,
+    }));
+    const drift = () => {
+      for (const item of drifting) {
+        const { top, bottom, height } = item.element.getBoundingClientRect();
+        if (bottom < -200 || top > innerHeight + 200) continue;
+        const target = wide.matches
+          ? -(top - item.offset + height / 2 - innerHeight / 2) * item.speed
+          : 0;
+        item.offset += (target - item.offset) * 0.12;
+        item.element.style.translate = `0 ${item.offset.toFixed(1)}px`;
+      }
+      requestAnimationFrame(drift);
+    };
+    if (drifting.length > 0) requestAnimationFrame(drift);
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .motion [data-motion="rise"] {
+      opacity: 0;
+      translate: 0 2.5rem;
+      transition:
+        opacity 1200ms var(--hover-ease),
+        translate var(--slow-duration) var(--hover-ease);
+      transition-delay: calc(min(sibling-index() - 1, 5) * 100ms);
+      &.motion-in {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .motion [data-motion="zoom"] {
+      overflow: clip;
+      & > .motion_photo {
+        scale: 1.1;
+        transition: scale 2200ms var(--hover-ease);
+      }
+      &.motion-in > .motion_photo {
+        scale: 1;
+      }
+    }
+
+    .motion_photo {
+      position: absolute;
+      inset: 0;
+    }
+
+    .motion_word {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      /* Room for g, j, p and y, and for italics that lean past the edge. */
+      padding: 0 0.08em 0.26em 0;
+      margin: 0 -0.08em -0.26em 0;
+      & > span {
+        display: inline-block;
+        translate: 0 135%;
+        transition: translate 1250ms var(--hover-ease) var(--_delay);
+      }
+      .motion-in & > span {
+        translate: 0 0;
+      }
+    }
+  }
+</style>

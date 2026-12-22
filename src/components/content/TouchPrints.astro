@@ -1,0 +1,78 @@
+---
+import Print from "@/components/media/Print.astro";
+import { TOUCH_PREVIEW } from "@/data/touch.ts";
+import { photo } from "@/utils/photo.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, class: className } = Astro.props;
+
+const lean = [-1.2, 0.8, -0.6, 1.1];
+const drift = [0.05, -0.04, 0.08, -0.06];
+---
+
+{render && (
+  <ol class:list={["touch-prints_wrap", className]}>
+    {TOUCH_PREVIEW.map((step, i) => (
+      <li class="touch-prints_item" data-drift={drift[i % 4]}>
+        <div data-motion="rise">
+          <Print
+            image={photo(step.photo)}
+            imageAlt={step.alt}
+            heading={step.title}
+            headingTag="h3"
+            text={step.text}
+            ratio={i % 2 ? "5 / 6" : "4 / 5"}
+            tilt={lean[i % 4]}
+            taped={false}
+            sizes="(width >= 64rem) 25vw, 45vw"
+          />
+        </div>
+      </li>
+    ))}
+  </ol>
+)}
+
+<style is:global>
+  @layer components {
+    .touch-prints_wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: var(--space-5) var(--space-3);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: 23fr 26fr 21fr 26fr;
+        gap: 0;
+      }
+    }
+
+    .touch-prints_item {
+      &:nth-child(even) {
+        z-index: 1;
+        margin-top: var(--space-5);
+      }
+      @media (width >= 64rem) {
+        &:nth-child(1) {
+          margin-top: var(--space-7);
+        }
+        &:nth-child(2) {
+          margin-top: 0;
+          margin-inline: calc(var(--space-1) * -1);
+        }
+        &:nth-child(3) {
+          margin-top: var(--space-7);
+        }
+        &:nth-child(4) {
+          margin-top: var(--space-4);
+          margin-inline-start: calc(var(--space-2) * -1);
+        }
+      }
+    }
+  }
+</style>

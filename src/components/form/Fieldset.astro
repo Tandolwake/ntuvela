@@ -1,0 +1,144 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { slotContent } from "@/utils/slots.ts";
+
+interface Props extends HTMLAttributes<"fieldset"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Field group label. */
+  legend?: string;
+  /** Field layout. */
+  variant?: "stack" | "columns" | "thirds" | "inline";
+  /** Number shown before the legend, for forms in parts. */
+  step?: number;
+  /** Mark the whole group as optional. */
+  optional?: boolean;
+  /** Line of help under the legend. */
+  hint?: string;
+  /** Legend style. */
+  legendStyle?: "heading" | "label" | "hidden";
+}
+
+const {
+  render = true,
+  legend,
+  variant = "stack",
+  step,
+  optional = false,
+  hint,
+  legendStyle = "heading",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const LEGEND_STYLES: Record<NonNullable<Props["legendStyle"]>, string> = {
+  heading: "text-style-h4",
+  label: "field-label text-style-main",
+  hidden: "sr-only",
+};
+
+const content = await slotContent(Astro.slots);
+---
+
+{render && legend && content && (
+  <fieldset
+    class:list={["form-fieldset", variant !== "stack" && variant, className]}
+    {...rest}
+  >
+    <legend
+      class:list={[
+        "form-fieldset_legend",
+        `form-fieldset_legend-${legendStyle}`,
+        LEGEND_STYLES[legendStyle],
+      ]}
+    >
+      {step && <span class="form-fieldset_step">{step}</span>}
+      <span>{legend}</span>
+      {optional && <span class="form-fieldset_note">Optional</span>}
+    </legend>
+    {hint && <p class="form-fieldset_hint">{hint}</p>}
+    <div class="form-fieldset_fields">
+      <Fragment set:html={content} />
+    </div>
+  </fieldset>
+)}
+
+<style is:global>
+  @layer components {
+    .form-fieldset {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .form-fieldset_legend {
+      padding: 0;
+      margin-bottom: var(--space-2);
+    }
+
+    /* Floated, so the legend sits inside the fieldset like any other heading. */
+    .form-fieldset_legend-heading {
+      float: inline-start;
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-3);
+      width: 100%;
+      margin-bottom: var(--space-4);
+    }
+
+    .form-fieldset_legend-heading + * {
+      clear: both;
+    }
+
+    .form-fieldset_step {
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      translate: 0 -0.15rem;
+      border: var(--border-width) solid currentcolor;
+      font-family: var(--primary-family);
+      font-size: var(--text-small);
+      font-weight: var(--primary-medium);
+      line-height: 1;
+      color: var(--heading);
+    }
+
+    .form-fieldset_note {
+      font-family: var(--primary-family);
+      font-size: var(--text-small);
+      line-height: 1;
+      color: var(--text-2);
+    }
+
+    .form-fieldset_hint {
+      margin-block: calc(var(--space-1) * -1) var(--space-4);
+      color: var(--text-2);
+    }
+
+    .form-fieldset_fields {
+      display: grid;
+      gap: var(--space-5);
+
+      .form-fieldset.inline & {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3) var(--space-5);
+        > * {
+          width: auto;
+        }
+      }
+
+      @media (width >= 48rem) {
+        .form-fieldset.columns & {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .form-fieldset.thirds & {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+    }
+  }
+</style>

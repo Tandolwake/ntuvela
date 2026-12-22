@@ -1,0 +1,162 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Anchor, also used by "On this page". */
+  id: string;
+  /** Part heading. */
+  heading: string;
+}
+
+const { render = true, id, heading } = Astro.props;
+---
+
+{render && (
+  <section class="legal-part_wrap" id={id} data-legal-part>
+    <h2 class="text-style-h4">{heading}</h2>
+    <slot />
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .legal-part_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      max-width: 46rem;
+      overflow-wrap: anywhere;
+      scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+
+      & + & {
+        margin-top: var(--space-6);
+        padding-top: var(--space-6);
+        border-top: var(--border-width) solid var(--border);
+      }
+
+      & h3 {
+        font-family: var(--primary-family);
+        margin-top: var(--space-2);
+        font-size: var(--text-main);
+        font-weight: var(--primary-bold);
+      }
+
+      & a {
+        text-decoration: underline;
+        color: var(--heading);
+      }
+
+      & mark {
+        padding-inline: 0.2em;
+        background-color: color-mix(in srgb, var(--accent) 24%, transparent);
+        color: inherit;
+        font-weight: var(--primary-medium);
+      }
+
+      & > :is(ul, ol):not([class]) {
+        padding-inline-start: var(--space-4);
+        list-style: disc;
+        & > li + li {
+          margin-top: var(--space-1);
+        }
+      }
+
+      & table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--text-small);
+        line-height: var(--line-height-text);
+        overflow-wrap: break-word;
+      }
+
+      & :is(th, td) {
+        padding: var(--space-2) var(--space-3) var(--space-2) 0;
+        border-bottom: var(--border-width) solid var(--border);
+        text-align: start;
+        vertical-align: top;
+      }
+
+      & thead th {
+        border-bottom: var(--focus-width) solid var(--heading);
+        font-weight: var(--primary-bold);
+      }
+    }
+
+    .legal_steps {
+      display: grid;
+      gap: var(--space-3);
+      counter-reset: legal;
+      & > li {
+        position: relative;
+        padding-inline-start: var(--space-6);
+        counter-increment: legal;
+        &::before {
+          content: counter(legal);
+          position: absolute;
+          inset: 0.1em auto auto 0;
+          display: grid;
+          place-items: center;
+          width: 1.6rem;
+          height: 1.6rem;
+          background-color: var(--solid);
+          color: var(--on-solid);
+          font-size: var(--text-small);
+          font-weight: var(--primary-bold);
+          line-height: 1;
+        }
+      }
+    }
+
+    .legal_facts {
+      display: grid;
+      gap: var(--space-1);
+      padding: var(--space-4);
+      background-color: var(--background-card);
+      border: var(--border-width) solid var(--border);
+      & > dt {
+        font-weight: var(--primary-bold);
+      }
+      & > dd {
+        margin-bottom: var(--space-2);
+      }
+      @media (width >= 48rem) {
+        grid-template-columns: minmax(9rem, 0.8fr) minmax(0, 1.6fr);
+        gap: var(--space-2) var(--space-4);
+        & > dd {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .legal_cards {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .legal_card {
+      display: grid;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      background-color: var(--background-card);
+      border: var(--border-width) solid var(--border);
+      & > h3 {
+        margin: 0;
+      }
+      & dl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-5);
+        font-size: var(--text-small);
+        color: var(--text-2);
+        & > div {
+          display: flex;
+          gap: var(--space-1);
+        }
+      }
+      & dt {
+        font-weight: var(--primary-bold);
+        color: var(--text);
+      }
+    }
+  }
+</style>

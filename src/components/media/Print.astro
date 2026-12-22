@@ -1,0 +1,153 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Img from "@/components/media/Img.astro";
+import tape from "@/assets/img/tape.png";
+import { mergeStyle } from "@/utils/style.ts";
+
+type Props = Omit<HTMLAttributes<"figure">, "title"> & {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Image source. */
+  image: ImageMetadata;
+  /** Image alt text. Omit for decorative images. */
+  imageAlt?: string;
+  /** Name written on the print. Supports inline markup. */
+  heading?: string;
+  /** Heading level. Omit when the name is only a caption. */
+  headingTag?: "h2" | "h3" | "h4";
+  /** Line under the name. Supports inline markup. */
+  text?: string;
+  /** Where the photo was taken, in gold italics. */
+  place?: string;
+  /** Photo shape, as a CSS ratio such as `4 / 5`. */
+  ratio?: string;
+  /** Lean, in degrees. The print straightens when pointed at. */
+  tilt?: number;
+  /** Hold the print with a strip of tape. */
+  taped?: boolean;
+  /** Responsive `sizes` for the photo. */
+  sizes?: string;
+};
+
+const {
+  render = true,
+  image,
+  imageAlt,
+  heading,
+  headingTag,
+  text,
+  place,
+  ratio,
+  tilt = 0,
+  taped = true,
+  sizes = "(width >= 64rem) 40vw, 90vw",
+  class: className,
+  style,
+  ...rest
+} = Astro.props;
+
+const Name = headingTag ?? "p";
+const looks = [
+  ratio && `--_ratio: ${ratio}`,
+  tilt !== 0 && `--_tilt: ${tilt}deg`,
+]
+  .filter(Boolean)
+  .join("; ");
+---
+
+{render && image && (
+  <figure
+    class:list={["print_wrap", className]}
+    style={mergeStyle(looks || undefined, style)}
+    {...rest}
+  >
+    {taped && (
+      <div class="print_tape">
+        <Img src={tape} width={192} variant="densities" transparent />
+      </div>
+    )}
+    <div class="print_photo">
+      <Img
+        src={image}
+        alt={imageAlt}
+        variant="constrained"
+        sizes={sizes}
+        fill
+      />
+    </div>
+    {(heading || text || place) && (
+      <figcaption class="print_caption">
+        {heading && <Name class="text-style-h5" set:html={heading} />}
+        {text && <p class="print_text text-style-small" set:html={text} />}
+        {place && <p class="print_place">{place}</p>}
+      </figcaption>
+    )}
+  </figure>
+)}
+
+<style is:global>
+  @layer components {
+    .print_wrap {
+      --_mat: clamp(0.625rem, 1vw, 0.875rem);
+      position: relative;
+      width: 100%;
+      padding: var(--_mat);
+      background-color: var(--print);
+      color: var(--on-print);
+      rotate: var(--_tilt, 0deg);
+      box-shadow: var(--shadow-print);
+      transition:
+        rotate 900ms var(--hover-ease),
+        scale 900ms var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          rotate: 0deg;
+          scale: 1.015;
+        }
+      }
+    }
+
+    .print_tape {
+      position: absolute;
+      top: -1.4rem;
+      left: 50%;
+      z-index: 1;
+      width: 6rem;
+      height: 3rem;
+      translate: -50% 0;
+      rotate: -2.5deg;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .print_photo {
+      aspect-ratio: var(--_ratio, 4 / 3);
+      position: relative;
+      overflow: clip;
+    }
+
+    .print_caption {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding: var(--space-3) var(--space-1) var(--space-1);
+    }
+
+    .print_caption em {
+      font-style: italic;
+      color: var(--print-accent);
+    }
+
+    .print_text {
+      line-height: var(--line-height-text);
+      color: var(--on-print-2);
+    }
+
+    .print_place {
+      font-family: var(--secondary-family);
+      font-style: italic;
+      line-height: var(--line-height-large);
+      color: var(--print-accent);
+    }
+  }
+</style>

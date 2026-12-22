@@ -1,0 +1,243 @@
+---
+import { GA_ID } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <Fragment>
+    <div class="sr-only" id="nv-live" aria-live="polite" />
+    <div
+      class="cookie-bar_wrap theme-dark"
+      id="nv-consent"
+      role="region"
+      aria-labelledby="nv-consent-title"
+      data-ga={GA_ID}
+      hidden
+    >
+      <div class="cookie-bar_layout">
+        <div class="cookie-bar_text text-style-small">
+          <h2 class="text-style-h6" id="nv-consent-title">
+            Your privacy, your choice
+          </h2>
+          <p>
+            We use a few essential cookies to keep this site working. With your
+            permission, we'd also like to use analytics cookies, which show us
+            how visitors find and use the site, so we can keep improving it.
+            They don't identify you, and we never use them for advertising.
+          </p>
+          <p>
+            Nothing beyond the essentials runs until you accept. You can change
+            your mind at any time under "Cookie settings" at the bottom of every
+            page. Read more in our <a href="/cookie-policy">cookie policy</a>{" "}
+            and <a href="/privacy-policy">privacy policy</a>.
+          </p>
+        </div>
+        <div class="cookie-bar_actions">
+          <button
+            class="cookie-bar_choice"
+            type="button"
+            data-consent="decline"
+          >
+            Decline
+          </button>
+          <button class="cookie-bar_choice" type="button" data-consent="accept">
+            Accept
+          </button>
+        </div>
+      </div>
+    </div>
+  </Fragment>
+)}
+
+<script>
+  type Gtag = (...args: unknown[]) => void;
+  type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: Gtag } & {
+    [key: `ga-disable-${string}`]: boolean;
+  };
+
+  const KEY = "nv-consent";
+  const VERSION = 1;
+  const DAYS = 365;
+
+  const page = window as unknown as AnalyticsWindow;
+  const root = document.documentElement;
+  const bar = document.querySelector<HTMLElement>("#nv-consent");
+  const live = document.querySelector<HTMLElement>("#nv-live");
+  const gaId = bar?.dataset.ga ?? "";
+
+  let loaded = false;
+  const startAnalytics = () => {
+    if (loaded || !/^G-[A-Z0-9]{4,12}$/.test(gaId)) return;
+    loaded = true;
+    page[`ga-disable-${gaId}`] = false;
+    const queue = (page.dataLayer ??= []);
+    // Google's tag reads the `arguments` object itself, so this can't be an arrow function.
+    page.gtag = function () {
+      queue.push(arguments);
+    };
+    page.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    page.gtag("js", new Date());
+    page.gtag("config", gaId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+    document.head.append(script);
+  };
+
+  const stopAnalytics = () => {
+    if (gaId) page[`ga-disable-${gaId}`] = true;
+    page.gtag?.("consent", "update", { analytics_storage: "denied" });
+    const host = location.hostname;
+    const parent = host.split(".").slice(-2).join(".");
+    const names = document.cookie
+      .split(";")
+      .map((cookie) => cookie.split("=")[0]?.trim() ?? "")
+      .filter((name) => /^_ga(_|$)|^_gid$|^_gat/.test(name));
+    for (const name of names)
+      for (const domain of ["", host, `.${host}`, `.${parent}`])
+        document.cookie = `${name}=; Max-Age=0; path=/${domain && `; domain=${domain}`}; SameSite=Lax`;
+  };
+
+  /** `true` or `false` once a visitor has chosen, `null` until then or after a year. */
+  const savedChoice = (): boolean | null => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
+      const current =
+        saved?.v === VERSION && Date.now() - saved.t < DAYS * 86_400_000;
+      return current ? saved.analytics === true : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const measure = () =>
+    root.style.setProperty("--consent-h", `${bar?.offsetHeight ?? 0}px`);
+
+  const toggle = (open: boolean) => {
+    if (!bar) return;
+    bar.hidden = !open;
+    root.classList.toggle("consent-open", open);
+    measure();
+  };
+
+  if (bar) {
+    bar
+      .querySelectorAll<HTMLButtonElement>("[data-consent]")
+      .forEach((button) =>
+        button.addEventListener("click", () => {
+          const analytics = button.dataset.consent === "accept";
+          try {
+            localStorage.setItem(
+              KEY,
+              JSON.stringify({ v: VERSION, analytics, t: Date.now() }),
+            );
+          } catch {
+            // Private browsing: the bar simply asks again next time.
+          }
+          toggle(false);
+          if (analytics) startAnalytics();
+          else stopAnalytics();
+          if (live)
+            live.textContent = analytics
+              ? "Analytics turned on. Thank you."
+              : "Analytics stay off.";
+        }),
+      );
+    addEventListener("resize", measure, { passive: true });
+    const choice = savedChoice();
+    if (choice) startAnalytics();
+    if (choice === null) toggle(true);
+  }
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-consent-open]")
+    .forEach((button) =>
+      button.addEventListener("click", () => {
+        toggle(true);
+        bar?.querySelector("button")?.focus();
+      }),
+    );
+</script>
+
+<style is:global>
+  @layer components {
+    .cookie-bar_wrap {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 90;
+      border-top: var(--border-width) solid var(--accent);
+      box-shadow: var(--shadow-bar);
+    }
+
+    .cookie-bar_layout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      max-height: 70svh;
+      margin-inline: auto;
+      padding-block: var(--space-4);
+      overflow: auto;
+      @media (width >= 48rem) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: end;
+        gap: var(--space-6);
+      }
+    }
+
+    .cookie-bar_text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      max-width: 54rem;
+      line-height: var(--line-height-text);
+      color: var(--text-2);
+      & a {
+        color: var(--text);
+      }
+    }
+
+    .cookie-bar_actions {
+      display: flex;
+      flex: none;
+      gap: var(--space-2);
+    }
+
+    .cookie-bar_choice {
+      flex: 1;
+      min-width: 7.5rem;
+      min-height: 2.75rem;
+      padding: var(--space-2) var(--space-4);
+      text-align: center;
+      border: var(--border-width-strong) solid var(--text);
+      font-weight: var(--primary-bold);
+      color: var(--text);
+      cursor: pointer;
+      transition:
+        background-color 200ms,
+        color 200ms;
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--text);
+          color: var(--background);
+        }
+      }
+    }
+  }
+</style>

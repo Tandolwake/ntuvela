@@ -1,0 +1,65 @@
+---
+import Card from "@/components/item/Card.astro";
+import { COLLECTION } from "@/data/collection.ts";
+import { photo } from "@/utils/photo.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Line to leave out, because its page is open. */
+  except?: string;
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, except, class: className } = Astro.props;
+const lines = COLLECTION.filter(({ line }) => line !== except);
+---
+
+{render && (
+  <ul
+    class:list={["collection-rail_wrap", className]}
+    style={`--_count: ${lines.length}`}
+  >
+    {lines.map(({ line, name, photo: cover }) => (
+      <li class="collection-rail_item">
+        <Card
+          variant="stacked"
+          href={`/collection-${line}`}
+          image={photo(cover)}
+          heading={`NtuVela ${name}`}
+          ratio="4 / 5"
+          sizes="(width >= 64rem) 20vw, 12rem"
+        />
+      </li>
+    ))}
+  </ul>
+)}
+
+<style is:global>
+  @layer components {
+    .collection-rail_wrap {
+      display: grid;
+      grid-template-columns: repeat(var(--_count), minmax(11.5rem, 1fr));
+      gap: var(--site-gutter);
+      width: calc(100% + var(--site-margin) * 2);
+      margin-inline: calc(var(--site-margin) * -1);
+      padding-inline: var(--site-margin);
+      padding-bottom: var(--space-1);
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--site-margin);
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(var(--_count), minmax(0, 1fr));
+        width: 100%;
+        margin-inline: 0;
+        padding-inline: 0;
+        overflow: visible;
+      }
+    }
+
+    .collection-rail_item {
+      scroll-snap-align: start;
+    }
+  }
+</style>

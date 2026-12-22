@@ -1,0 +1,77 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, class: className } = Astro.props;
+---
+
+{render && (
+  <div class:list={["ask-nosiba_wrap", className]}>
+    <button
+      class="ask-nosiba_bird"
+      type="button"
+      tabindex="-1"
+      aria-hidden="true"
+      data-chat-open
+    >
+      <img
+        src="/img/chat-bird.webp"
+        alt=""
+        width="390"
+        height="335"
+        loading="lazy"
+      />
+    </button>
+    <p>
+      Looking for something else? Ask{" "}
+      <button class="ask-nosiba_name" type="button" data-chat-open>
+        Nosiba
+      </button>
+      , our website assistant. You'll find Nosiba at the bottom right of your
+      screen.
+    </p>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .ask-nosiba_wrap {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: var(--space-5);
+      max-width: 28rem;
+    }
+
+    .ask-nosiba_bird {
+      --_size: 5.5rem;
+      position: relative;
+      flex: none;
+      width: var(--_size);
+      height: var(--_size);
+      margin: var(--space-3) 0 0 var(--space-2);
+      background-color: var(--solid);
+      border-radius: var(--radius-round);
+      box-shadow: 0 0 0 var(--border-width) var(--accent);
+      & > img {
+        position: absolute;
+        bottom: 0;
+        left: calc(var(--_size) * -0.1034);
+        width: calc(var(--_size) * 1.3448);
+        max-width: none;
+        height: auto;
+      }
+    }
+
+    .ask-nosiba_name {
+      font-weight: var(--primary-bold);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+      color: var(--heading-accent);
+    }
+  }
+</style>

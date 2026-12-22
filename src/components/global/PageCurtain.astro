@@ -1,0 +1,191 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <div class="curtain_wrap theme-dark" aria-hidden="true">
+    <span class="curtain_name text-style-h3">NtuVela</span>
+    <span class="curtain_line" />
+  </div>
+)}
+
+<script>
+  const root = document.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const KEY = "nv-pt";
+
+  const reveal = () => {
+    if (!root.classList.contains("curtain-in")) return;
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        root.classList.add("curtain-lift");
+        setTimeout(
+          () => root.classList.remove("curtain-in", "curtain-lift"),
+          1700,
+        );
+      }),
+    );
+  };
+
+  if (root.classList.contains("curtain-in")) {
+    document.fonts.ready.then(() => setTimeout(reveal, calm ? 0 : 120));
+    setTimeout(reveal, 2500);
+  }
+
+  /** The address of another page on this site, or null for anything else. */
+  const nextPage = (target: EventTarget | null) => {
+    const link =
+      target instanceof Element
+        ? target.closest<HTMLAnchorElement>("a[href]")
+        : null;
+    if (!link || link.download || (link.target && link.target !== "_self"))
+      return null;
+    const url = new URL(link.href, location.href);
+    const samePage =
+      url.pathname === location.pathname && url.search === location.search;
+    return url.origin === location.origin && !samePage ? url : null;
+  };
+
+  const fetched = new Set<string>();
+  document.addEventListener(
+    "pointerover",
+    (event) => {
+      const url = nextPage(event.target);
+      if (!url || fetched.has(url.pathname)) return;
+      fetched.add(url.pathname);
+      const hint = document.createElement("link");
+      hint.rel = "prefetch";
+      hint.href = url.pathname + url.search;
+      document.head.append(hint);
+    },
+    { passive: true },
+  );
+
+  document.addEventListener("click", (event) => {
+    const modified =
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+    if (event.defaultPrevented || event.button !== 0 || modified) return;
+    const url = nextPage(event.target);
+    if (!url) return;
+    event.preventDefault();
+    try {
+      sessionStorage.setItem(KEY, "1");
+    } catch {
+      // Private browsing: the next page simply opens without the curtain.
+    }
+    root.classList.remove("curtain-in", "curtain-lift");
+    root.classList.add("curtain-out");
+    setTimeout(() => location.assign(url), calm ? 260 : 820);
+  });
+
+  addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    root.classList.remove("curtain-out", "curtain-in", "curtain-lift");
+    try {
+      sessionStorage.removeItem(KEY);
+    } catch {
+      // Nothing was stored.
+    }
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .curtain_wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      pointer-events: none;
+      visibility: hidden;
+      clip-path: inset(100% 0 0);
+    }
+
+    .curtain_name {
+      opacity: 0;
+      translate: 0 0.9rem;
+    }
+
+    .curtain_line {
+      width: clamp(4rem, 9vw, 7rem);
+      height: var(--border-width);
+      background-color: var(--accent);
+      scale: 0 1;
+      transform-origin: left;
+    }
+
+    .curtain-out {
+      & .curtain_wrap {
+        visibility: visible;
+        pointer-events: auto;
+        clip-path: inset(0);
+        transition: clip-path 750ms cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      & .curtain_name {
+        opacity: 1;
+        translate: 0 0;
+        transition:
+          opacity 600ms ease 300ms,
+          translate 900ms var(--hover-ease) 300ms;
+      }
+      & .curtain_line {
+        scale: 1 1;
+        transition: scale 700ms var(--curtain-ease) 400ms;
+      }
+    }
+
+    .curtain-in {
+      & .curtain_wrap {
+        visibility: visible;
+        clip-path: inset(0);
+      }
+      & .curtain_name {
+        opacity: 1;
+        translate: 0 0;
+      }
+      & .curtain_line {
+        scale: 1 1;
+      }
+    }
+
+    .curtain-in.curtain-lift {
+      & .curtain_wrap {
+        clip-path: inset(0 0 100%);
+        transition: clip-path 950ms cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      & .curtain_name {
+        opacity: 0;
+        transition: opacity 350ms ease;
+      }
+      & .curtain_line {
+        scale: 0 1;
+        transform-origin: right;
+        transition: scale 450ms var(--curtain-ease);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .curtain_wrap {
+        opacity: 0;
+        clip-path: none;
+      }
+      :is(.curtain-out, .curtain-in) .curtain_wrap {
+        opacity: 1;
+        clip-path: none;
+      }
+      .curtain-in.curtain-lift .curtain_wrap {
+        opacity: 0;
+        clip-path: none;
+      }
+    }
+  }
+</style>

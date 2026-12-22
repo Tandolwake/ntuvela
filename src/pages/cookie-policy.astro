@@ -1,0 +1,195 @@
+---
+import Button from "@/components/Button.astro";
+import LegalPart from "@/components/content/LegalPart.astro";
+import Layout from "@/layouts/LegalLayout.astro";
+---
+
+<Layout
+  heading="Cookie policy"
+  description="The cookies and browser storage the NtuVela website uses, and how to accept or decline Google Analytics."
+  intro="What our website stores in your browser, why, and how to change your choice."
+>
+  <LegalPart id="short" heading="In short">
+    <p>
+      We use no advertising cookies and no tracking from social networks. The
+      site stores a few small settings in your browser so it works the way you
+      left it. Google Analytics runs only if you choose "Accept" in our cookie
+      bar, and you can change your mind at any time.
+    </p>
+    <p>
+      <Button element="button" data-consent-open>
+        Change my cookie choice
+      </Button>
+    </p>
+  </LegalPart>
+  <LegalPart id="what" heading="What is stored, and why">
+    <p>
+      "Cookies" here also covers similar browser storage, such as local storage,
+      because it works in the same way.
+    </p>
+    <ul class="legal_cards" aria-label="Cookies and storage we use">
+      <li class="legal_card">
+        <h3>nv-consent</h3>
+        <p>
+          Remembers whether you accepted or declined analytics, so we don't ask
+          again on every page.
+        </p>
+        <dl>
+          <div>
+            <dt>Type</dt>
+            <dd>Essential</dd>
+          </div>
+          <div>
+            <dt>Stored in</dt>
+            <dd>Your browser (local storage)</dd>
+          </div>
+          <div>
+            <dt>Kept for</dt>
+            <dd>Until you change it, or 12 months</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="legal_card">
+        <h3>ntuvela-journey</h3>
+        <p>
+          Keeps what you've typed in Create My Journey, so it isn't lost if you
+          leave the page. It stays on your device until you send the form.
+        </p>
+        <dl>
+          <div>
+            <dt>Type</dt>
+            <dd>Essential</dd>
+          </div>
+          <div>
+            <dt>Stored in</dt>
+            <dd>Your browser (local storage)</dd>
+          </div>
+          <div>
+            <dt>Kept for</dt>
+            <dd>Until you send the form or clear it</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="legal_card">
+        <h3>nv-pt</h3>
+        <p>Lets the page transition play smoothly between our pages.</p>
+        <dl>
+          <div>
+            <dt>Type</dt>
+            <dd>Essential</dd>
+          </div>
+          <div>
+            <dt>Stored in</dt>
+            <dd>Your browser (session storage)</dd>
+          </div>
+          <div>
+            <dt>Kept for</dt>
+            <dd>Until you close the tab</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="legal_card">
+        <h3>nv-chat</h3>
+        <p>Keeps your chat on screen while you move between our pages.</p>
+        <dl>
+          <div>
+            <dt>Type</dt>
+            <dd>Essential, set only when you open the chat</dd>
+          </div>
+          <div>
+            <dt>Stored in</dt>
+            <dd>Your browser (session storage)</dd>
+          </div>
+          <div>
+            <dt>Kept for</dt>
+            <dd>Until you close the tab</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="legal_card">
+        <h3>Google reCAPTCHA</h3>
+        <p>
+          Checks that a real person is sending the Create My Journey form, or
+          passing a chat to our team, to stop spam. Loads only when you start
+          filling in one of those forms.
+        </p>
+        <dl>
+          <div>
+            <dt>Type</dt>
+            <dd>Essential for security</dd>
+          </div>
+          <div>
+            <dt>Stored in</dt>
+            <dd>Google</dd>
+          </div>
+          <div>
+            <dt>Kept for</dt>
+            <dd>Set by Google, up to 6 months</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="legal_card">
+        <h3>
+          _ga, _ga_<mark>[measurement ID]</mark>
+        </h3>
+        <p>
+          Counts visits and shows which pages are useful, without telling us who
+          you are. We turn off advertising features and Google signals.
+        </p>
+        <dl>
+          <div>
+            <dt>Type</dt>
+            <dd>Analytics, only if you accept</dd>
+          </div>
+          <div>
+            <dt>Stored in</dt>
+            <dd>Google Analytics</dd>
+          </div>
+          <div>
+            <dt>Kept for</dt>
+            <dd>2 years</dd>
+          </div>
+        </dl>
+      </li>
+    </ul>
+  </LegalPart>
+  <LegalPart id="choice" heading="Your choice">
+    <p>
+      When you first visit, a bar asks whether you accept analytics. "Accept"
+      and "Decline" are equally easy, and nothing that tracks you loads before
+      you choose. If you decline, or close the bar, analytics stay off.
+    </p>
+    <p>
+      You can change your choice with the "Cookie settings" link at the bottom
+      of every page. If you withdraw consent, we stop loading Google Analytics
+      and remove its cookies from our domain.
+    </p>
+    <p>
+      You can also clear or block cookies in your browser settings. The site
+      still works, but it won't remember your choices.
+    </p>
+  </LegalPart>
+  <LegalPart id="google" heading="Google Analytics in more detail">
+    <p>
+      If you accept, Google Analytics 4 collects information such as the pages
+      you visit, how long you stay, your approximate location by country and
+      city, and your device type. Google doesn't store full IP addresses for
+      this. Data is kept for 14 months, then deleted. Google processes it on
+      servers outside South Africa, under its data processing terms. You can
+      read how Google uses this information at{" "}
+      <a
+        href="https://policies.google.com/technologies/partner-sites"
+        rel="noopener"
+      >
+        policies.google.com/technologies/partner-sites
+      </a>
+      .
+    </p>
+  </LegalPart>
+  <LegalPart id="more" heading="More about your information">
+    <p>
+      Our <a href="/privacy-policy">privacy policy</a> explains how we handle
+      personal information and your rights under POPIA.
+    </p>
+  </LegalPart>
+</Layout>

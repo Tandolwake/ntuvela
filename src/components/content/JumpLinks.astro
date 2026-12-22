@@ -1,0 +1,62 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Accessible name for the list of links. */
+  label: string;
+  /** Sections on this page. */
+  links: { href: string; label: string }[];
+}
+
+const { render = true, label, links } = Astro.props;
+---
+
+{render && links.length > 0 && (
+  <nav class="jump-links_wrap theme-white surface" aria-label={label}>
+    <ul class="jump-links_list text-style-h6">
+      {links.map(({ href, label: name }) => (
+        <li>
+          <a class="jump-links_link" href={href}>
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style is:global>
+  @layer components {
+    .jump-links_list {
+      display: flex;
+      gap: var(--space-1) var(--space-5);
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+      padding-block: var(--space-4) var(--space-1);
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+      @media (width >= 48rem) {
+        flex-wrap: wrap;
+        overflow: visible;
+      }
+    }
+
+    .jump-links_link {
+      color: var(--text-2);
+      text-decoration: underline transparent;
+      text-decoration-thickness: var(--border-width);
+      text-underline-offset: 0.35em;
+      transition:
+        color var(--hover-duration) var(--hover-ease),
+        text-decoration-color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          color: var(--text);
+          text-decoration-color: currentcolor;
+        }
+      }
+    }
+  }
+</style>

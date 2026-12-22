@@ -1,0 +1,61 @@
+---
+import { Font, getImage } from "astro:assets";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/consts.ts";
+import { cleanPath, isNoindexRoute, pageSchema } from "@/utils/seo.ts";
+import { photo } from "@/utils/photo.ts";
+import type { SeoProps } from "@/types.ts";
+
+type Props = SeoProps;
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  shareImage = photo("hero-lodge"),
+  noindex,
+  crumbs = [],
+  schema,
+} = Astro.props;
+
+const path = cleanPath(Astro.url.pathname);
+const isNoindex = noindex ?? isNoindexRoute(path);
+const canonical = new URL(path, Astro.site);
+const card = await getImage({
+  src: shareImage,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+});
+const socialImage = new URL(card.src, Astro.site);
+const jsonLd = JSON.stringify(pageSchema(path, crumbs, schema)).replace(
+  /</g,
+  "\\u003c",
+);
+---
+
+<meta charset="utf-8" />
+<style is:inline>
+  @layer base, patterns, components, utilities;
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<Font cssVariable="--font-playfair" preload={[{ style: "normal" }]} />
+<Font cssVariable="--font-montserrat" preload={[{ style: "normal" }]} />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{isNoindex && <meta name="robots" content="noindex" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content="en_ZA" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={socialImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<meta name="theme-color" content="#203D32" />
+<meta name="format-detection" content="telephone=no" />
+<script type="application/ld+json" is:inline set:html={jsonLd} />

@@ -1,0 +1,262 @@
+---
+import type { ComponentProps } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Img from "@/components/media/Img.astro";
+import { COLLECTION } from "@/data/collection.ts";
+import { photo } from "@/utils/photo.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "id">;
+
+const { render = true, theme = "white", id = "collection" } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+{render && (
+  <section
+    class:list={["collection-scroll_wrap", "surface", `theme-${theme}`]}
+    id={id}
+    aria-labelledby={titleId}
+    data-collection-scroll
+  >
+    <div class="collection-scroll_pin">
+      <div class="collection-scroll_top margin-trim">
+        <Heading id={titleId} data-motion="words">
+          The NtuVela Collection
+        </Heading>
+        <div class="collection-scroll_names text-style-h6">
+          {COLLECTION.map(({ name }, i) => (
+            <button
+              class:list={["collection-scroll_name", i === 0 && "current"]}
+              type="button"
+              aria-label={`Show NtuVela ${name}`}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ol class="collection-scroll_track">
+        {COLLECTION.map((line, i) => (
+          <li class="collection-scroll_card">
+            <a
+              class="collection-scroll_link"
+              href={`/collection-${line.line}`}
+              data-cursor="Explore"
+            >
+              <div class="collection-scroll_photo" data-motion="zoom">
+                <div class="collection-scroll_zoom motion_photo">
+                  <Img
+                    src={photo(line.photo)}
+                    variant="constrained"
+                    sizes="(width >= 48rem) 50rem, 84vw"
+                    loading={i < 2 ? "eager" : "lazy"}
+                    fill
+                  />
+                </div>
+              </div>
+              <div class="collection-scroll_text">
+                <h3 class="text-style-h4">NtuVela {line.name}</h3>
+                <p>{line.cardText}</p>
+              </div>
+              <span class="collection-scroll_more text-style-label">
+                Explore
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-collection-scroll]")
+    .forEach((section) => {
+      const track = section.querySelector<HTMLElement>(
+        ".collection-scroll_track",
+      );
+      const cards = [
+        ...section.querySelectorAll<HTMLElement>(".collection-scroll_card"),
+      ];
+      const names = [
+        ...section.querySelectorAll<HTMLElement>(".collection-scroll_name"),
+      ];
+      if (!track || cards.length < 2) return;
+
+      const last = cards.length - 1;
+      let distance = 0;
+      let top = 0;
+
+      const move = () => {
+        const progress = distance
+          ? Math.min(1, Math.max(0, (scrollY - top) / distance))
+          : 0;
+        track.style.translate = `${-progress * distance}px 0`;
+        const current = Math.round(progress * last);
+        names.forEach((name, i) =>
+          name.classList.toggle("current", i === current),
+        );
+      };
+      const measure = () => {
+        distance = Math.max(0, track.scrollWidth - section.clientWidth);
+        section.style.height = `calc(100svh + ${distance}px)`;
+        top = section.getBoundingClientRect().top + scrollY;
+        move();
+      };
+      const goTo = (i: number) =>
+        scrollTo({ top: top + (distance * i) / last });
+
+      section.classList.add("pinned");
+      addEventListener("scroll", () => requestAnimationFrame(move), {
+        passive: true,
+      });
+      new ResizeObserver(measure).observe(document.body);
+      names.forEach((name, i) => name.addEventListener("click", () => goTo(i)));
+      cards.forEach((card, i) =>
+        card.addEventListener("focusin", () => {
+          if (!card.querySelector(":focus-visible")) return;
+          section.scrollLeft = 0;
+          goTo(i);
+        }),
+      );
+      measure();
+    });
+</script>
+
+<style is:global>
+  @layer components {
+    .collection-scroll_wrap {
+      display: block;
+      padding: 0;
+      overflow: clip;
+      scroll-margin-top: calc(var(--nav-height) * -1);
+    }
+
+    .collection-scroll_pin {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100svh;
+      min-height: 34rem;
+      padding-block: clamp(6rem, 12svh, 7.5rem) clamp(1.5rem, 4svh, 3rem);
+      overflow-x: auto;
+      .pinned > & {
+        overflow-x: clip;
+      }
+    }
+
+    .collection-scroll_top {
+      position: sticky;
+      left: 0;
+      margin-bottom: clamp(1.75rem, 4svh, 3rem);
+      padding-inline: var(--site-margin);
+      text-align: center;
+    }
+
+    .collection-scroll_names {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-1) clamp(1.25rem, 2.6vw, 2.75rem);
+      margin-top: var(--space-3);
+      @media (width >= 48rem) {
+        display: flex;
+      }
+    }
+
+    .collection-scroll_name {
+      padding-block: var(--space-1);
+      color: var(--stone-500);
+      transition: color 600ms var(--hover-ease);
+      &:is(:hover, .current) {
+        color: var(--text);
+      }
+    }
+
+    .collection-scroll_track {
+      display: flex;
+      gap: var(--site-gutter);
+      width: max-content;
+      padding-inline: max(
+        var(--site-margin),
+        (100vw - var(--max-width-main)) / 2
+      );
+    }
+
+    .collection-scroll_card {
+      flex: none;
+      width: 84vw;
+      @media (width >= 48rem) {
+        width: min(50rem, 70vw);
+      }
+    }
+
+    .collection-scroll_link {
+      display: grid;
+      gap: var(--space-2) var(--space-5);
+      align-items: end;
+      @media (width >= 48rem) {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      @media (hover: hover) {
+        &:hover {
+          & .collection-scroll_zoom {
+            scale: 1.04;
+          }
+          & .collection-scroll_more::after {
+            scale: 1.45 1;
+          }
+        }
+      }
+    }
+
+    .collection-scroll_photo {
+      position: relative;
+      grid-column: 1 / -1;
+      /* The heading, the photo and its text always fit one screen together. */
+      height: clamp(14rem, 100svh - 24rem, 36rem);
+      overflow: clip;
+      @media (width >= 48rem) {
+        height: clamp(14rem, 100svh - 27.75rem, 36rem);
+      }
+    }
+
+    .collection-scroll_zoom {
+      height: 100%;
+      transition: scale 1600ms var(--hover-ease);
+    }
+
+    .collection-scroll_text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      & > p {
+        max-width: 34rem;
+        color: var(--text-2);
+      }
+      & > h3 {
+        color: var(--heading);
+      }
+    }
+
+    .collection-scroll_more {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      color: var(--link-text);
+      &::after {
+        content: "";
+        width: 3.5rem;
+        height: var(--border-width);
+        background-color: currentcolor;
+        opacity: 0.7;
+        transform-origin: left;
+        transition: scale var(--hover-duration) var(--hover-ease);
+      }
+    }
+  }
+</style>

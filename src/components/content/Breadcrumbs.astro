@@ -1,0 +1,80 @@
+---
+import { cleanPath, type Crumb } from "@/utils/seo.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Path to this page, from Home down. The last one is the page itself. */
+  crumbs: Crumb[];
+  /** Clear the fixed header. Use when the page has no hero. */
+  first?: boolean;
+}
+
+const { render = true, crumbs, first = false } = Astro.props;
+const path = cleanPath(Astro.url.pathname);
+---
+
+{render && crumbs.length > 0 && (
+  <nav
+    class:list={[
+      "breadcrumbs_wrap",
+      "theme-white",
+      "surface",
+      first && "first",
+    ]}
+    aria-label="Breadcrumb"
+  >
+    <ol class="breadcrumbs_list text-style-small">
+      {crumbs.map(({ label, href = path }) => (
+        <li class="breadcrumbs_item">
+          {href === path ? (
+            <span aria-current="page">{label}</span>
+          ) : (
+            <a class="breadcrumbs_link" href={href}>
+              {label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style is:global>
+  @layer components {
+    .breadcrumbs_wrap {
+      &.first {
+        padding-top: var(--nav-height);
+      }
+    }
+
+    .breadcrumbs_list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+      padding-block: var(--space-4) 0;
+      color: var(--text-2);
+    }
+
+    .breadcrumbs_item + .breadcrumbs_item::before {
+      content: "/" / "";
+      margin-inline-end: var(--space-1);
+      opacity: 0.6;
+    }
+
+    .breadcrumbs_link {
+      display: inline-block;
+      padding-block: var(--space-1);
+      margin-block: calc(var(--space-1) * -1);
+      text-underline-offset: 0.3em;
+      @media (hover: hover) {
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+</style>

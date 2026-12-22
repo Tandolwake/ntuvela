@@ -1,0 +1,150 @@
+---
+import type { ComponentProps } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import Button from "@/components/Button.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Img from "@/components/media/Img.astro";
+import Print from "@/components/media/Print.astro";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "id"> & {
+  /** Section heading. Supports inline markup. */
+  heading: string;
+  /** Body text. Supports inline markup. */
+  text: string;
+  /** Button label. */
+  buttonLabel: string;
+  /** Button destination. */
+  buttonHref: string;
+  /** Image source. */
+  image: ImageMetadata;
+  /** Image alt text. Omit for decorative images. */
+  imageAlt?: string;
+  /** Photo on the print that overlaps the large one. */
+  printImage: ImageMetadata;
+  /** Alt text for the print. */
+  printAlt?: string;
+  /** Words on the print. */
+  printText?: string;
+};
+
+const {
+  render = true,
+  theme = "light",
+  id = "story",
+  heading,
+  text,
+  buttonLabel,
+  buttonHref,
+  image,
+  imageAlt,
+  printImage,
+  printAlt,
+  printText,
+} = Astro.props;
+
+const titleId = `${id}-title`;
+---
+
+{render && (
+  <section
+    class:list={["story-feature_wrap", "surface", `theme-${theme}`]}
+    id={id}
+    aria-labelledby={titleId}
+  >
+    <div class="story-feature_text margin-trim">
+      <Heading id={titleId} variant="h1" data-motion="words">
+        <Fragment set:html={heading} />
+      </Heading>
+      <Paragraph
+        class="margin-block-4 color-faded"
+        maxWidth={48}
+        data-motion="rise"
+      >
+        <Fragment set:html={text} />
+      </Paragraph>
+      <Button variant="link" href={buttonHref} data-motion="rise">
+        {buttonLabel}
+      </Button>
+    </div>
+    <div class="story-feature_photos">
+      <div class="story-feature_photo" data-motion="zoom">
+        <div class="motion_photo">
+          <Img
+            src={image}
+            alt={imageAlt}
+            fill
+            variant="constrained"
+            sizes="(width >= 64rem) 55vw, 100vw"
+          />
+        </div>
+      </div>
+      <div class="story-feature_print" data-drift="-0.07">
+        <Print
+          image={printImage}
+          imageAlt={printAlt}
+          place={printText}
+          ratio="4 / 5"
+          tilt={-1.6}
+          taped={false}
+          sizes="16rem"
+        />
+      </div>
+    </div>
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .story-feature_wrap {
+      display: grid;
+      padding: 0;
+      overflow: clip;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        min-height: min(92svh, 52rem);
+      }
+    }
+
+    .story-feature_text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: start;
+      padding: var(--section-space-medium) var(--site-margin) var(--space-6);
+      @media (width >= 64rem) {
+        padding: var(--section-space-medium) clamp(6rem, 9vw, 9rem)
+          var(--section-space-medium)
+          max(var(--site-margin), (100vw - var(--max-width-main)) / 2);
+      }
+    }
+
+    .story-feature_photos {
+      position: relative;
+      height: min(70svh, 32rem);
+      margin-bottom: var(--space-6);
+      @media (width >= 64rem) {
+        height: auto;
+        margin-bottom: 0;
+      }
+    }
+
+    .story-feature_photo {
+      position: absolute;
+      inset: 0;
+      overflow: clip;
+    }
+
+    .story-feature_print {
+      position: absolute;
+      bottom: -2rem;
+      left: 1rem;
+      width: 9.5rem;
+      @media (width >= 64rem) {
+        bottom: clamp(3rem, 8vh, 5rem);
+        left: clamp(-7rem, -7vw, -4rem);
+        width: clamp(12rem, 16vw, 16rem);
+      }
+    }
+  }
+</style>
