@@ -31,7 +31,7 @@
   const save = () => store.set(chat);
 
   /* ---------------- The window ---------------- */
-  const NAME = 'Nosiba'; // working name, waiting for Kwetu
+  const NAME = 'Nosiba'; // from unosiba, an isiXhosa nickname for the secretary bird
   const bird = () => el('span', { class: 'nvch-bird', 'aria-hidden': 'true' }, el('img', { src: 'img/chat-bird.webp', alt: '', width: '390', height: '335' }));
   const launch = el('button', { type: 'button', class: 'nvch-launch', 'aria-expanded': 'false', 'aria-controls': 'nv-chat' },
     el('span', { class: 'nvch-say', text: 'Ask me' }), bird());

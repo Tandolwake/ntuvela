@@ -205,3 +205,6 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 - n/cederberg.jpg: sandstone formation, Cederberg. Photo by Sean Brookes, https://unsplash.com/photos/Tn3x6xZRynM
 - n/zulu-kingdom.jpg: woman in Zulu dress dancing. Photo by IDEAL MEDIA CONTENT, https://unsplash.com/photos/6EC6sM4VW2w
 - n/robben-island.jpg: stone watchtower, Robben Island. Photo by Grant Durr, https://unsplash.com/photos/hj8851YEl1s
+
+## Secretary bird cut-outs, 22 Dec 2026
+- chat-bird.webp and n/secretary-bird-cut.webp: cut from n/secretary-bird.jpg (Adobe Stock 1855193130, supplied by Kwetu). Not for use in the logo.
