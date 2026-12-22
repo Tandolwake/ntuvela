@@ -217,8 +217,12 @@ const titleId = `${id}-title`;
     .collection-scroll_photo {
       position: relative;
       grid-column: 1 / -1;
+      /* The heading, the photo and its text always fit one screen together. */
       height: clamp(14rem, 100svh - 24rem, 36rem);
       overflow: clip;
+      @media (width >= 48rem) {
+        height: clamp(14rem, 100svh - 27.5rem, 36rem);
+      }
     }
 
     .collection-scroll_zoom {
