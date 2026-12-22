@@ -1,0 +1,133 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Button from "@/components/Button.astro";
+import Motion from "@/components/global/Motion.astro";
+import Card from "@/components/item/Card.astro";
+import Img from "@/components/media/Img.astro";
+import HeroMain from "@/components/section/HeroMain.astro";
+import CollectionScroll from "@/components/section/CollectionScroll.astro";
+import StoryFeature from "@/components/section/StoryFeature.astro";
+import TouchPrints from "@/components/content/TouchPrints.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { HOSTED } from "@/data/hosts.ts";
+import { photo } from "@/utils/photo.ts";
+---
+
+<BaseLayout
+  title="NtuVela Travel and Tours · Personalised travel in South Africa"
+  description="Personalised travel in South Africa, designed around you. NtuVela plans bespoke safaris, food and wine, heritage, wellness and educational journeys, with personal care from your first message to your return home."
+  shareImage={photo("lodge-terrace")}
+  navOver
+>
+  <!-- Hero -->
+  <HeroMain
+    variant="home"
+    heading={["Every journey", "begins with <em>you</em>"]}
+    text="Personalised travel in South Africa, designed around who you are and how you like to travel."
+    image={photo("lodge-terrace")}
+  >
+    <Button href="/create-my-journey">Create My Journey</Button>
+    <Button variant="link" href="#collection">Explore the Collection</Button>
+  </HeroMain>
+
+  <!-- The Collection -->
+  <CollectionScroll />
+
+  <!-- The NtuVela Touch -->
+  <Section theme="sand" id="touch" aria-labelledby="touch-title">
+    <ContentWrapper variant="heading">
+      <Heading id="touch-title" data-motion="words">
+        The NtuVela Touch: <em>how we look after you</em>
+      </Heading>
+      <Paragraph slot="column2" data-motion="rise">
+        Six simple steps, from a first conversation to the day you're home. One
+        person looks after you the whole way.
+      </Paragraph>
+    </ContentWrapper>
+    <TouchPrints />
+    <Button variant="link" href="/the-ntuvela-touch">See all six steps</Button>
+  </Section>
+
+  <!-- Our story -->
+  <StoryFeature
+    id="yiza"
+    heading="Yiza, <em>sikubonise.</em>"
+    text={`<i>Come, let us show you.</i> It's what we'd say if you were standing at our door. Not Africa as a backdrop, but the Africa we know: its people, its kitchens, its quiet places and the roads we drive ourselves. <span class="review-note">[Libalele to confirm the phrase and its spelling]</span>`}
+    buttonLabel="Our story"
+    buttonHref="/our-story"
+    image={photo("hout-bay-coast")}
+    imageAlt="Green mountain slopes falling into the sea near Hout Bay"
+    printImage={photo("rural-hills")}
+    printAlt="Homesteads on green hills in the rural Eastern Cape"
+    printText="The Wild Coast hills"
+  />
+
+  <!-- Who we host -->
+  <Section theme="white" id="who" aria-labelledby="who-title">
+    <ContentWrapper variant="heading">
+      <Heading id="who-title" data-motion="words">Who we <em>host</em></Heading>
+      <Paragraph slot="column2" data-motion="rise">
+        No two guests are alike. These are some of the people we plan for,
+        including students, academics and institutions through{" "}
+        <a href="/collection-global">NtuVela Global</a>.
+      </Paragraph>
+    </ContentWrapper>
+    <Grid xsmall={1} small={2} large={3}>
+      {
+        HOSTED.map(({ photo: name, title, text }) => (
+          <div data-motion="rise">
+            <Card
+              variant="stacked"
+              image={photo(name)}
+              heading={title}
+              text={text}
+              sizes="(width >= 64rem) 33vw, (width >= 30rem) 50vw, 100vw"
+            />
+          </div>
+        ))
+      }
+    </Grid>
+  </Section>
+
+  <!-- Destinations -->
+  <Section theme="sand" aria-labelledby="destinations-title">
+    <ContentWrapper variant="contain" class="theme-dark" reverse>
+      <Heading id="destinations-title" maxWidth={14} data-motion="words">
+        South Africa, the way <em>we know it</em>
+      </Heading>
+      <Paragraph class="margin-top-3 color-faded" maxWidth={48}>
+        From the Winelands to the Wild Coast: the places we drive ourselves and
+        the people we'd like you to meet.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href="/destinations" emphasis="secondary">Destinations</Button>
+      </ButtonWrapper>
+      <Img slot="column2" src={photo("camps-bay-dusk")} />
+    </ContentWrapper>
+  </Section>
+
+  <!-- Create My Journey -->
+  <Section theme="white" id="invite" aria-labelledby="invite-title">
+    <ContentWrapper variant="contain" class="theme-dark">
+      <Heading id="invite-title" maxWidth={14} data-motion="words">
+        Tell us about <em>you</em>
+      </Heading>
+      <Paragraph class="margin-top-3 color-faded" maxWidth={48}>
+        Who's travelling, roughly when, and what you'd love to feel while you're
+        here. A travel manager replies{" "}
+        <span class="review-mark">within one working day</span>.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href="/create-my-journey">Create My Journey</Button>
+      </ButtonWrapper>
+      <Img slot="column2" src={photo("coast-sunrise")} />
+    </ContentWrapper>
+  </Section>
+
+  <Motion />
+</BaseLayout>

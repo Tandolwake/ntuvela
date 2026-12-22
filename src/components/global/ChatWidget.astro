@@ -1,0 +1,28 @@
+---
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+/* Nosiba lives in public/assets, so browsers keep a copy for a day. The mark on
+   the address changes with the file, so an update always reaches them. */
+const address = (file: string) => {
+  const mark = createHash("sha256")
+    .update(readFileSync(`public/assets/${file}`))
+    .digest("hex")
+    .slice(0, 10);
+  return `/assets/${file}?v=${mark}`;
+};
+---
+
+{render && (
+  <Fragment>
+    <link rel="stylesheet" href={address("chat.css")} />
+    <script is:inline defer src={address("chat.js")} />
+  </Fragment>
+)}

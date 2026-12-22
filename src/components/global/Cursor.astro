@@ -1,0 +1,111 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <div class="cursor_wrap" aria-hidden="true" data-cursor-follow>
+    <span class="cursor_mark" />
+    <span class="cursor_label text-style-small" />
+  </div>
+)}
+
+<script>
+  const cursor = document.querySelector<HTMLElement>("[data-cursor-follow]");
+  const wanted = matchMedia(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  ).matches;
+
+  if (cursor && wanted) {
+    const label = cursor.querySelector<HTMLElement>(".cursor_label");
+    let x = 0;
+    let y = 0;
+    let toX = 0;
+    let toY = 0;
+    let frame = 0;
+
+    const follow = () => {
+      x += (toX - x) * 0.2;
+      y += (toY - y) * 0.2;
+      cursor.style.translate = `${x}px ${y}px`;
+      const settled = Math.abs(toX - x) + Math.abs(toY - y) < 0.2;
+      frame = settled ? 0 : requestAnimationFrame(follow);
+    };
+
+    addEventListener(
+      "mousemove",
+      (event) => {
+        toX = event.clientX;
+        toY = event.clientY;
+        if (!cursor.classList.contains("shown")) {
+          x = toX;
+          y = toY;
+          cursor.classList.add("shown");
+        }
+        const text =
+          event.target instanceof Element
+            ? event.target.closest<HTMLElement>("[data-cursor]")?.dataset.cursor
+            : "";
+        cursor.classList.toggle("labelled", !!text);
+        if (text && label) label.textContent = text;
+        frame ||= requestAnimationFrame(follow);
+      },
+      { passive: true },
+    );
+    document.documentElement.addEventListener("mouseleave", () =>
+      cursor.classList.remove("shown"),
+    );
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .cursor_wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 80;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      opacity: 0;
+      &.shown {
+        opacity: 1;
+      }
+    }
+
+    .cursor_mark {
+      position: absolute;
+      inset: -0.3125rem auto auto -0.3125rem;
+      width: 0.625rem;
+      height: 0.625rem;
+      background-color: var(--brand-500);
+      transition: scale 500ms var(--hover-ease);
+      .labelled > & {
+        scale: 0;
+      }
+    }
+
+    .cursor_label {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 5.75rem;
+      height: 5.75rem;
+      translate: -50% -50%;
+      scale: 0;
+      border-radius: var(--radius-round);
+      background-color: var(--dark-700);
+      color: var(--light-300);
+      font-weight: var(--primary-bold);
+      transition: scale 600ms var(--hover-ease);
+      .labelled > & {
+        scale: 1;
+      }
+    }
+  }
+</style>

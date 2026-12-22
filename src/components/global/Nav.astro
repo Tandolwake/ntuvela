@@ -1,0 +1,353 @@
+---
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import chevrons from "@/assets/icons/chevrons.svg";
+import {
+  CREATE,
+  EMAIL,
+  MAIN_NAV,
+  MORE_NAV,
+  WHATSAPP,
+  type NavItem,
+} from "@/data/site.ts";
+import { cleanPath } from "@/utils/seo.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Clear over the page's first section, solid after it. */
+  over?: boolean;
+}
+
+const { render = true, over = false } = Astro.props;
+
+const path = cleanPath(Astro.url.pathname);
+const isHome = path === "/";
+const [collection, destinations, touch, story] = MAIN_NAV as [
+  NavItem,
+  NavItem,
+  NavItem,
+  NavItem,
+];
+const drawerNav: NavItem[] = [
+  story,
+  { ...collection, label: "The NtuVela Collection" },
+  destinations,
+  touch,
+  CREATE,
+];
+---
+
+{render && (
+  <Fragment>
+    <header class:list={["nav_wrap", over && "over"]} id="top" data-nav>
+      <div class="nav_layout">
+        <button
+          class="nav_menu text-style-label"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          data-menu-open
+        >
+          <span class="nav_bars" aria-hidden="true" />
+          Menu
+        </button>
+        <a class="nav_logo" href="/" aria-label="NtuVela Travel and Tours, home">
+          NtuVela
+        </a>
+        <div class="nav_action">
+          <Button href={CREATE.href} emphasis={over ? "secondary" : "primary"}>
+            {CREATE.label}
+          </Button>
+        </div>
+      </div>
+    </header>
+
+    <dialog class="menu_wrap theme-light" id="menu" aria-label="Menu">
+      <div class="menu_top">
+        <span class="nav_logo">NtuVela</span>
+        <button
+          class="nav_menu text-style-label"
+          type="button"
+          data-menu-close
+        >
+          Close
+        </button>
+      </div>
+      <nav class="menu_nav" aria-label="Main">
+        <ul class="menu_list" role="list">
+          {drawerNav.map(({ label, href }) => (
+            <li>
+              <a
+                class="menu_link text-style-h3"
+                href={isHome ? href.replace(/^\/#/, "#") : href}
+                aria-current={path === href ? "page" : undefined}
+              >
+                {label}
+                <Icon class="menu_arrow" src={chevrons} variant="small" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul class="menu_more" role="list">
+          {MORE_NAV.map(({ label, href }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="menu_contact text-style-small">
+        <p>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <br />
+          <a href={WHATSAPP.href} rel="noopener">
+            WhatsApp {WHATSAPP.label}
+          </a>
+        </p>
+        <p>
+          A travel manager replies{" "}
+          <span class="review-mark">within one working day</span>, South African
+          time.
+        </p>
+      </div>
+    </dialog>
+  </Fragment>
+)}
+
+<script>
+  const nav = document.querySelector<HTMLElement>("[data-nav]");
+  const menu = document.querySelector<HTMLDialogElement>("#menu");
+  const opener = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+
+  if (nav) {
+    const hero = nav.classList.contains("over")
+      ? document.querySelector<HTMLElement>("main > section")
+      : null;
+    let lastY = scrollY;
+    const update = () => {
+      const edge = hero ? hero.offsetHeight - nav.offsetHeight : 0;
+      nav.classList.toggle("solid", scrollY > edge);
+      if (scrollY > lastY + 2 && scrollY > edge + 200)
+        nav.classList.add("away");
+      else if (scrollY < lastY || scrollY <= edge) nav.classList.remove("away");
+      lastY = scrollY;
+    };
+    addEventListener("scroll", update, { passive: true });
+    nav.addEventListener("focusin", () => nav.classList.remove("away"));
+    update();
+  }
+
+  if (menu && opener) {
+    const slow = matchMedia("(prefers-reduced-motion: no-preference)");
+    const close = () => {
+      if (!menu.open) return;
+      menu.classList.remove("shown");
+      opener.setAttribute("aria-expanded", "false");
+      setTimeout(() => menu.close(), slow.matches ? 700 : 0);
+    };
+    opener.addEventListener("click", () => {
+      menu.showModal();
+      opener.setAttribute("aria-expanded", "true");
+      requestAnimationFrame(() => menu.classList.add("shown"));
+      menu.querySelector<HTMLElement>(".menu_link")?.focus();
+    });
+    menu.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      close();
+    });
+    menu
+      .querySelectorAll("a, [data-menu-close]")
+      .forEach((el) => el.addEventListener("click", close));
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .nav_wrap {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      background-color: var(--background);
+      color: var(--text);
+      box-shadow: 0 var(--border-width) 0 var(--border);
+      transition:
+        background-color 600ms var(--hover-ease),
+        color 600ms var(--hover-ease),
+        box-shadow 600ms var(--hover-ease),
+        translate 600ms var(--hover-ease);
+
+      &.away {
+        translate: 0 -100%;
+      }
+
+      &.over:not(.solid) {
+        --button-2-border: color-mix(
+          in srgb,
+          var(--light-100) 75%,
+          transparent
+        );
+        --button-2-text: var(--light-100);
+        --button-2-background-hover: var(--brand-500);
+        --button-2-text-hover: var(--dark-900);
+        --focus: var(--light-100);
+
+        background-color: transparent;
+        color: var(--light-100);
+        box-shadow: none;
+      }
+
+      &.over.solid {
+        --button-2-background: var(--button-background);
+        --button-2-text: var(--button-text);
+        --button-2-background-hover: var(--button-background-hover);
+      }
+    }
+
+    .nav_layout {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: var(--space-5);
+      width: var(--site-width);
+      height: var(--nav-height);
+      margin-inline: auto;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      }
+    }
+
+    .nav_logo {
+      font-family: var(--secondary-family);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1;
+      color: inherit;
+      text-decoration: none;
+      .nav_layout > & {
+        order: -1;
+      }
+      @media (width >= 64rem) {
+        font-size: 1.95rem;
+        .nav_layout > & {
+          order: 0;
+        }
+      }
+    }
+
+    .nav_menu {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      gap: 0.85rem;
+      min-height: 2.75rem;
+      padding: 0;
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      .nav_layout > & {
+        order: 1;
+      }
+      @media (width >= 64rem) {
+        .nav_layout > & {
+          order: 0;
+        }
+      }
+    }
+
+    .nav_bars {
+      width: 1.75rem;
+      height: 0.4375rem;
+      border-block: var(--border-width) solid currentcolor;
+    }
+
+    .nav_action {
+      justify-self: end;
+      white-space: nowrap;
+      display: none;
+      @media (width >= 48rem) {
+        display: block;
+      }
+    }
+
+    .menu_wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0 var(--site-margin) var(--space-5);
+      border: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      translate: -100% 0;
+      transition: translate 700ms var(--hover-ease);
+      &[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      &.shown {
+        translate: 0 0;
+      }
+    }
+
+    .menu_top {
+      display: flex;
+      flex: none;
+      justify-content: space-between;
+      align-items: center;
+      height: var(--nav-height);
+    }
+
+    .menu_nav {
+      padding-block: var(--space-5);
+    }
+
+    .menu_link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: 0.8rem;
+      border-bottom: var(--border-width) solid var(--border);
+      color: inherit;
+      text-decoration: none;
+      transition: padding var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          padding-inline-start: var(--space-3);
+        }
+      }
+    }
+
+    .menu_arrow {
+      flex: none;
+      width: 1.6rem;
+      color: var(--accent);
+    }
+
+    .menu_more {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-5);
+      margin-top: var(--space-5);
+    }
+
+    .menu_contact {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-top: auto;
+      color: var(--text-2);
+      & a {
+        color: inherit;
+      }
+    }
+
+    html:has(.menu_wrap[open]) {
+      overflow: hidden;
+    }
+  }
+</style>

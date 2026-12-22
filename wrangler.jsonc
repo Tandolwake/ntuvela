@@ -2,7 +2,7 @@
   // Cloudflare Pages settings. While this file exists, bindings are set here, not in the dashboard.
   // Secrets (RESEND_API_KEY) stay in the dashboard and never in this public repo.
   "name": "ntuvela",
-  "pages_build_output_dir": ".",
+  "pages_build_output_dir": "dist",
   "compatibility_date": "2026-12-01",
   "ai": { "binding": "AI" },
   "vars": {

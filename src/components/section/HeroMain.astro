@@ -1,0 +1,223 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Img from "@/components/media/Img.astro";
+import { slotContent } from "@/utils/slots.ts";
+
+type Props = HTMLAttributes<"section"> & {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Heading, one entry for each line. Supports inline markup. */
+  heading: string[];
+  /** Body text. Supports inline markup. */
+  text?: string;
+  /** Image source. */
+  image: ImageMetadata;
+  /** Image alt text. Omit for decorative images. */
+  imageAlt?: string;
+  /** `home` fills the screen, `page` leaves a glimpse of what follows. */
+  variant?: "page" | "home";
+};
+
+const {
+  render = true,
+  heading,
+  text,
+  image,
+  imageAlt,
+  variant = "page",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const actions = await slotContent(Astro.slots);
+---
+
+{render && heading.length > 0 && image && (
+  <section
+    class:list={[
+      "hero-main_wrap",
+      "theme-dark",
+      variant !== "page" && variant,
+      className,
+    ]}
+    aria-labelledby="hero-title"
+    {...rest}
+  >
+    <Img
+      src={image}
+      alt={imageAlt}
+      fill
+      loading="eager"
+      fetchPriority="high"
+    />
+    <div class="hero-main_content">
+      <h1
+        class:list={[variant === "home" ? "text-style-display" : "text-style-h1"]}
+        id="hero-title"
+      >
+        {heading.map((line, i) => (
+          <Fragment>
+            {i > 0 && " "}
+            <span class="hero-main_line">
+              <span set:html={line} />
+            </span>
+          </Fragment>
+        ))}
+      </h1>
+      {text && <p class="hero-main_text text-style-large" set:html={text} />}
+      {actions && (
+        <div class="hero-main_actions">
+          <Fragment set:html={actions} />
+        </div>
+      )}
+    </div>
+    {variant === "home" && <span class="hero-main_scroll" aria-hidden="true" />}
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .hero-main_wrap {
+      --_shade: 10 20 16;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: center;
+      height: min(88svh, 56rem);
+      min-height: 32rem;
+      padding: var(--nav-height) var(--site-margin) clamp(3.5rem, 10vh, 6.5rem);
+      overflow: clip;
+      isolation: isolate;
+      color: var(--light-100);
+      text-align: center;
+
+      & > .image {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          rgb(var(--_shade) / 45%),
+          rgb(var(--_shade) / 0%) 25%,
+          rgb(var(--_shade) / 7%) 43%,
+          rgb(var(--_shade) / 61%) 77%,
+          rgb(var(--_shade) / 73%)
+        );
+      }
+
+      &.home {
+        height: 100svh;
+        max-height: 70rem;
+        padding-bottom: clamp(5rem, 12vh, 7.5rem);
+      }
+
+      & em {
+        color: inherit;
+      }
+    }
+
+    .hero-main_content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-main_line {
+      display: inline-block;
+      overflow: clip;
+      /* Room for descenders inside the mask. */
+      padding-block: 0.06em 0.18em;
+      margin-block: -0.06em -0.18em;
+      & > span {
+        display: inline-block;
+      }
+      .home & {
+        display: block;
+      }
+    }
+
+    .hero-main_text {
+      max-width: 36rem;
+      margin-top: var(--space-4);
+      font-size: var(--text-main);
+      color: rgb(255 255 255 / 92%);
+    }
+
+    .hero-main_actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem 2.5rem;
+      margin-top: var(--space-5);
+    }
+
+    .hero-main_scroll {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      width: var(--border-width);
+      height: 2.75rem;
+      background-color: rgb(255 255 255 / 35%);
+      overflow: clip;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -50% 0 auto;
+        height: 50%;
+        background-color: var(--light-100);
+        animation: hero-main-scroll 2400ms var(--hover-ease) infinite;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-main_wrap > .image {
+        animation: hero-main-settle 2700ms var(--hover-ease) both;
+      }
+      .hero-main_line > span {
+        animation: hero-main-rise 1400ms var(--hover-ease) 350ms both;
+      }
+      .hero-main_line:nth-child(2) > span {
+        animation-delay: 500ms;
+      }
+      .hero-main_text,
+      .hero-main_actions {
+        animation: hero-main-fade 1200ms var(--hover-ease) 800ms both;
+      }
+    }
+  }
+
+  @keyframes hero-main-settle {
+    from {
+      scale: 1.08;
+    }
+  }
+
+  @keyframes hero-main-rise {
+    from {
+      translate: 0 120%;
+    }
+  }
+
+  @keyframes hero-main-fade {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+
+  @keyframes hero-main-scroll {
+    to {
+      translate: 0 300%;
+    }
+  }
+</style>

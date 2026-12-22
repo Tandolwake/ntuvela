@@ -1,0 +1,289 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/media/Icon.astro";
+import arrow from "@/assets/icons/arrow-full.svg";
+import close from "@/assets/icons/close.svg";
+import play from "@/assets/icons/play.svg";
+import pause from "@/assets/icons/pause.svg";
+import chevrons from "@/assets/icons/chevrons.svg";
+import { slotContent } from "@/utils/slots.ts";
+
+type Emphasis = "primary" | "secondary";
+
+type Tag =
+  | (Omit<HTMLAttributes<"a">, "type"> & {
+      /** Rendered element. */
+      element?: "link";
+      /** Link destination. */
+      href?: string;
+      type?: never;
+      disabled?: never;
+    })
+  | (HTMLAttributes<"button"> & {
+      element: "button";
+      /** Native button type. */
+      type?: "button" | "submit" | "reset";
+      /** Disable the button. */
+      disabled?: boolean;
+      href?: never;
+    });
+
+type Kind =
+  | {
+      /** Button type. */
+      variant?: "main";
+      /** Visual emphasis. */
+      emphasis?: Emphasis;
+      label?: never;
+      pressed?: never;
+      direction?: never;
+    }
+  | {
+      /** `link` trails a thin line. `text` is a sentence with the double arrow. */
+      variant: "link" | "text";
+      /** A link carries no weight of its own: it is already the quietest. */
+      emphasis?: never;
+      label?: never;
+      pressed?: never;
+      direction?: never;
+    }
+  | {
+      variant: "play";
+      emphasis?: Emphasis;
+      /** Accessible label. Defaults to `Play` or `Pause`. */
+      label?: string;
+      /** Show the pause icon and pressed state. */
+      pressed?: boolean;
+      direction?: never;
+    }
+  | {
+      variant: "close";
+      emphasis?: Emphasis;
+      /** Accessible label. Defaults to `Close`. */
+      label?: string;
+      pressed?: never;
+      direction?: never;
+    }
+  | {
+      variant: "arrow";
+      emphasis?: Emphasis;
+      /** Accessible label. Defaults to `Next` or `Previous`. */
+      label?: string;
+      pressed?: never;
+      /** Arrow direction. */
+      direction?: "forward" | "back";
+    };
+
+type Props = {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+} & Tag &
+  Kind;
+
+type AllProps = HTMLAttributes<"button"> &
+  Omit<HTMLAttributes<"a">, "type"> & {
+    render?: boolean;
+    variant?: "main" | "link" | "text" | "play" | "close" | "arrow";
+    emphasis?: Emphasis;
+    label?: string;
+    pressed?: boolean;
+    direction?: "forward" | "back";
+    element?: "link" | "button";
+    href?: string;
+    type?: "button" | "submit" | "reset";
+  };
+
+const {
+  render = true,
+  variant = "main",
+  emphasis = "primary",
+  label,
+  pressed = false,
+  direction = "forward",
+  element = "link",
+  href,
+  type = "button",
+  class: className,
+  ...rest
+} = Astro.props as AllProps;
+
+const isLink = element === "link";
+const Tag = isLink ? "a" : "button";
+const tagAttrs = isLink
+  ? { href: href || "#" }
+  : { type: type === "submit" ? undefined : type };
+
+const marks = { play, close, arrow };
+/* main, link and text are written, the rest are marks with a label. */
+const isWritten =
+  variant === "main" || variant === "link" || variant === "text";
+const content = isWritten ? await slotContent(Astro.slots) : "";
+
+const named = {
+  play: pressed ? "Pause" : "Play",
+  close: "Close",
+  arrow: direction === "back" ? "Previous" : "Next",
+};
+---
+
+{render && (isWritten ? content : true) && (
+  <Tag
+    class:list={[
+      "button_wrap",
+      emphasis !== "primary" && emphasis,
+      variant !== "main" && variant,
+      variant === "arrow" && direction === "back" && "back",
+      className,
+    ]}
+    aria-label={isWritten ? undefined : (label ?? named[variant])}
+    aria-pressed={variant === "play" ? pressed : undefined}
+    {...tagAttrs}
+    {...rest}
+  >
+    {isWritten && (
+      <span
+        class:list={[
+          "button_text",
+          variant !== "text" && "text-style-label text-style-trim",
+        ]}
+      >
+        <Fragment set:html={content} />
+      </span>
+    )}
+    {variant === "link" && <span class="button_line" aria-hidden="true" />}
+    {variant === "text" && (
+      <Icon class="button_arrow" src={chevrons} variant="small" />
+    )}
+    {variant === "play" && (
+      <Fragment>
+        <Icon class="button_mark button_play" src={play} variant="small" />
+        <Icon class="button_mark button_pause" src={pause} variant="small" />
+      </Fragment>
+    )}
+    {variant === "close" && (
+      <Icon class="button_mark" src={marks.close} variant="small" />
+    )}
+    {variant === "arrow" && (
+      <Icon class="button_mark" src={marks.arrow} variant="small" />
+    )}
+  </Tag>
+)}
+
+<style is:global>
+  @layer components {
+    .button_wrap {
+      --_sweep: 0%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-1);
+      padding: 1.2rem 1.75rem;
+      background: linear-gradient(
+          var(--button-background-hover),
+          var(--button-background-hover)
+        )
+        left center / var(--_sweep) 100% no-repeat var(--button-background);
+      color: var(--button-text);
+      border: var(--border-width) solid var(--button-border);
+      border-radius: var(--radius-small);
+      line-height: var(--line-height-medium);
+      text-decoration: none;
+      text-align: center;
+      transition:
+        background-size 700ms var(--curtain-ease),
+        color var(--hover-duration) ease,
+        border-color var(--hover-duration) ease;
+      &:focus-visible {
+        --_sweep: 100%;
+        color: var(--button-text-hover);
+        border-color: var(--button-border-hover);
+      }
+      @media (hover: hover) {
+        &:hover:not(:disabled) {
+          --_sweep: 100%;
+          color: var(--button-text-hover);
+          border-color: var(--button-border-hover);
+        }
+      }
+      &.secondary {
+        --button-background: var(--button-2-background);
+        --button-text: var(--button-2-text);
+        --button-border: var(--button-2-border);
+        --button-background-hover: var(--button-2-background-hover);
+        --button-text-hover: var(--button-2-text-hover);
+        --button-border-hover: var(--button-2-border-hover);
+      }
+      &:is(.link, .text) {
+        --button-text: var(--link-text);
+        --button-text-hover: var(--link-text-hover);
+
+        justify-content: start;
+        padding: 0;
+        background: none;
+        border: 0;
+        text-align: start;
+      }
+      &.link {
+        gap: 1rem;
+        padding-block: var(--space-2);
+      }
+      & .button_line {
+        flex: none;
+        width: 3.5rem;
+        height: var(--border-width);
+        background-color: var(--link-border);
+        opacity: 0.7;
+        transform-origin: left;
+        transition: scale var(--hover-duration) var(--hover-ease);
+      }
+      &.text {
+        display: inline;
+        line-height: inherit;
+        font-weight: var(--primary-medium);
+        & .button_text {
+          text-decoration: underline;
+          text-decoration-thickness: var(--border-width);
+          text-underline-offset: 0.35em;
+        }
+      }
+      & .button_arrow {
+        display: inline-block;
+        width: 1.3em;
+        vertical-align: -0.3em;
+        margin-inline-start: 0.1em;
+        transition: translate var(--hover-duration) var(--hover-ease);
+      }
+      @media (hover: hover) {
+        &:hover .button_line {
+          scale: 1.45 1;
+        }
+        &:hover .button_arrow {
+          translate: 0.3em 0;
+        }
+      }
+      &:is(.play, .close, .arrow) {
+        gap: 0;
+        padding: var(--space-2);
+        border-radius: var(--radius-round);
+      }
+      &.back .button_mark {
+        rotate: 180deg;
+      }
+      &.play .button_pause {
+        display: none;
+      }
+      &.play[aria-pressed="true"] {
+        & .button_play {
+          display: none;
+        }
+        & .button_pause {
+          display: block;
+        }
+      }
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,227 @@
+---
+import Button from "@/components/Button.astro";
+import { SITE_NAME } from "@/consts.ts";
+import {
+  CREATE,
+  EMAIL,
+  LEGAL_NAV,
+  MAIN_NAV,
+  MORE_NAV,
+  TAGLINE,
+  WHATSAPP,
+} from "@/data/site.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+{render && (
+  <footer class="footer_wrap theme-dark">
+    <div class="footer_layout">
+      <a
+        class="footer_logo text-style-h3"
+        href="/"
+        aria-label="NtuVela Travel and Tours, home"
+      >
+        NtuVela
+      </a>
+      <p class="footer_tagline">{TAGLINE}</p>
+      <nav aria-label="Footer">
+        <ul class="footer_main text-style-h6" role="list">
+          {MAIN_NAV.map(({ label, href }) => (
+            <li>
+              <a class="footer_link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul class="footer_more text-style-label" role="list">
+          {MORE_NAV.map(({ label, href }) => (
+            <li>
+              <a class="footer_link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <Button href={CREATE.href} emphasis="secondary">
+        {CREATE.label}
+      </Button>
+      <p class="footer_contact">
+        <a class="footer_link" href={`mailto:${EMAIL}`}>
+          {EMAIL}
+        </a>
+        <a class="footer_link" href={WHATSAPP.href} rel="noopener">
+          WhatsApp {WHATSAPP.label}
+        </a>
+      </p>
+      <p class="footer_clock text-style-small">
+        <b data-clock>--:--</b> in Cape Town
+        <span class="footer_status" data-clock-status />
+      </p>
+      <div class="footer_legal text-style-small">
+        <span>
+          © {year} {SITE_NAME}
+        </span>
+        <ul class="footer_policies" role="list">
+          {LEGAL_NAV.map(({ label, href }) => (
+            <li>
+              <a class="footer_link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <button class="footer_link" type="button" data-consent-open>
+              Cookie settings
+            </button>
+          </li>
+        </ul>
+        <span class="footer_social">
+          <span class="review-mark">Instagram</span>
+          <span class="review-mark">Facebook</span>
+          <span class="review-mark">LinkedIn</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+)}
+
+<script>
+  const time = document.querySelector("[data-clock]");
+  const status = document.querySelector("[data-clock-status]");
+
+  if (time && status) {
+    const format = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Johannesburg",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
+    const update = () => {
+      const now = Object.fromEntries(
+        format.formatToParts(new Date()).map(({ type, value }) => [type, value]),
+      );
+      const hour = Number(now.hour);
+      const open =
+        !["Sat", "Sun"].includes(now.weekday ?? "") && hour >= 8 && hour < 17;
+      time.textContent = `${now.hour}:${now.minute}`;
+      status.textContent = open
+        ? "We're in the office, so write any time."
+        : "The office is closed, and we'll reply as soon as it opens.";
+    };
+    update();
+    setInterval(update, 30_000);
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .footer_wrap {
+      padding: var(--section-space-medium) var(--site-margin) var(--space-6);
+      background-color: var(--dark-800);
+      text-align: center;
+    }
+
+    .footer_layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+      color: var(--text-2);
+    }
+
+    .footer_logo {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .footer_tagline {
+      margin-block: var(--space-2) var(--space-6);
+    }
+
+    .footer_main,
+    .footer_more,
+    .footer_contact,
+    .footer_policies,
+    .footer_social {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer_main {
+      gap: var(--space-2) 3rem;
+      margin-bottom: var(--space-4);
+      color: var(--text);
+    }
+
+    .footer_more {
+      gap: var(--space-2) 2.25rem;
+      margin-bottom: var(--space-6);
+    }
+
+    .footer_link {
+      padding: 0;
+      background: none;
+      border: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          color: var(--accent);
+        }
+      }
+    }
+
+    .footer_contact {
+      gap: var(--space-1) var(--space-5);
+      margin-block: var(--space-6) var(--space-2);
+    }
+
+    .footer_clock b {
+      font-weight: var(--primary-medium);
+      color: var(--text);
+    }
+
+    .footer_status {
+      display: block;
+    }
+
+    .footer_legal {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2) var(--space-4);
+      width: 100%;
+      margin-top: var(--space-7);
+      padding-top: var(--space-4);
+      border-top: var(--border-width) solid var(--border);
+      @media (width >= 64rem) {
+        justify-content: space-between;
+      }
+    }
+
+    .footer_policies {
+      gap: var(--space-1) 1.25rem;
+    }
+
+    .footer_social {
+      gap: 1.25rem;
+    }
+  }
+</style>
