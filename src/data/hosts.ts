@@ -8,7 +8,7 @@ export const HOSTED: { photo: Photo; title: string; text: string }[] = [
     text: "You've wanted to see Africa for years, and you'd like it done beautifully, without managing it yourself.",
   },
   {
-    photo: "joburg-street",
+    photo: "friends-toast",
     title: "The African diaspora",
     text: "Your story began on this continent, and you want to come back to it, not just visit it.",
   },
@@ -18,17 +18,17 @@ export const HOSTED: { photo: Photo; title: string; text: string }[] = [
     text: "There's a honeymoon, a milestone birthday or a family reunion to plan, and it has to be right.",
   },
   {
-    photo: "cape-town-panorama",
+    photo: "cape-town-aerial",
     title: "International students and academics",
     text: "You're coming to study or teach, and you'd like to feel at home quickly, with someone to call.",
   },
   {
-    photo: "va-waterfront",
+    photo: "city-hall",
     title: "Universities and institutions",
     text: "You're responsible for a whole group, and for every person in it getting home.",
   },
   {
-    photo: "joburg-skyline",
+    photo: "va-waterfront",
     title: "Corporate and executive travellers",
     text: "Your time is short and your standards are high. You need discretion, and things that simply work.",
   },
