@@ -2,15 +2,14 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/Button.astro";
 import CtaRing from "@/components/global/CtaRing.astro";
-import Glide from "@/components/global/Glide.astro";
 import Motion from "@/components/global/Motion.astro";
 import Img from "@/components/media/Img.astro";
 import HeroMain from "@/components/section/HeroMain.astro";
 import CollectionScroll from "@/components/section/CollectionScroll.astro";
 import HostCards from "@/components/section/HostCards.astro";
 import PhotoOpen from "@/components/section/PhotoOpen.astro";
-import StoryDrift from "@/components/section/StoryDrift.astro";
 import TouchPrints from "@/components/content/TouchPrints.astro";
+import WelcomePrints from "@/components/content/WelcomePrints.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
@@ -47,39 +46,31 @@ const HERO_POSITION = "50% min(0px, max(100svh - 80.5vw, 14svh - 26.5vw))";
   </HeroMain>
 
   <!-- Our story -->
-  <StoryDrift
-    id="yiza"
-    heading="Yiza, <em>sikubonise.</em>"
-    text={`<i>Come, let us show you.</i> It's what we'd say if you were standing at our door. Not Africa as a backdrop, but the Africa we know: its people, its kitchens, its quiet places and the roads we drive ourselves. <span class="review-note">[Libalele to confirm the phrase and its spelling]</span>`}
-    buttonLabel="Our story"
-    buttonHref="/our-story"
-    photos={[
-      {
-        image: photo("beaded-dancer"),
-        alt: "A smiling dancer in a beaded collar and headband, beside a drum",
-      },
-      {
-        image: photo("canyon-couple"),
-        alt: "A couple embracing on a rock above the Blyde River Canyon",
-      },
-      {
-        image: photo("potjie-flames"),
-        alt: "Cast-iron pots cooking over tall flames",
-      },
-      {
-        image: photo("gorge-drive"),
-        alt: "An open vehicle on a dirt road through a green gorge",
-      },
-      {
-        image: photo("market-square"),
-        alt: "A busy open-air market square below Devil's Peak",
-      },
-      {
-        image: photo("sea-view-pair"),
-        alt: "Two travellers sitting on a rock high above the sea",
-      },
-    ]}
-  />
+  <Section id="yiza" theme="light" aria-labelledby="yiza-title">
+    <WelcomePrints
+      headingId="yiza-title"
+      heading="Yiza, <em>sikubonise.</em>"
+      text={`<i>Come, let us show you.</i> Your name known at arrivals, your favourite drink poured, and evenings quiet enough to hear the river. <span class="review-note">[Libalele to confirm the phrase and its spelling]</span>`}
+      photos={{
+        left: {
+          image: photo("executive-arrival"),
+          alt: "A smiling traveller in a long coat, walking through an airport with a suitcase",
+        },
+        top: {
+          image: photo("long-lunch"),
+          alt: "Friends sharing a long lunch with red wine",
+        },
+        right: {
+          image: photo("canyon-couple"),
+          alt: "A couple embracing on a rock above the Blyde River Canyon",
+        },
+        bottom: {
+          image: photo("misty-deck"),
+          alt: "A stone deck looking over misty water to a mountain at sunrise",
+        },
+      }}
+    />
+  </Section>
 
   <!-- The Collection -->
   <CollectionScroll />
@@ -139,6 +130,5 @@ const HERO_POSITION = "50% min(0px, max(100svh - 80.5vw, 14svh - 26.5vw))";
   </Section>
 
   <Motion />
-  <Glide />
   <CtaRing />
 </BaseLayout>

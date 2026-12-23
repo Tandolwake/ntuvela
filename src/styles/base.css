@@ -297,7 +297,8 @@
   --ease: var(--hover-ease);
 }
 
-/* Calm scale: quieter headings with more room around them, so the photos lead. */
+/* Calm scale: quieter headings with more room around them, on plain backgrounds,
+   so the photos lead. */
 :root.scale-calm {
   --h1-max: 74;
   --h2-min: 34;
@@ -306,6 +307,9 @@
   --h3-max: 42;
   --section-space-medium-min: 80;
   --section-space-medium-max: 184;
+}
+:root.scale-calm [class*="theme-"] {
+  --background-texture: none;
 }
 
 /* Color themes

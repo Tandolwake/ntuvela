@@ -150,10 +150,10 @@ const titleId = `${id}-title`;
     }
 
     .collection-scroll_top {
-      display: flex;
-      justify-content: center;
-      padding: var(--section-space-medium) var(--site-margin) var(--space-7);
-      text-align: center;
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+      padding-block: var(--section-space-medium) var(--space-7);
     }
 
     /* Without the scroll effect, the six stand one under the other. */
@@ -227,7 +227,7 @@ const titleId = `${id}-title`;
 
     .pinned {
       & .collection-scroll_run {
-        height: calc(100svh + (var(--_count) - 1) * 90svh);
+        height: calc(100svh + (var(--_count) - 1) * 80svh);
       }
 
       & .collection-scroll_stage {
@@ -301,6 +301,10 @@ const titleId = `${id}-title`;
         @media (width >= 48rem) {
           left: 50%;
           max-width: min(34rem, 50% - var(--_edge));
+        }
+        /* Stops short of the chat button. */
+        @media (width >= 64rem) {
+          max-width: min(29rem, 50% - 12.5rem);
         }
       }
 
