@@ -112,6 +112,10 @@ const content = await slotContent(Astro.slots);
       gap: var(--space-2) var(--space-3);
       width: 100%;
       margin-bottom: var(--space-4);
+      .part > & {
+        display: grid;
+        grid-template-columns: 1.25em minmax(0, 1fr);
+      }
     }
 
     .form-fieldset_legend-heading + * {
@@ -119,15 +123,12 @@ const content = await slotContent(Astro.slots);
     }
 
     .form-fieldset_step {
-      flex: none;
-      width: 1.25em;
       color: var(--heading);
     }
 
     .form-fieldset_note {
       .part & {
-        flex-basis: 100%;
-        padding-inline-start: var(--_indent);
+        grid-column: 2;
       }
       font-family: var(--primary-family);
       font-size: var(--text-small);
