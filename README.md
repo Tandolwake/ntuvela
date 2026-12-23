@@ -39,6 +39,15 @@ Rules for building with Lumos are in `LUMOS.md`.
 - Every `*.pages.dev` address is `noindex`.
 - `/collection`, `/journeys` and `/educational-travel` are forwarding pages for old links.
 
+## Welcome page (`welcome/`)
+
+The holding page with the countdown on ntuvela.com while the full site is prepared. Plain HTML, separate from the Astro site and not part of `dist/`.
+
+- It has its own Cloudflare Pages project, so staging is untouched: production branch `main`, no build command, root directory `welcome`, output directory `/`.
+- **Move the opening date:** change `OPENING` at the top of `welcome/welcome.js`. Also update the date in `welcome/index.html` (the description, and the paragraph shown when scripts are off).
+- When the countdown runs out, the numbers go away and the page says the doors open any moment.
+- **On launch day:** remove `ntuvela.com` and `www.ntuvela.com` from the welcome project's custom domains and add them to the `ntuvela` project. Touch no other DNS record: the mailboxes and Resend run on the same domain.
+
 ## Before launch
 
 - Set `IN_REVIEW` to `false` in `src/consts.ts`. Until then every page carries `noindex`.
