@@ -1,0 +1,109 @@
+---
+import type { ComponentProps } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import Img from "@/components/media/Img.astro";
+import { TOUCH_STEPS } from "@/data/touch.ts";
+import { photo } from "@/utils/photo.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme">;
+
+const { render = true, theme = "white" } = Astro.props;
+---
+
+{render && (
+  <ol class:list={["step-panels_wrap", `theme-${theme}`]}>
+    {TOUCH_STEPS.map((step, i) => (
+      <li class="step-panels_item">
+        <div class="step-panels_photo" data-motion="unveil">
+          <div class="motion_photo">
+            <Img
+              src={photo(step.photo)}
+              alt={step.alt}
+              variant="constrained"
+              sizes="(width >= 64rem) 50vw, 100vw"
+              fill
+            />
+          </div>
+        </div>
+        <div class="step-panels_text">
+          <span class="step-panels_number text-style-h2" aria-hidden="true">
+            {i + 1}
+          </span>
+          <div class="step-panels_words" data-motion="rise">
+            <h3 class="text-style-h3">{step.title}</h3>
+            <p set:html={step.text} />
+            <p class="step-panels_when text-style-small">{step.when}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+)}
+
+<style is:global>
+  @layer components {
+    /* Photo and page meet edge to edge, and change sides at every step. */
+    .step-panels_wrap {
+      display: grid;
+    }
+
+    .step-panels_item {
+      display: grid;
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        &:nth-child(even) .step-panels_photo {
+          order: 1;
+        }
+      }
+    }
+
+    .step-panels_photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: clip;
+      @media (width >= 48rem) {
+        aspect-ratio: 1;
+        max-height: 100svh;
+        width: 100%;
+      }
+      @media (width >= 64rem) {
+        aspect-ratio: 5 / 4;
+      }
+    }
+
+    .step-panels_text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-5);
+      padding: var(--space-6) var(--site-edge) var(--space-7);
+      @media (width >= 48rem) {
+        padding: var(--space-7);
+        .step-panels_item:nth-child(even) & {
+          padding-left: var(--site-edge);
+        }
+      }
+    }
+
+    .step-panels_number {
+      color: var(--heading);
+      text-box: trim-start cap alphabetic;
+    }
+
+    .step-panels_words {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      max-width: 28rem;
+      color: var(--text-2);
+      & > h3 {
+        color: var(--heading);
+      }
+    }
+
+    .step-panels_when {
+      padding-top: var(--space-3);
+      border-top: var(--border-width) solid var(--border);
+    }
+  }
+</style>

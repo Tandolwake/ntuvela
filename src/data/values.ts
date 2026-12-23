@@ -8,32 +8,32 @@ export const VALUES: {
   text: string;
 }[] = [
   {
-    photo: "kitchen-together",
-    alt: "Three friends cooking together in a bright kitchen",
+    photo: "family-dinner",
+    alt: "A father and his young son at the family dinner table",
     title: "Humanity",
     text: "We see the person before we see the booking.",
   },
   {
-    photo: "city-lookout",
-    alt: "A traveller sitting on a rock high above Sea Point",
+    photo: "rocks-walker",
+    alt: "A woman in white walking alone among rocks at sunset",
     title: "Individuality",
     text: "No two travellers are the same: your pace, your reasons, your journey.",
   },
   {
-    photo: "lodge-terrace",
-    alt: "A lodge lawn and terrace below green mountains",
+    photo: "fire-patio",
+    alt: "A stone patio with a lit fireplace, looking out to the mountains",
     title: "Excellence",
     text: "Intentional about every detail, every time.",
   },
   {
-    photo: "white-cove",
-    alt: "Clear turquoise water in a white sand cove",
+    photo: "quiet-beach",
+    alt: "An empty beach below a green headland, under a soft grey sky",
     title: "Integrity",
     text: "Clear quotes, honest advice, and no surprises.",
   },
   {
-    photo: "potjie-fire",
-    alt: "A three-legged potjie pot cooking over an open fire",
+    photo: "iron-pots",
+    alt: "Three-legged iron pots steaming over a wood fire",
     title: "Authenticity",
     text: "Africa through its people, heritage and communities, never as a backdrop.",
   },

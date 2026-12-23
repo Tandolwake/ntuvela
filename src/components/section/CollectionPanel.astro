@@ -1,0 +1,347 @@
+---
+import type { ComponentProps } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import { COLLECTION } from "@/data/collection.ts";
+import { photo } from "@/utils/photo.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "id">;
+
+const { render = true, theme = "dark", id = "collection-lines" } = Astro.props;
+---
+
+{render && (
+  <section
+    class:list={["collection-panel_wrap", `theme-${theme}`]}
+    id={id}
+    aria-roledescription="carousel"
+    aria-label="The six lines of the Collection"
+    data-collection-panel
+  >
+    <ul class="collection-panel_list" data-panel-list>
+      {COLLECTION.map((line, i) => (
+        <li class:list={["collection-panel_item", i === 0 && "current"]}>
+          <div class="collection-panel_text">
+            <h3 class="collection-panel_name text-style-h1">
+              <span>{line.name}</span>
+            </h3>
+            <p class="collection-panel_body">{line.tagline}</p>
+            <div class="collection-panel_link">
+              <Button variant="link" href={`/collection-${line.line}`}>
+                {`Discover ${line.name}`}
+              </Button>
+            </div>
+          </div>
+          <div class="collection-panel_photo" data-layer>
+            <div class="collection-panel_zoom">
+              <Img
+                src={photo(line.photo)}
+                position={line.photoPosition}
+                variant="constrained"
+                sizes="(width >= 64rem) 50vw, 100vw"
+                fill
+              />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="collection-panel_controls" data-panel-controls hidden>
+      <Button
+        variant="arrow"
+        element="button"
+        direction="back"
+        label="Previous line"
+        data-panel-step="-1"
+      />
+      <div class="collection-panel_dots">
+        {COLLECTION.map(({ name }, i) => (
+          <button
+            class="collection-panel_dot"
+            type="button"
+            aria-label={name}
+            aria-current={i === 0 ? "true" : undefined}
+          />
+        ))}
+      </div>
+      <Button
+        variant="arrow"
+        element="button"
+        label="Next line"
+        data-panel-step="1"
+      />
+    </div>
+  </section>
+)}
+
+<script>
+  const SWIPE = 45;
+
+  document
+    .querySelectorAll<HTMLElement>("[data-collection-panel]")
+    .forEach((panel) => {
+      const list = panel.querySelector<HTMLElement>("[data-panel-list]");
+      const controls = panel.querySelector<HTMLElement>(
+        "[data-panel-controls]",
+      );
+      const items = [
+        ...panel.querySelectorAll<HTMLElement>(".collection-panel_item"),
+      ];
+      const dots = [
+        ...panel.querySelectorAll<HTMLElement>(".collection-panel_dot"),
+      ];
+      if (!list || !controls || items.length < 2) return;
+
+      let current = 0;
+      const show = (wanted: number, forward = wanted > current) => {
+        const next = (wanted + items.length) % items.length;
+        if (next === current) return;
+        panel.classList.toggle("backward", !forward);
+        items.forEach((item, i) => {
+          item.classList.toggle("current", i === next);
+          item.classList.toggle("previous", i === current);
+          item.inert = i !== next;
+          item
+            .querySelector("[data-layer]")
+            ?.classList.toggle("current", i === next);
+        });
+        dots.forEach((dot, i) => {
+          if (i === next) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+        current = next;
+      };
+
+      items.forEach((item, i) => {
+        item.inert = i !== 0;
+        if (i === 0)
+          item.querySelector("[data-layer]")?.classList.add("current");
+      });
+      list.setAttribute("aria-live", "polite");
+      controls.hidden = false;
+      panel.classList.add("ready");
+
+      controls.addEventListener("click", ({ target }) => {
+        if (!(target instanceof Element)) return;
+        const step = target.closest<HTMLElement>("[data-panel-step]");
+        const dot = target.closest<HTMLElement>(".collection-panel_dot");
+        if (step) {
+          const by = Number(step.dataset.panelStep);
+          show(current + by, by > 0);
+        } else if (dot) show(dots.indexOf(dot));
+      });
+      controls.addEventListener("keydown", (event) => {
+        const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (!by) return;
+        event.preventDefault();
+        show(current + by, by > 0);
+      });
+
+      let startX = 0;
+      let startY = 0;
+      list.addEventListener(
+        "touchstart",
+        ({ touches: [touch] }) => {
+          startX = touch?.clientX ?? 0;
+          startY = touch?.clientY ?? 0;
+        },
+        { passive: true },
+      );
+      list.addEventListener(
+        "touchend",
+        ({ changedTouches: [touch] }) => {
+          const x = (touch?.clientX ?? 0) - startX;
+          const y = (touch?.clientY ?? 0) - startY;
+          if (Math.abs(x) < SWIPE || Math.abs(x) < Math.abs(y) * 1.5) return;
+          show(current + (x < 0 ? 1 : -1), x < 0);
+        },
+        { passive: true },
+      );
+    });
+</script>
+
+<style is:global>
+  @layer components {
+    .collection-panel_wrap {
+      position: relative;
+      padding: var(--site-margin) var(--site-edge);
+      overflow: clip;
+    }
+
+    .collection-panel_list {
+      display: grid;
+      gap: var(--space-7);
+      .ready > & {
+        gap: 0;
+        /* Lets a finger move sideways through the lines and still scroll down. */
+        touch-action: pan-y;
+      }
+    }
+
+    .collection-panel_item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      @media (width >= 64rem) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--site-gutter);
+      }
+      .ready & {
+        grid-area: 1 / 1;
+        visibility: hidden;
+        &.previous {
+          visibility: visible;
+        }
+        &.current {
+          z-index: 1;
+          visibility: visible;
+        }
+      }
+    }
+
+    .collection-panel_photo {
+      position: relative;
+      order: -1;
+      aspect-ratio: 1;
+      width: 100%;
+      overflow: clip;
+      @media (width >= 64rem) {
+        order: 0;
+        max-height: calc(100svh - var(--nav-height) - var(--space-5));
+      }
+    }
+
+    .collection-panel_zoom {
+      position: absolute;
+      inset: 0;
+    }
+
+    .collection-panel_text {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-4);
+      max-width: 30rem;
+      @media (width >= 64rem) {
+        justify-content: center;
+        padding-bottom: var(--space-7);
+      }
+    }
+
+    .collection-panel_name {
+      overflow: clip;
+      padding-bottom: 0.2em;
+      margin-bottom: -0.2em;
+      & > span {
+        display: block;
+      }
+    }
+
+    .collection-panel_body {
+      color: var(--text-2);
+    }
+
+    .collection-panel_controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+      margin-top: var(--space-5);
+      &[hidden] {
+        display: none;
+      }
+      @media (width >= 64rem) {
+        position: absolute;
+        z-index: 2;
+        bottom: calc(var(--site-margin) - var(--space-3));
+        left: var(--site-edge);
+        justify-content: start;
+        margin: 0;
+      }
+    }
+
+    .collection-panel_dots {
+      display: flex;
+    }
+
+    .collection-panel_dot {
+      display: grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 2.75rem;
+      &::before {
+        content: "";
+        width: 0.3125rem;
+        height: 0.3125rem;
+        border-radius: var(--radius-round);
+        background-color: var(--border-strong);
+        transition:
+          scale var(--hover-duration) var(--hover-ease),
+          background-color var(--hover-duration) var(--hover-ease);
+      }
+      &[aria-current]::before {
+        scale: 1.8;
+        background-color: var(--text);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .collection-panel_item.previous .collection-panel_text {
+        animation: collection-panel-leave 450ms ease both;
+      }
+      .collection-panel_item.current:is(.previous ~ *, :has(~ .previous)) {
+        & .collection-panel_photo {
+          animation: collection-panel-draw 1300ms var(--curtain-ease) both;
+        }
+        & .collection-panel_zoom {
+          animation: collection-panel-settle 2000ms var(--hover-ease) both;
+        }
+        & .collection-panel_name > span {
+          animation: collection-panel-name 1200ms var(--hover-ease) 400ms both;
+        }
+        & :is(.collection-panel_body, .collection-panel_link) {
+          animation: collection-panel-words 1100ms var(--hover-ease) 550ms both;
+        }
+      }
+      .backward .collection-panel_photo {
+        --_from: inset(0 100% 0 0);
+      }
+    }
+  }
+
+  @keyframes collection-panel-leave {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes collection-panel-draw {
+    from {
+      clip-path: var(--_from, inset(0 0 0 100%));
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes collection-panel-settle {
+    from {
+      scale: 1.18;
+    }
+  }
+
+  @keyframes collection-panel-name {
+    from {
+      translate: 0 130%;
+    }
+  }
+
+  @keyframes collection-panel-words {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+</style>

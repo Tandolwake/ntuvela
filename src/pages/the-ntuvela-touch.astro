@@ -4,18 +4,19 @@ import Button from "@/components/Button.astro";
 import AskNosiba from "@/components/content/AskNosiba.astro";
 import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
 import LineList from "@/components/content/LineList.astro";
-import StepPath from "@/components/content/StepPath.astro";
 import Accordion from "@/components/interactive/Accordion.astro";
 import AccordionItem from "@/components/interactive/AccordionItem.astro";
-import Img from "@/components/media/Img.astro";
+import Card from "@/components/item/Card.astro";
+import ClosingPanel from "@/components/section/ClosingPanel.astro";
 import HeroMain from "@/components/section/HeroMain.astro";
+import StepPanels from "@/components/section/StepPanels.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
-import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { FAQS } from "@/data/faqs.ts";
-import { HALF, photo } from "@/utils/photo.ts";
+import { photo } from "@/utils/photo.ts";
 import { plainText } from "@/utils/seo.ts";
 
 const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
@@ -24,7 +25,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
 <BaseLayout
   title="The NtuVela Touch · How we look after you"
   description="Our six-step way of planning and hosting: a personal consultation, a tailored proposal, every detail arranged, a warm welcome, support while you travel, and care after."
-  shareImage={photo("dinner-lights")}
+  shareImage={photo("veranda-mountains")}
   crumbs={crumbs}
   schema={{
     "@type": "FAQPage",
@@ -34,85 +35,81 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
       acceptedAnswer: { "@type": "Answer", text: plainText(answer) },
     })),
   }}
-  navOver
 >
   <!-- Hero -->
   <HeroMain
     heading={["The NtuVela <em>Touch</em>"]}
     text="How we look after every guest, from the first hello to the day you're home."
-    image={photo("dinner-lights")}
-    imageAlt="Friends sharing dinner under strings of lights"
+    image={photo("veranda-mountains")}
+    imagePosition="10% 50%"
+    imageAlt="Two woven chairs on a shaded veranda, facing misty mountains"
   />
   <Breadcrumbs crumbs={crumbs} />
 
   <!-- Six steps -->
-  <Section theme="white" paddingTop="small" aria-labelledby="steps-title">
-    <ContentWrapper centered>
-      <Heading id="steps-title" variant="h1" maxWidth={16}>
+  <Section theme="light" aria-labelledby="steps-title">
+    <ContentWrapper variant="heading">
+      <Heading id="steps-title" maxWidth={14} data-motion="words">
         From first conversation <em>to home again</em>
       </Heading>
-    </ContentWrapper>
-    <StepPath />
-  </Section>
-
-  <!-- The small things -->
-  <Section theme="sand" aria-labelledby="small-title">
-    <ContentWrapper variant="contain" reverse>
-      <Heading id="small-title" variant="h3">
-        The small things that make it <em>yours</em>
-      </Heading>
-      <Paragraph class="margin-block-3">
-        They don't need to be expensive. They show that someone was paying
-        attention.
+      <Paragraph slot="column2" data-motion="rise">
+        Six steps, and one person beside you through all of them.
       </Paragraph>
-      <LineList
-        items={[
-          "Your favourite drink, already poured",
-          "A table chosen from something you said in passing",
-          "A surprise on a birthday or anniversary",
-        ]}
-      />
-      <Img
-        slot="column2"
-        variant="constrained"
-        sizes={HALF}
-        src={photo("long-lunch")}
-        alt="Friends and family laughing over a long lunch"
-      />
     </ContentWrapper>
   </Section>
+  <StepPanels />
 
-  <!-- Travelling with confidence -->
-  <Section theme="light" id="safety" aria-labelledby="safety-title">
-    <ContentWrapper variant="contain" class="theme-dark">
-      <Heading id="safety-title" variant="h3">
-        Travelling with confidence
-      </Heading>
-      <Paragraph class="margin-block-3">
-        Most worries come from not knowing which places, routes and times are
-        fine. That is what we plan for.
-      </Paragraph>
-      <LineList
-        items={[
-          `<span class="review-mark">Drivers and guides we know personally</span>`,
-          "Routes and timings planned with local knowledge",
-          `One person to call, <span class="review-mark">at any hour</span>`,
-        ]}
-      />
-      <Img
-        slot="column2"
-        variant="constrained"
-        sizes={HALF}
-        src={photo("gorge-drive")}
-        alt="A guide driving an open vehicle through a green gorge"
-      />
-    </ContentWrapper>
+  <!-- The small things, and travelling with confidence -->
+  <Section theme="light" aria-label="What you can count on">
+    <Grid medium={2}>
+      <Card
+        variant="panel"
+        image={photo("linen-table")}
+        imageAlt="A table laid with linen, a white plate, oranges and fresh bread"
+        heading="The small things that make it yours"
+        headingTag="h2"
+        text="They don't need to be expensive. They show that someone was paying attention."
+        sizes="(width >= 48rem) 48vw, 92vw"
+        data-motion="rise"
+      >
+        <LineList
+          class="margin-top-5"
+          items={[
+            "Your favourite drink, already poured",
+            "A table chosen from something you said in passing",
+            "A surprise on a birthday or anniversary",
+          ]}
+        />
+      </Card>
+      <Card
+        variant="panel"
+        id="safety"
+        image={photo("gorge-drive")}
+        imageAlt="A guide driving an open vehicle through a green gorge"
+        heading="Travelling with confidence"
+        headingTag="h2"
+        text="Most worries come from not knowing which places, routes and times are fine. That is what we plan for."
+        sizes="(width >= 48rem) 48vw, 92vw"
+        data-motion="rise"
+      >
+        <LineList
+          class="margin-top-5"
+          items={[
+            `<span class="review-mark">Drivers and guides we know personally</span>`,
+            "Routes and timings planned with local knowledge",
+            `One person to call, <span class="review-mark">at any hour</span>`,
+          ]}
+        />
+      </Card>
+    </Grid>
   </Section>
 
   <!-- FAQ -->
-  <Section theme="white" id="questions" aria-labelledby="questions-title">
-    <ContentWrapper variant="columns" column1Class="align-self-start gap-4">
-      <Heading id="questions-title">Frequently asked questions</Heading>
+  <Section theme="sand" id="questions" aria-labelledby="questions-title">
+    <ContentWrapper variant="columns" column1Class="gap-4">
+      <Heading id="questions-title" maxWidth={12} data-motion="words">
+        Frequently asked questions
+      </Heading>
       <Paragraph class="color-faded">The ones we're asked most.</Paragraph>
       <AskNosiba />
       <Paragraph class="color-faded" maxWidth={40}>
@@ -135,23 +132,9 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
   </Section>
 
   <!-- Create My Journey -->
-  <Section theme="sand" aria-labelledby="close-title">
-    <ContentWrapper variant="contain" class="theme-dark">
-      <Heading id="close-title" maxWidth={14}>
-        Ready for step one: <em>Discover you?</em>
-      </Heading>
-      <Paragraph class="margin-top-3 color-faded" maxWidth={48}>
-        Tell us a little about yourself. We'll take it from there.
-      </Paragraph>
-      <ButtonWrapper>
-        <Button href="/create-my-journey">Create My Journey</Button>
-      </ButtonWrapper>
-      <Img
-        slot="column2"
-        variant="constrained"
-        sizes={HALF}
-        src={photo("white-cove")}
-      />
-    </ContentWrapper>
-  </Section>
+  <ClosingPanel
+    heading="Ready for step one: <em>Discover you?</em>"
+    text="Tell us a little about yourself. We'll take it from there."
+    image={photo("bay-walker")}
+  />
 </BaseLayout>

@@ -215,22 +215,32 @@ const column2 = await slotContent(Astro.slots, "column2");
       }
       &.heading {
         display: grid;
-        column-gap: var(--space-7);
-        row-gap: var(--space-4);
+        row-gap: var(--space-5);
         & > * {
-          align-self: end;
+          align-self: start;
+          /* Capitals on both sides start on the same line. */
+          & > :first-child {
+            text-box: trim-start cap alphabetic;
+          }
         }
         & > :nth-child(2) {
-          max-width: 32rem;
+          max-width: 36rem;
           color: var(--text-2);
         }
         @media (width >= 64rem) {
-          grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+          column-gap: var(--site-gutter);
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
       &.columns {
         display: grid;
-        column-gap: var(--section-space-small);
+        column-gap: var(--site-gutter);
+        & > * {
+          align-self: start;
+          & > :first-child:is(.heading, .text) {
+            text-box: trim-start cap alphabetic;
+          }
+        }
         @media (width >= 64rem) {
           --_column-count: 2;
           &.reversed {

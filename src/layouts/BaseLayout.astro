@@ -7,7 +7,8 @@ import PageCurtain from "@/components/global/PageCurtain.astro";
 import Nav from "@/components/global/Nav.astro";
 import Footer from "@/components/global/Footer.astro";
 import CookieBar from "@/components/global/CookieBar.astro";
-import Cursor from "@/components/global/Cursor.astro";
+import Glide from "@/components/global/Glide.astro";
+import Motion from "@/components/global/Motion.astro";
 import Water from "@/components/global/Water.astro";
 import ChatWidget from "@/components/global/ChatWidget.astro";
 import type { SeoProps } from "@/types.ts";
@@ -15,27 +16,17 @@ import type { SeoProps } from "@/types.ts";
 type Props = SeoProps & {
   /** Theme for the whole page. `inherit` leaves the root defaults in place. */
   theme?: "inherit" | "light" | "white" | "sand" | "dark" | "brand";
-  /** Clear header over the page's first section, solid after it. Use when the page opens with `HeroMain`. */
-  navOver?: boolean;
-  /** Smaller headings and more room between sections. */
-  calm?: boolean;
   /** Opening screen with the name, shown once a visit. */
   opening?: boolean;
 };
 
-const {
-  theme = "inherit",
-  navOver = false,
-  calm = false,
-  opening = false,
-  ...seo
-} = Astro.props;
+const { theme = "inherit", opening = false, ...seo } = Astro.props;
 ---
 
 <!doctype html>
 <html
   lang="en"
-  class:list={[theme !== "inherit" && `theme-${theme}`, calm && "scale-calm"]}
+  class:list={[theme !== "inherit" && `theme-${theme}`]}
   data-opening={opening ? "" : undefined}
 >
   <head>
@@ -63,13 +54,14 @@ const {
     <PageCurtain />
     <Opening render={opening} />
     <SkipLink />
-    <Nav over={navOver} />
+    <Nav />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
     <CookieBar />
-    <Cursor />
+    <Glide />
+    <Motion />
     <Water />
     <ChatWidget />
   </body>

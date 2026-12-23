@@ -26,7 +26,7 @@ const { render = true, theme = "dark" } = Astro.props;
         />
       </div>
       <div class="bird-band_text margin-trim">
-        <Heading id="bird-title" variant="h1">
+        <Heading id="bird-title" data-motion="words">
           The bird that <em>walks</em>
         </Heading>
         <p>
@@ -63,13 +63,13 @@ const { render = true, theme = "dark" } = Astro.props;
 
     .bird-band_layout {
       display: grid;
-      gap: clamp(2rem, 5vw, 6rem);
+      gap: var(--site-gutter);
       align-items: end;
       width: var(--site-width);
       max-width: var(--max-width-main);
       margin-inline: auto;
       @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -108,7 +108,7 @@ const { render = true, theme = "dark" } = Astro.props;
       padding-block: var(--space-5);
       border-block: var(--border-width) solid var(--border);
       & dt {
-        color: var(--accent);
+        color: var(--text);
       }
       & dd {
         margin-top: var(--space-1);

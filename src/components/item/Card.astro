@@ -7,6 +7,7 @@ import Button from "@/components/Button.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import Img from "@/components/media/Img.astro";
 import Overlay from "@/components/media/Overlay.astro";
+import { slotContent } from "@/utils/slots.ts";
 import { mergeStyle } from "@/utils/style.ts";
 
 type ImageSource = ImageMetadata | string;
@@ -26,14 +27,19 @@ type Base = HTMLAttributes<"div"> & {
   buttonLabel?: string;
   /** Makes the whole card one link. Use instead of a button. */
   href?: string;
+  /** Which part of the image stays visible when it is cropped: any CSS `object-position` value. */
+  imagePosition?: string;
   /** Photo shape, as a CSS ratio such as `4 / 5`. */
   ratio?: string;
   /** Responsive `sizes` for the photo. */
   sizes?: string;
   /** Button destination. Omit for a `<button>`. */
   buttonHref?: string;
-  /** Card layout. */
-  variant?: "default" | "cover" | "stacked";
+  /**
+   * Card layout. `panel` sets words on white below the photo, `wide` beside it,
+   * and `rise` keeps them below the photo until the card is pointed at.
+   */
+  variant?: "default" | "cover" | "stacked" | "panel" | "wide" | "rise";
   /** Color theme of element and its children. */
   theme?: "inherit" | "light" | "dark" | "brand" | "invert";
 };
@@ -53,7 +59,7 @@ type Props = Base &
         imageAlt?: string;
       }
     | {
-        variant: "stacked";
+        variant: "stacked" | "panel" | "wide" | "rise";
         /** Color theme of element and its children. */
         theme?: never;
         /** Image source. */
@@ -75,6 +81,7 @@ const {
   headingTag = "h3",
   text,
   href,
+  imagePosition,
   ratio,
   sizes,
   buttonLabel,
@@ -92,19 +99,28 @@ const Tag = href ? "a" : "div";
 
 const hasImage = variant !== "default" && !!image;
 const hasContent = !!(eyebrow || heading || text || buttonLabel);
-const hasTheme = variant !== "stacked" && theme !== "inherit";
+const isPhotoCard =
+  variant === "panel" || variant === "wide" || variant === "rise";
+const hasTheme = variant !== "stacked" && !isPhotoCard && theme !== "inherit";
+const extra = await slotContent(Astro.slots);
+
+/* Without a link inside, the card itself takes the focus that raises its words. */
+const focusable =
+  variant === "rise" && !href && !buttonHref
+    ? ({ tabindex: 0, role: "group", "aria-label": heading } as const)
+    : {};
 
 /* The button each variant closes with, so a set of cards reads as one system.
    A link carries no emphasis of its own, so the two are picked together. */
 const buttonKind =
-  variant === "stacked"
+  variant === "stacked" || isPhotoCard
     ? ({ variant: "link" } as const)
     : ({ emphasis: variant === "cover" ? "primary" : "secondary" } as const);
 
 if (import.meta.env.DEV && render) {
-  if (variant === "stacked" && theme !== "inherit") {
+  if ((variant === "stacked" || isPhotoCard) && theme !== "inherit") {
     console.warn(
-      '[lumos] <Card variant="stacked"> has no surface to color, so `theme` was dropped. It keeps the theme around it.',
+      `[lumos] <Card variant="${variant}"> sets its own colors, so \`theme\` was dropped.`,
     );
   }
   if (variant === "default" && image) {
@@ -130,14 +146,18 @@ if (import.meta.env.DEV && render) {
       hasTheme && `theme-${theme}`,
       className,
     ]}
+    {...focusable}
     {...rest}
   >
     {hasImage && (
       <div class="card_visual">
         <Img
-          data-still
+          data-still={
+            variant === "panel" || variant === "wide" ? undefined : ""
+          }
           src={image!}
           alt={imageAlt}
+          position={imagePosition}
           variant="constrained"
           sizes={sizes}
         />
@@ -149,12 +169,16 @@ if (import.meta.env.DEV && render) {
         <Eyebrow>
           <Fragment set:html={eyebrow} />
         </Eyebrow>
-        <Heading tag={headingTag} variant="h5">
+        <Heading
+          tag={headingTag}
+          variant={variant === "panel" || variant === "wide" ? "h4" : "h5"}
+        >
           <Fragment set:html={heading} />
         </Heading>
         <Paragraph>
           <Fragment set:html={text} />
         </Paragraph>
+        <Fragment set:html={extra} />
         <ButtonWrapper>
           {buttonHref ? (
             <Button href={buttonHref} {...buttonKind}>
@@ -195,6 +219,29 @@ if (import.meta.env.DEV && render) {
         background-color: transparent;
         overflow: visible;
       }
+      &:is(.panel, .wide, .rise) {
+        --_visual-ratio: 3 / 2;
+        --_padding: clamp(1.5rem, 2.6vw, 2.75rem);
+        height: 100%;
+        gap: 0;
+        background-color: var(--print);
+        color: var(--on-print);
+      }
+      &.wide {
+        @media (width >= 64rem) {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      &.rise {
+        --_visual-ratio: 4 / 5;
+        --_padding: var(--space-4);
+        --_bar: 5rem;
+        @media (hover: hover) and (width >= 48rem) {
+          height: auto;
+          aspect-ratio: var(--_visual-ratio);
+        }
+      }
     }
 
     .card_visual {
@@ -204,7 +251,7 @@ if (import.meta.env.DEV && render) {
       border-radius: inherit;
       overflow: clip;
 
-      .stacked > & {
+      :is(.stacked, .panel, .wide, .rise) > & {
         aspect-ratio: var(--_visual-ratio);
         /* Lets the ratio hold; otherwise a square image props the box open. */
         min-height: 0;
@@ -215,6 +262,15 @@ if (import.meta.env.DEV && render) {
         inset: 0;
         height: 100%;
         pointer-events: none;
+      }
+
+      .rise > & {
+        @media (hover: hover) and (width >= 48rem) {
+          position: absolute;
+          inset: 0 0 var(--_bar);
+          width: auto;
+          aspect-ratio: auto;
+        }
       }
 
       > :is(.image, .video) {
@@ -257,6 +313,43 @@ if (import.meta.env.DEV && render) {
 
       .stacked > & {
         padding: 0;
+      }
+
+      .wide > & {
+        @media (width >= 64rem) {
+          justify-content: center;
+          padding-inline: clamp(2.5rem, 5vw, 5.5rem);
+        }
+      }
+
+      /* The heading stays in view on white, and the rest waits below the edge. */
+      .rise > & {
+        @media (hover: hover) and (width >= 48rem) {
+          position: absolute;
+          inset: auto 0 0;
+          padding-block: 0 var(--space-5);
+          background-color: var(--print);
+          translate: 0 calc(100% - var(--_bar));
+          transition: translate 1000ms var(--hover-ease);
+          & > .heading {
+            align-content: center;
+            min-height: var(--_bar);
+            margin: 0;
+          }
+          & > :not(.heading) {
+            opacity: 0;
+            transition: opacity 700ms ease;
+          }
+        }
+      }
+      .rise:is(:hover, :focus-visible, :has(:focus-visible)) > & {
+        @media (hover: hover) and (width >= 48rem) {
+          translate: 0 0;
+          & > :not(.heading) {
+            opacity: 1;
+            transition-delay: 150ms;
+          }
+        }
       }
     }
 

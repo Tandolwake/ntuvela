@@ -37,19 +37,19 @@ const crumbs = [{ label: "Home", href: "/" }, { label: name }];
     isPartOf: SITE_REF,
   }}
 >
-  <Breadcrumbs crumbs={crumbs} first />
+  <Breadcrumbs crumbs={crumbs} />
   <Section theme="white" paddingTop="small" aria-labelledby="legal-title">
-    <ContentWrapper>
-      <Heading tag="h1" id="legal-title" variant="h2">
+    <ContentWrapper variant="heading">
+      <Heading tag="h1" id="legal-title">
         {heading}
       </Heading>
-      <Paragraph class="margin-top-3 color-faded">
-        Last updated <FormattedDate date={new Date(LEGAL_UPDATED)} />. Draft for
-        review by a South African attorney before it is published.
-      </Paragraph>
-      <Paragraph class="margin-top-3" variant="large" maxWidth={68}>
-        {intro}
-      </Paragraph>
+      <Fragment slot="column2">
+        <Paragraph>{intro}</Paragraph>
+        <Paragraph class="margin-top-3" variant="small">
+          Last updated <FormattedDate date={new Date(LEGAL_UPDATED)} />. Draft
+          for review by a South African attorney before it is published.
+        </Paragraph>
+      </Fragment>
     </ContentWrapper>
     <LegalBody>
       <slot />

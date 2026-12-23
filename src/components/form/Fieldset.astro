@@ -9,7 +9,7 @@ interface Props extends HTMLAttributes<"fieldset"> {
   legend?: string;
   /** Field layout. */
   variant?: "stack" | "columns" | "thirds" | "inline";
-  /** Number shown before the legend, for forms in parts. */
+  /** Number shown before the legend, for forms in parts. The part's name then stands beside its fields. */
   step?: number;
   /** Mark the whole group as optional. */
   optional?: boolean;
@@ -42,7 +42,12 @@ const content = await slotContent(Astro.slots);
 
 {render && legend && content && (
   <fieldset
-    class:list={["form-fieldset", variant !== "stack" && variant, className]}
+    class:list={[
+      "form-fieldset",
+      variant !== "stack" && variant,
+      step && "part",
+      className,
+    ]}
     {...rest}
   >
     <legend
@@ -66,10 +71,31 @@ const content = await slotContent(Astro.slots);
 <style is:global>
   @layer components {
     .form-fieldset {
+      --_indent: calc(var(--h4) * 1.25 + var(--space-3));
       width: 100%;
       min-width: 0;
       padding: 0;
       border: 0;
+      &.part {
+        padding-block: var(--space-6);
+        border-top: var(--border-width) solid var(--border);
+        @media (width >= 64rem) {
+          display: grid;
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          grid-template-rows: auto 1fr;
+          column-gap: var(--site-gutter);
+          & > .form-fieldset_legend {
+            grid-area: 1 / 1 / auto / span 4;
+          }
+          & > .form-fieldset_hint {
+            grid-area: 2 / 1 / auto / span 4;
+            max-width: 24rem;
+          }
+          & > .form-fieldset_fields {
+            grid-area: 1 / 5 / -1 / -1;
+          }
+        }
+      }
     }
 
     .form-fieldset_legend {
@@ -81,10 +107,15 @@ const content = await slotContent(Astro.slots);
     .form-fieldset_legend-heading {
       float: inline-start;
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
-      gap: var(--space-3);
+      gap: var(--space-2) var(--space-3);
       width: 100%;
       margin-bottom: var(--space-4);
+      .part > & {
+        display: grid;
+        grid-template-columns: 1.25em minmax(0, 1fr);
+      }
     }
 
     .form-fieldset_legend-heading + * {
@@ -92,21 +123,13 @@ const content = await slotContent(Astro.slots);
     }
 
     .form-fieldset_step {
-      flex: none;
-      display: inline-grid;
-      place-items: center;
-      width: 2rem;
-      height: 2rem;
-      translate: 0 -0.15rem;
-      border: var(--border-width) solid currentcolor;
-      font-family: var(--primary-family);
-      font-size: var(--text-small);
-      font-weight: var(--primary-medium);
-      line-height: 1;
       color: var(--heading);
     }
 
     .form-fieldset_note {
+      .part & {
+        grid-column: 2;
+      }
       font-family: var(--primary-family);
       font-size: var(--text-small);
       line-height: 1;
@@ -114,6 +137,9 @@ const content = await slotContent(Astro.slots);
     }
 
     .form-fieldset_hint {
+      .part > & {
+        padding-inline-start: var(--_indent);
+      }
       margin-block: calc(var(--space-1) * -1) var(--space-4);
       color: var(--text-2);
     }

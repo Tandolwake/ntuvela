@@ -1,11 +1,8 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/Button.astro";
-import Heading from "@/components/typography/Heading.astro";
-import Paragraph from "@/components/typography/Paragraph.astro";
-import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
-import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
-import Section from "@/components/wrapper/Section.astro";
+import HeroMain from "@/components/section/HeroMain.astro";
+import { photo } from "@/utils/photo.ts";
 ---
 
 <BaseLayout
@@ -14,32 +11,18 @@ import Section from "@/components/wrapper/Section.astro";
   noindex
 >
   <!-- Not found -->
-  <Section
-    theme="white"
-    paddingTop="navoverlap"
-    fullHeight
-    aria-labelledby="missing-title"
+  <HeroMain
+    heading={["We couldn't find <em>that page</em>"]}
+    text="It may have moved, or the link may have a typo. These will get you back on your way."
+    image={photo("wild-coast-grass")}
+    imageAlt="A path through golden grass above the Wild Coast"
   >
-    <ContentWrapper centered>
-      <Heading tag="h1" id="missing-title">
-        We couldn't find that page
-      </Heading>
-      <Paragraph variant="large">
-        It may have moved, or the link may have a typo. These will get you back
-        on your way:
-      </Paragraph>
-      <ButtonWrapper>
-        <Button href="/">Home</Button>
-        <Button href="/#collection" emphasis="secondary">
-          The Collection
-        </Button>
-        <Button href="/destinations" emphasis="secondary">
-          Destinations
-        </Button>
-        <Button href="/create-my-journey" emphasis="secondary">
-          Create My Journey
-        </Button>
-      </ButtonWrapper>
-    </ContentWrapper>
-  </Section>
+    <Button href="/">Home</Button>
+    <Button variant="link" href="/collection">
+      The Collection
+    </Button>
+    <Button variant="link" href="/destinations">
+      Destinations
+    </Button>
+  </HeroMain>
 </BaseLayout>

@@ -2,9 +2,8 @@
 :root {
   /* Swatches: NtuVela brand strategy, December 2026 */
   --light-100: #ffffff;
-  --light-200: #fffdf9; /* Warm white */
   --light-300: #f8f4eb; /* Ivory */
-  --light-400: #efe6d6; /* Pale sand */
+  --light-400: #f0e9dc; /* Pale sand */
   --light-500: #e9dfcc; /* Soft sand */
   --light-600: #dcc9ac; /* Sand */
   --light-700: #ddd1bd; /* Hairlines */
@@ -89,8 +88,8 @@
   --display-text-wrap: balance;
 
   --h1: clamp(var(--h1-min) / 16 * 1rem, ((var(--h1-min) - ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h1-max) / 16 * 1rem);
-  --h1-min: 44;
-  --h1-max: 86;
+  --h1-min: 40;
+  --h1-max: 72;
   --h1-line-height: var(--line-height-small);
   --h1-letter-spacing: var(--letter-spacing-tight);
   --h1-text-transform: none;
@@ -101,8 +100,8 @@
   --h1-text-wrap: balance;
 
   --h2: clamp(var(--h2-min) / 16 * 1rem, ((var(--h2-min) - ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h2-max) / 16 * 1rem);
-  --h2-min: 40;
-  --h2-max: 78;
+  --h2-min: 32;
+  --h2-max: 54;
   --h2-line-height: var(--line-height-medium);
   --h2-letter-spacing: var(--letter-spacing-tight);
   --h2-text-transform: none;
@@ -113,8 +112,8 @@
   --h2-text-wrap: balance;
 
   --h3: clamp(var(--h3-min) / 16 * 1rem, ((var(--h3-min) - ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h3-max) / 16 * 1rem);
-  --h3-min: 30;
-  --h3-max: 50;
+  --h3-min: 26;
+  --h3-max: 40;
   --h3-line-height: var(--line-height-medium);
   --h3-letter-spacing: var(--letter-spacing-tight);
   --h3-text-transform: none;
@@ -125,8 +124,8 @@
   --h3-text-wrap: balance;
 
   --h4: clamp(var(--h4-min) / 16 * 1rem, ((var(--h4-min) - ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h4-max) / 16 * 1rem);
-  --h4-min: 23;
-  --h4-max: 37;
+  --h4-min: 22;
+  --h4-max: 32;
   --h4-line-height: var(--line-height-medium);
   --h4-letter-spacing: var(--letter-spacing-tight);
   --h4-text-transform: none;
@@ -137,8 +136,8 @@
   --h4-text-wrap: balance;
 
   --h5: clamp(var(--h5-min) / 16 * 1rem, ((var(--h5-min) - ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h5-max) / 16 * 1rem);
-  --h5-min: 20;
-  --h5-max: 27;
+  --h5-min: 19;
+  --h5-max: 25;
   --h5-line-height: 1.25;
   --h5-letter-spacing: var(--letter-spacing-tight);
   --h5-text-transform: none;
@@ -149,8 +148,8 @@
   --h5-text-wrap: balance;
 
   --h6: clamp(var(--h6-min) / 16 * 1rem, ((var(--h6-min) - ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h6-max) / 16 * 1rem);
-  --h6-min: 18;
-  --h6-max: 24;
+  --h6-min: 17;
+  --h6-max: 21;
   --h6-line-height: 1.35;
   --h6-letter-spacing: var(--letter-spacing-tight);
   --h6-text-transform: none;
@@ -218,6 +217,8 @@
   --site-gutter-max: 36;
 
   --site-width: calc(100% - var(--site-margin) * 2);
+  /* Where the grid starts, for sections that run to the edge of the screen. */
+  --site-edge: max(var(--site-margin), (100vw - var(--max-width-main)) / 2);
 
   /* Spacing */
   --space-1: clamp(var(--space-1-min) / 16 * 1rem, ((var(--space-1-min) - ((var(--space-1-max) - var(--space-1-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--space-1-max) - var(--space-1-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--space-1-max) / 16 * 1rem);
@@ -247,10 +248,10 @@
 
   --section-space-small: clamp(var(--section-space-small-min) / 16 * 1rem, ((var(--section-space-small-min) - ((var(--section-space-small-max) - var(--section-space-small-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-small-max) - var(--section-space-small-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-small-max) / 16 * 1rem);
   --section-space-small-min: 40;
-  --section-space-small-max: 80;
+  --section-space-small-max: 88;
   --section-space-medium: clamp(var(--section-space-medium-min) / 16 * 1rem, ((var(--section-space-medium-min) - ((var(--section-space-medium-max) - var(--section-space-medium-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-medium-max) - var(--section-space-medium-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-medium-max) / 16 * 1rem);
-  --section-space-medium-min: 60;
-  --section-space-medium-max: 136;
+  --section-space-medium-min: 72;
+  --section-space-medium-max: 168;
   --section-space-large: clamp(var(--section-space-large-min) / 16 * 1rem, ((var(--section-space-large-min) - ((var(--section-space-large-max) - var(--section-space-large-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-large-max) - var(--section-space-large-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-large-max) / 16 * 1rem);
   --section-space-large-min: 88;
   --section-space-large-max: 160;
@@ -271,18 +272,14 @@
   --on-print: var(--dark-900);
   --on-print-2: var(--stone-700);
   --print-accent: var(--brand-700);
-  --shadow-print: 0 1.875rem 3.75rem -1.125rem color-mix(in srgb, var(--dark-900) 22%, transparent), 0 0.625rem 1.375rem -0.625rem color-mix(in srgb, var(--dark-900) 12%, transparent), 0 0.0625rem 0.125rem color-mix(in srgb, var(--dark-900) 6%, transparent);
+  --shadow-print: 0 1.5rem 3rem -1.5rem color-mix(in srgb, var(--dark-900) 18%, transparent);
   --shadow-bar: 0 -0.5rem 2rem color-mix(in srgb, black 18%, transparent);
 
   --on-photo: var(--light-100);
-  --on-photo-2: color-mix(in srgb, white 92%, transparent);
-  --on-photo-line: color-mix(in srgb, white 35%, transparent);
-  --shade: #0a1410;
-  --photo-shade: linear-gradient(color-mix(in srgb, var(--shade) 45%, transparent), color-mix(in srgb, var(--shade) 0%, transparent) 25%, color-mix(in srgb, var(--shade) 7%, transparent) 43%, color-mix(in srgb, var(--shade) 61%, transparent) 77%, color-mix(in srgb, var(--shade) 73%, transparent));
 
   /* Names the chat window reads (public/assets/chat.css) */
   --bone: var(--light-300);
-  --paper: var(--light-200);
+  --paper: var(--light-100);
   --slate: var(--dark-700);
   --ink: var(--dark-900);
   --ink-soft: var(--stone-700);
@@ -295,17 +292,6 @@
   --serif: var(--secondary-family);
   --sans: var(--primary-family);
   --ease: var(--hover-ease);
-}
-
-/* Calm scale: quieter headings with more room around them, so the photos lead. */
-:root.scale-calm {
-  --h1-max: 74;
-  --h2-min: 34;
-  --h2-max: 60;
-  --h3-min: 26;
-  --h3-max: 42;
-  --section-space-medium-min: 80;
-  --section-space-medium-max: 184;
 }
 
 /* Color themes
@@ -324,13 +310,12 @@
   --background-3: var(--light-600);
   --background-card: var(--light-100);
   --background-skeleton: color-mix(in lab, currentcolor 10%, transparent);
-  --background-texture: url("../assets/img/paper.jpg");
   --text: var(--dark-900);
   --text-2: var(--stone-700);
   --border: var(--light-700);
   --border-strong: var(--stone-500);
   --heading: var(--dark-700);
-  --heading-accent: var(--brand-700);
+  --heading-accent: var(--heading);
   --accent: var(--brand-500);
   --focus: var(--brand-700);
   --error: var(--error-600);
@@ -359,7 +344,7 @@
 }
 
 .theme-white {
-  --background: var(--light-200);
+  --background: var(--light-100);
 }
 
 .theme-sand {
@@ -377,13 +362,12 @@
   --background-3: var(--dark-600);
   --background-card: var(--dark-800);
   --background-skeleton: color-mix(in lab, currentcolor 10%, transparent);
-  --background-texture: none;
   --text: var(--light-300);
   --text-2: color-mix(in srgb, var(--light-300) 78%, transparent);
   --border: color-mix(in srgb, var(--light-300) 18%, transparent);
   --border-strong: color-mix(in srgb, var(--light-300) 70%, transparent);
   --heading: var(--light-300);
-  --heading-accent: var(--brand-500);
+  --heading-accent: var(--heading);
   --accent: var(--brand-500);
   --focus: var(--light-300);
 
@@ -416,7 +400,6 @@
   --background: var(--light-600);
   --background-2: var(--light-500);
   --background-3: var(--light-400);
-  --background-texture: none;
   --border: color-mix(in srgb, var(--dark-900) 14%, transparent);
 }
 
@@ -438,8 +421,7 @@
 }
 
 body {
-  background: var(--background-texture) 0 0 / 64rem repeat var(--background);
-  background-blend-mode: multiply;
+  background-color: var(--background);
   display: flex;
   flex-direction: column;
   min-height: 100svh;
@@ -528,7 +510,7 @@ p {
   text-wrap: pretty;
 }
 
-/* Emphasis inside a heading is the brand's gold italic. */
+/* Emphasis inside a heading is an italic in the heading's own color. */
 :is(h1, h2, h3, h4) em {
   font-style: italic;
   color: var(--heading-accent);

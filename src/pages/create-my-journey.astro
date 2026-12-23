@@ -8,6 +8,7 @@ import Fieldset from "@/components/form/Fieldset.astro";
 import Input from "@/components/form/Input.astro";
 import Select from "@/components/form/Select.astro";
 import Textarea from "@/components/form/Textarea.astro";
+import HeroMain from "@/components/section/HeroMain.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
@@ -25,23 +26,21 @@ const emailError = "Please enter an email address like name@example.com.";
 <BaseLayout
   title="Create My Journey · Plan a personalised trip to South Africa | NtuVela Travel and Tours"
   description="Tick the experiences you'd love, from safari to wine country, or let us choose. We reply personally. Nothing is owed until you're ready to book."
-  shareImage={photo("game-drive")}
+  shareImage={photo("dawn-highlands")}
   crumbs={crumbs}
   schema={{ "@type": "ContactPage", name: "Create My Journey" }}
 >
-  <Breadcrumbs crumbs={crumbs} first />
+  <!-- Hero -->
+  <HeroMain
+    heading={["Create My <em>Journey</em>"]}
+    text="Four short parts, all about you. Only your name and email are required, and nothing is owed until you're ready to book."
+    image={photo("dawn-highlands")}
+    imageAlt="Golden hills at dawn, with mist lying in the valley"
+  />
+  <Breadcrumbs crumbs={crumbs} />
 
   <!-- Journey form -->
-  <Section theme="white" paddingTop="small" aria-labelledby="journey-title">
-    <ContentWrapper centered>
-      <Heading tag="h1" id="journey-title">
-        Create My <em>Journey</em>
-      </Heading>
-      <Paragraph class="margin-top-3 color-faded" maxWidth={64}>
-        Four short parts, all about you. Only your name and email are required,
-        and nothing is owed until you're ready to book.
-      </Paragraph>
-    </ContentWrapper>
+  <Section theme="white" paddingTop="none" aria-label="Your journey">
     <EnquiryForm
       kind="journey"
       submitLabel="Send to NtuVela"
@@ -215,8 +214,8 @@ const emailError = "Please enter an email address like name@example.com.";
 
   <!-- Question form -->
   <Section theme="sand" id="contact" aria-labelledby="question-title">
-    <ContentWrapper variant="columns" column1Class="align-self-start">
-      <Heading id="question-title">
+    <ContentWrapper variant="columns">
+      <Heading id="question-title" data-motion="words">
         Just have a <em>question?</em>
       </Heading>
       <Paragraph class="margin-top-4" maxWidth={40}>

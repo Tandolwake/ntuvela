@@ -22,7 +22,7 @@ export const DESTINATIONS: Destination[] = [
     text: "Table Mountain above the city, penguins on Boulders Beach, and the long coastal drive to Cape Point with the Atlantic beside you.",
     whenToGo:
       "Year-round. Summer (November to March) is warm and dry; winter (June to August) is green, quieter and wetter.",
-    addLabel: "Add Cape Town to my journey",
+    addLabel: "Journey to Cape Town",
     photo: "cape-town-aerial",
     photoAlt: "Cape Town between Table Mountain and the sea, seen from above",
   },
@@ -33,7 +33,7 @@ export const DESTINATIONS: Destination[] = [
     text: "Franschhoek, Stellenbosch and Paarl, under an hour from Cape Town. Old Cape Dutch estates, sparkling wine houses, and some of the country's best restaurants.",
     whenToGo:
       "Harvest runs from February to April; spring (September to November) is lovely too.",
-    addLabel: "Add the Cape Winelands to my journey",
+    addLabel: "Journey to the Cape Winelands",
     photo: "winelands-vineyard",
     photoAlt: "Vineyards and a white Cape Dutch house below the mountains",
   },
@@ -44,7 +44,7 @@ export const DESTINATIONS: Destination[] = [
     text: "A coastal road of lagoons, forests and quiet beaches between Mossel Bay and the Eastern Cape, best taken slowly.",
     whenToGo:
       "October to April for beach days; whale season along the coast runs roughly June to November.",
-    addLabel: "Add the Garden Route to my journey",
+    addLabel: "Journey to the Garden Route",
     photo: "robberg",
     photoAlt: "The Robberg peninsula near Plettenberg Bay",
   },
@@ -55,7 +55,7 @@ export const DESTINATIONS: Destination[] = [
     text: "Rolling green hills, Xhosa villages and a coastline with almost no development. At Hole in the Wall the sea has worn a doorway clean through the rock.",
     whenToGo:
       "October to April is warmest; the hills are greenest after summer rain.",
-    addLabel: "Add the Wild Coast to my journey",
+    addLabel: "Journey to the Wild Coast",
     photo: "wild-coast-aerial",
     photoAlt: "Green hills meeting the sea on the Wild Coast",
   },
@@ -66,7 +66,7 @@ export const DESTINATIONS: Destination[] = [
     text: "Kruger National Park and the private reserves along its edge: some of Africa's best wildlife viewing, from simple bush camps to exceptional lodges.",
     whenToGo:
       "The dry winter months (May to September) are best for game viewing; summer brings green landscapes and newborn animals.",
-    addLabel: "Add Kruger to my journey",
+    addLabel: "Journey to Kruger",
     photo: "rhino-calf",
     photoAlt: "A rhino and her calf in the bushveld",
   },
@@ -77,7 +77,7 @@ export const DESTINATIONS: Destination[] = [
     text: "uKhahlamba, the barrier of spears. High grassland walks, San rock art in the overhangs, and clear, cold mornings.",
     whenToGo:
       "April to May and September to October are mild and clear for walking.",
-    addLabel: "Add the Drakensberg to my journey",
+    addLabel: "Journey to the Drakensberg",
     photo: "drakensberg-valley",
     photoAlt: "Green hills and a dam below the Drakensberg",
   },
@@ -87,7 +87,7 @@ export const DESTINATIONS: Destination[] = [
     name: "Johannesburg and Soweto",
     text: "The city that grew out of gold. Vilakazi Street, the Apartheid Museum, Constitution Hill, and food where the locals actually eat.",
     whenToGo: "Year-round. Summer afternoons bring short thunderstorms.",
-    addLabel: "Add Johannesburg to my journey",
+    addLabel: "Journey to Johannesburg",
     photo: "joburg-skyline",
     photoAlt: "The Johannesburg skyline at dusk",
   },
@@ -98,7 +98,7 @@ export const DESTINATIONS: Destination[] = [
     text: "In the early 1800s King Shaka built the Zulu nation into a kingdom. Its story runs through these hills: the eMakhosini valley, where Zulu kings are buried, the rebuilt royal homestead at oNdini near Ulundi, and the battlefield at Isandlwana, from the Anglo-Zulu War of 1879.",
     whenToGo:
       "May to September is dry and mild; summer brings green hills and afternoon storms.",
-    addLabel: "Add the Zulu Kingdom to my journey",
+    addLabel: "Journey to the Zulu Kingdom",
     photo: "beaded-dancer",
     photoAlt: "A smiling dancer in a beaded collar and headband, beside a drum",
     photoPosition: "50% 28%",
@@ -110,9 +110,9 @@ export const DESTINATIONS: Destination[] = [
     text: "Orange sandstone mountains three hours north of Cape Town, with San rock paintings in the overhangs. The Sevilla trail near Clanwilliam passes a series of them on an easy walk.",
     whenToGo:
       "August to October for wild flowers; summer days are hot, winter nights cold.",
-    addLabel: "Add the Cederberg to my journey",
-    photo: "cederberg",
-    photoAlt: "Weathered orange sandstone in the Cederberg mountains",
+    addLabel: "Journey to the Cederberg",
+    photo: "cederberg-cave",
+    photoAlt: "Sunrise seen from a sandstone overhang in the Cederberg",
   },
   {
     id: "robben-island",
@@ -121,7 +121,7 @@ export const DESTINATIONS: Destination[] = [
     text: "A short ferry ride from the V&A Waterfront. Nelson Mandela spent 18 of his 27 prison years here; today it is a World Heritage Site and a museum, and former political prisoners have long been among its guides.",
     whenToGo:
       "Year-round; ferries depend on the weather, so book early and keep a spare day.",
-    addLabel: "Add Robben Island to my journey",
+    addLabel: "Journey to Robben Island",
     photo: "robben-island",
     photoAlt: "A stone watchtower beside the prison fence on Robben Island",
   },
@@ -131,10 +131,9 @@ export const DESTINATIONS: Destination[] = [
     name: "Durban and the KwaZulu-Natal coast",
     text: "Warm Indian Ocean beaches, the Golden Mile and the city where the bunny chow was born, with Indian and Zulu cultures shaping its food and markets.",
     whenToGo: "Year-round: winters are warm and dry, summers hot and humid.",
-    addLabel: "Add Durban to my journey",
-    photo: "umhlanga-lighthouse",
-    photoAlt: "The red and white lighthouse above the beach at Umhlanga",
-    photoPosition: "80% 50%",
+    addLabel: "Journey to Durban",
+    photo: "durban",
+    photoAlt: "Durban's long pier and beachfront on a clear morning",
   },
 ];
 

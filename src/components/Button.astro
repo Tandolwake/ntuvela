@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/media/Icon.astro";
-import arrow from "@/assets/icons/arrow-full.svg";
+import arrow from "@/assets/icons/arrow-long.svg";
 import close from "@/assets/icons/close.svg";
 import play from "@/assets/icons/play.svg";
 import pause from "@/assets/icons/pause.svg";
@@ -39,7 +39,7 @@ type Kind =
       direction?: never;
     }
   | {
-      /** `link` trails a thin line. `text` is a sentence with the double arrow. */
+      /** `link` stands on a thin line. `text` is a sentence with the double arrow. */
       variant: "link" | "text";
       /** A link carries no weight of its own: it is already the quietest. */
       emphasis?: never;
@@ -222,17 +222,14 @@ const named = {
         text-align: start;
       }
       &.link {
-        gap: var(--space-3);
-        padding-block: var(--space-2);
+        position: relative;
+        padding-block: var(--space-3);
       }
       & .button_line {
-        flex: none;
-        width: 3.5rem;
+        position: absolute;
+        inset: auto 0 calc(var(--space-3) - 0.625rem);
         height: var(--border-width);
         background-color: var(--link-border);
-        opacity: 0.7;
-        transform-origin: left;
-        transition: scale var(--hover-duration) var(--hover-ease);
       }
       &.text {
         display: inline;
@@ -252,20 +249,38 @@ const named = {
         transition: translate var(--hover-duration) var(--hover-ease);
       }
       @media (hover: hover) {
-        &:hover .button_line {
-          scale: 1.45 1;
+        &.link:hover .button_line {
+          animation: button-line 1100ms var(--curtain-ease);
         }
         &:hover .button_arrow {
           translate: 0.3em 0;
         }
       }
-      &:is(.play, .close, .arrow) {
+      &:is(.play, .close) {
         gap: 0;
         padding: var(--space-2);
         border-radius: var(--radius-round);
       }
+      &.arrow {
+        --button-text-hover: var(--text);
+        padding: var(--space-3) 0;
+        background: none;
+        border: 0;
+        color: var(--text);
+        & .button_mark {
+          width: 4.5rem;
+          aspect-ratio: 6;
+          transition: translate var(--hover-duration) var(--hover-ease);
+        }
+        &:not(:disabled):hover .button_mark {
+          translate: 0.375rem 0;
+        }
+      }
       &.back .button_mark {
         rotate: 180deg;
+      }
+      &.arrow.back:not(:disabled):hover .button_mark {
+        translate: -0.375rem 0;
       }
       &.play .button_pause {
         display: none;
@@ -282,6 +297,22 @@ const named = {
         cursor: not-allowed;
         opacity: 0.5;
       }
+    }
+  }
+
+  /* The line leaves to the right and is drawn again from the left. */
+  @keyframes button-line {
+    0% {
+      clip-path: inset(0);
+    }
+    45% {
+      clip-path: inset(0 0 0 100%);
+    }
+    46% {
+      clip-path: inset(0 100% 0 0);
+    }
+    100% {
+      clip-path: inset(0);
     }
   }
 </style>

@@ -1,7 +1,6 @@
 ---
 import Button from "@/components/Button.astro";
-import Icon from "@/components/media/Icon.astro";
-import chevrons from "@/assets/icons/chevrons.svg";
+import Img from "@/components/media/Img.astro";
 import {
   CREATE,
   EMAIL,
@@ -10,106 +9,146 @@ import {
   WHATSAPP,
   type NavItem,
 } from "@/data/site.ts";
+import { photo, type Photo } from "@/utils/photo.ts";
 import { cleanPath } from "@/utils/seo.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Clear over the page's first section, solid after it. */
-  over?: boolean;
 }
 
-const { render = true, over = false } = Astro.props;
+const { render = true } = Astro.props;
 
 const path = cleanPath(Astro.url.pathname);
-const isHome = path === "/";
+const isCurrent = (href: string) =>
+  path === href || (href === "/collection" && path.startsWith("/collection-"));
 const [collection, destinations, touch, story] = MAIN_NAV as [
   NavItem,
   NavItem,
   NavItem,
   NavItem,
 ];
-const drawerNav: NavItem[] = [
-  story,
-  { ...collection, label: "The NtuVela Collection" },
-  destinations,
-  touch,
-  CREATE,
+/* Each link shows the main photo of the page it opens. */
+const drawerNav: (NavItem & { photo: Photo; position?: string })[] = [
+  { ...story, photo: "coast-lookout" },
+  {
+    ...collection,
+    label: "The NtuVela Collection",
+    photo: "misty-deck",
+  },
+  { ...destinations, photo: "camps-bay-dusk" },
+  { ...touch, photo: "veranda-mountains", position: "10% 50%" },
+  { ...CREATE, photo: "dawn-highlands" },
 ];
 ---
 
 {render && (
   <Fragment>
-    <header class:list={["nav_wrap", over && "over"]} id="top" data-nav>
+    <header class="nav_wrap theme-white" id="top" data-nav>
       <div class="nav_layout">
-        <button
-          class="nav_menu text-style-label"
-          type="button"
-          aria-expanded="false"
-          aria-controls="menu"
-          data-menu-open
-        >
-          <span class="nav_bars" aria-hidden="true" />
-          Menu
-        </button>
-        <a
-          class="nav_logo"
-          href="/"
-          aria-label="NtuVela Travel and Tours, home"
-        >
-          NtuVela
-        </a>
+        <div class="nav_start">
+          <button
+            class="nav_menu text-style-label"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu"
+            data-menu-open
+          >
+            <span class="nav_bars" aria-hidden="true" />
+            Menu
+          </button>
+          <a
+            class="nav_logo"
+            href="/"
+            aria-label="NtuVela Travel and Tours, home"
+          >
+            NtuVela
+          </a>
+        </div>
+        <nav class="nav_links" aria-label="Pages">
+          <ul class="nav_list text-style-label">
+            {MAIN_NAV.map(({ label, href }) => (
+              <li>
+                <a
+                  class="nav_link"
+                  href={href}
+                  aria-current={isCurrent(href) ? "page" : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div class="nav_action">
-          <Button href={CREATE.href} emphasis={over ? "secondary" : "primary"}>
-            {CREATE.label}
-          </Button>
+          <Button href={CREATE.href}>{CREATE.label}</Button>
         </div>
       </div>
     </header>
 
-    <dialog class="menu_wrap theme-light" id="menu" aria-label="Menu">
-      <div class="menu_top">
-        <span class="nav_logo">NtuVela</span>
-        <button class="nav_menu text-style-label" type="button" data-menu-close>
-          Close
-        </button>
+    <dialog class="menu_wrap theme-white" id="menu" aria-label="Menu">
+      <div class="menu_side">
+        <div class="menu_top">
+          <button
+            class="nav_menu text-style-label"
+            type="button"
+            data-menu-close
+          >
+            <span class="nav_bars closing" aria-hidden="true" />
+            Close
+          </button>
+        </div>
+        <nav class="menu_nav" aria-label="Main">
+          <ul class="menu_list">
+            {drawerNav.map(({ label, href }) => (
+              <li class="menu_item">
+                <a
+                  class="menu_link text-style-h3"
+                  href={href}
+                  aria-current={path === href ? "page" : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul class="menu_more text-style-label">
+            {MORE_NAV.map(({ label, href }) => (
+              <li>
+                <a class="menu_small" href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="menu_contact text-style-small">
+          <p>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <br />
+            <a href={WHATSAPP.href} rel="noopener">
+              WhatsApp {WHATSAPP.label}
+            </a>
+          </p>
+          <p>
+            A travel manager replies{" "}
+            <span class="review-mark">within one working day</span>, South
+            African time.
+          </p>
+        </div>
       </div>
-      <nav class="menu_nav" aria-label="Main">
-        <ul class="menu_list">
-          {drawerNav.map(({ label, href }) => (
-            <li>
-              <a
-                class="menu_link text-style-h3"
-                href={isHome ? href.replace(/^\/#/, "#") : href}
-                aria-current={path === href ? "page" : undefined}
-              >
-                {label}
-                <Icon class="menu_arrow" src={chevrons} variant="small" />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <ul class="menu_more">
-          {MORE_NAV.map(({ label, href }) => (
-            <li>
-              <a href={href}>{label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div class="menu_contact text-style-small">
-        <p>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <br />
-          <a href={WHATSAPP.href} rel="noopener">
-            WhatsApp {WHATSAPP.label}
-          </a>
-        </p>
-        <p>
-          A travel manager replies{" "}
-          <span class="review-mark">within one working day</span>, South African
-          time.
-        </p>
+      <div class="menu_photos" aria-hidden="true">
+        {drawerNav.map(({ photo: name, position }, i) => (
+          <div class:list={["menu_photo", i === 0 && "current"]}>
+            <Img
+              src={photo(name)}
+              position={position}
+              variant="constrained"
+              sizes="50vw"
+              fill
+            />
+          </div>
+        ))}
       </div>
     </dialog>
   </Fragment>
@@ -121,21 +160,14 @@ const drawerNav: NavItem[] = [
   const opener = document.querySelector<HTMLButtonElement>("[data-menu-open]");
 
   if (nav) {
-    const hero = nav.classList.contains("over")
-      ? document.querySelector<HTMLElement>("main > section")
-      : null;
     let lastY = scrollY;
     const update = () => {
-      const edge = hero ? hero.offsetHeight - nav.offsetHeight : 0;
-      nav.classList.toggle("solid", scrollY > edge);
-      if (scrollY > lastY + 2 && scrollY > edge + 200)
-        nav.classList.add("away");
-      else if (scrollY < lastY || scrollY <= edge) nav.classList.remove("away");
+      if (scrollY > lastY + 2 && scrollY > 320) nav.classList.add("away");
+      else if (scrollY < lastY || scrollY <= 320) nav.classList.remove("away");
       lastY = scrollY;
     };
     addEventListener("scroll", update, { passive: true });
     nav.addEventListener("focusin", () => nav.classList.remove("away"));
-    update();
   }
 
   if (menu && opener) {
@@ -159,57 +191,59 @@ const drawerNav: NavItem[] = [
     menu
       .querySelectorAll("a, [data-menu-close]")
       .forEach((el) => el.addEventListener("click", close));
+
+    const links = [...menu.querySelectorAll<HTMLElement>(".menu_link")];
+    const photos = [...menu.querySelectorAll<HTMLElement>(".menu_photo")];
+    links.forEach((link, i) => {
+      const show = () =>
+        photos.forEach((photo, at) =>
+          photo.classList.toggle("current", at === i),
+        );
+      link.addEventListener("pointerenter", show);
+      link.addEventListener("focus", show);
+    });
   }
 </script>
 
 <style is:global>
   @layer components {
     .nav_wrap {
-      position: fixed;
-      inset: 0 0 auto;
+      position: sticky;
+      top: 0;
       z-index: 50;
-      background-color: var(--background);
-      color: var(--text);
+      flex: none;
       box-shadow: 0 var(--border-width) 0 var(--border);
-      transition:
-        background-color 600ms var(--hover-ease),
-        color 600ms var(--hover-ease),
-        box-shadow 600ms var(--hover-ease),
-        translate 600ms var(--hover-ease);
-
+      transition: translate 700ms var(--hover-ease);
       &.away {
-        translate: 0 -100%;
-      }
-
-      &.over:not(.solid) {
-        --button-2-border: color-mix(in srgb, var(--on-photo) 75%, transparent);
-        --button-2-text: var(--on-photo);
-        --button-2-background-hover: var(--accent);
-        --button-2-text-hover: var(--on-accent);
-        --focus: var(--on-photo);
-
-        background-color: transparent;
-        color: var(--on-photo);
-        box-shadow: none;
-      }
-
-      &.over.solid {
-        --button-2-background: var(--button-background);
-        --button-2-text: var(--button-text);
-        --button-2-background-hover: var(--button-background-hover);
+        translate: 0 -101%;
       }
     }
 
     .nav_layout {
       display: grid;
-      grid-template-columns: 1fr auto auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: var(--space-5);
       width: var(--site-width);
+      max-width: var(--max-width-main);
       height: var(--nav-height);
       margin-inline: auto;
-      @media (width >= 64rem) {
+      @media (width >= 80rem) {
         grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      }
+    }
+
+    .nav_start {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-5);
+      grid-column: 1 / -1;
+      @media (width >= 48rem) {
+        flex-direction: row;
+        justify-content: start;
+        grid-column: auto;
       }
     }
 
@@ -218,23 +252,17 @@ const drawerNav: NavItem[] = [
       font-size: var(--logo-size);
       font-weight: var(--primary-medium);
       line-height: 1;
-      color: inherit;
+      color: var(--heading);
       text-decoration: none;
-      .nav_layout > & {
-        order: -1;
-      }
-      @media (width >= 64rem) {
-        font-size: var(--logo-size);
-        .nav_layout > & {
-          order: 0;
-        }
+      @media (width >= 48rem) {
+        padding: var(--space-2) 0 var(--space-2) var(--space-5);
+        border-inline-start: var(--border-width) solid var(--border);
       }
     }
 
     .nav_menu {
       display: inline-flex;
       align-items: center;
-      justify-self: start;
       gap: var(--space-3);
       min-height: 2.75rem;
       padding: 0;
@@ -242,26 +270,87 @@ const drawerNav: NavItem[] = [
       border: 0;
       color: inherit;
       cursor: pointer;
-      .nav_layout > & {
-        order: 1;
-      }
-      @media (width >= 64rem) {
-        .nav_layout > & {
-          order: 0;
-        }
-      }
     }
 
     .nav_bars {
+      position: relative;
       width: 1.75rem;
-      height: 0.4375rem;
-      border-block: var(--border-width) solid currentcolor;
+      height: 0.5rem;
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: var(--border-width);
+        background-color: currentcolor;
+        transition:
+          translate var(--hover-duration) var(--hover-ease),
+          scale var(--hover-duration) var(--hover-ease);
+      }
+      &::after {
+        inset: auto 0 0;
+        transform-origin: left;
+      }
+      @media (hover: hover) {
+        .nav_menu:hover > &:not(.closing)::after {
+          scale: 0.6 1;
+        }
+      }
+      &.closing {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+      &.closing::before {
+        inset: 50% 0 auto;
+        rotate: 45deg;
+      }
+      &.closing::after {
+        inset: 50% 0 auto;
+        rotate: -45deg;
+        transform-origin: center;
+      }
+    }
+
+    .nav_links {
+      display: none;
+      @media (width >= 80rem) {
+        display: block;
+      }
+    }
+
+    .nav_list {
+      display: flex;
+      gap: clamp(1.25rem, 2.2vw, 2.5rem);
+      white-space: nowrap;
+    }
+
+    .nav_link {
+      position: relative;
+      display: grid;
+      align-items: center;
+      height: var(--nav-height);
+      color: inherit;
+      text-decoration: none;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: var(--focus-width);
+        background-color: var(--heading);
+        scale: 0 1;
+        transform-origin: left;
+        transition: scale 700ms var(--hover-ease);
+      }
+      &:hover::after,
+      &[aria-current]::after {
+        scale: 1 1;
+      }
     }
 
     .nav_action {
+      display: none;
       justify-self: end;
       white-space: nowrap;
-      display: none;
       @media (width >= 48rem) {
         display: block;
       }
@@ -275,70 +364,116 @@ const drawerNav: NavItem[] = [
       height: 100dvh;
       max-height: none;
       margin: 0;
-      padding: 0 var(--site-margin) var(--space-5);
+      padding: 0;
       border: 0;
-      overflow: auto;
-      overscroll-behavior: contain;
-      translate: -100% 0;
-      transition: translate 700ms var(--hover-ease);
+      overflow: hidden;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 800ms var(--curtain-ease);
       &[open] {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        @media (width >= 64rem) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
       &.shown {
-        translate: 0 0;
+        clip-path: inset(0);
+      }
+    }
+
+    .menu_side {
+      display: flex;
+      flex-direction: column;
+      padding: 0 var(--site-edge) var(--space-6);
+      overflow: auto;
+      overscroll-behavior: contain;
+      @media (width >= 64rem) {
+        padding-right: var(--space-7);
       }
     }
 
     .menu_top {
       display: flex;
       flex: none;
-      justify-content: space-between;
       align-items: center;
       height: var(--nav-height);
     }
 
     .menu_nav {
+      margin-block: auto;
       padding-block: var(--space-5);
     }
 
-    .menu_link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-block: var(--space-2);
+    .menu_item {
       border-bottom: var(--border-width) solid var(--border);
-      color: inherit;
-      text-decoration: none;
-      transition: padding var(--hover-duration) var(--hover-ease);
-      @media (hover: hover) {
-        &:hover {
-          padding-inline-start: var(--space-3);
-        }
+      &:first-child {
+        border-top: var(--border-width) solid var(--border);
       }
     }
 
-    .menu_arrow {
-      flex: none;
-      width: 1.6rem;
-      color: var(--accent);
+    .menu_link {
+      display: block;
+      padding-block: var(--space-3);
+      color: var(--heading);
+      text-decoration: none;
+      translate: 0 1.5rem;
+      opacity: 0;
+      transition:
+        opacity 900ms ease 250ms,
+        translate 1100ms var(--hover-ease) 250ms;
+      .shown & {
+        translate: 0 0;
+        opacity: 1;
+      }
     }
 
     .menu_more {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2) var(--space-5);
+      gap: var(--space-2) var(--space-6);
       margin-top: var(--space-5);
     }
 
+    .menu_small {
+      display: inline-block;
+      padding-block: var(--space-2);
+      color: inherit;
+      text-decoration: underline transparent;
+      text-underline-offset: 0.6em;
+      transition: text-decoration-color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-color: currentcolor;
+        }
+      }
+    }
+
     .menu_contact {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-      margin-top: auto;
+      display: grid;
+      gap: var(--space-3) var(--space-5);
       color: var(--text-2);
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       & a {
         color: inherit;
+      }
+    }
+
+    .menu_photos {
+      position: relative;
+      display: none;
+      @media (width >= 64rem) {
+        display: block;
+      }
+    }
+
+    .menu_photo {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 900ms ease;
+      &.current {
+        opacity: 1;
       }
     }
 
