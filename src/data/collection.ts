@@ -42,9 +42,10 @@ export const COLLECTION: CollectionLine[] = [
       "NtuVela Wild · Safaris, game reserves and nature retreats in South Africa",
     description:
       "Safaris, game reserves and nature retreats in South Africa, planned around you by NtuVela. Out at first light with a ranger who reads tracks in the sand, and back on the deck when the day gets hot.",
-    tagline: "Safaris, game reserves and nature retreats.",
+    tagline:
+      "Safaris, game reserves and nature retreats, from the first drive at dawn to the stars over the bushveld.",
     cardText:
-      "Safaris, game reserves and nature retreats. You're out at first light with a ranger who reads tracks in the sand, and back on the deck when the day gets hot. Go by open vehicle or walk with a qualified guide, and take the children to a malaria-free reserve.",
+      "Safaris, game reserves and nature retreats. First light, and a ranger reading tracks in the sand. By mid-morning you're back on a shaded deck while the bush goes quiet in the heat. Go by open vehicle or on foot with a qualified guide, or choose a malaria-free reserve when the children come too.",
     formText: "Safaris, game reserves and nature retreats",
     photo: "game-drive",
     photoAlt: "A guide driving an open vehicle along a bush track",
@@ -131,9 +132,10 @@ export const COLLECTION: CollectionLine[] = [
       "NtuVela Roots · Heritage, township, rural and cultural journeys in South Africa",
     description:
       "Heritage, township, rural and cultural journeys in South Africa, planned around you by NtuVela. Walk Vilakazi Street in Soweto, share a meal in a family home in the Eastern Cape and hear the history from people who lived it.",
-    tagline: "Heritage, township, rural and cultural journeys.",
+    tagline:
+      "Heritage, township, rural and cultural journeys, told by the people who live them.",
     cardText:
-      "Heritage, township, rural and cultural journeys. Walk Vilakazi Street in Soweto, share a meal in a family home in the Eastern Cape, and hear the history from people who lived it. It's for anyone who wants to understand the country, not only see it.",
+      "Heritage, township, rural and cultural journeys. Walk Vilakazi Street in Soweto with a local guide, sit down to a meal in a family home in the Eastern Cape, and hear the country's story from the people who lived it. For anyone who wants to understand South Africa, not only see it.",
     formText: "Heritage, township, rural and cultural journeys",
     photo: "rural-hills",
     photoAlt: "Homesteads on green hills in the rural Eastern Cape, from above",
@@ -219,9 +221,10 @@ export const COLLECTION: CollectionLine[] = [
       "NtuVela Taste · Culinary journeys, wine and private dining in South Africa",
     description:
       "Culinary journeys, wine and private dining in South Africa, planned around you by NtuVela. Cellar doors in Franschhoek and Stellenbosch, a tasting before lunch and a long table under old oaks.",
-    tagline: "Culinary journeys, wine and private dining.",
+    tagline:
+      "Culinary journeys, wine and private dining, at long tables in the Cape and beyond.",
     cardText:
-      "Culinary journeys, wine and private dining. Cellar doors in Franschhoek and Stellenbosch, a tasting before lunch and a long table under old oaks. Dietary needs are planned in from the start, so everyone at the table can enjoy it.",
+      "Culinary journeys, wine and private dining. Cellar doors in Franschhoek and Stellenbosch, a tasting before lunch, then a long table under old oaks while the afternoon slips by. Dietary needs are planned in from the start, so everyone at the table is looked after.",
     formText: "Culinary journeys, wine and private dining",
     photo: "wine-tasting",
     photoAlt: "Wine being poured at a long wooden tasting table",
@@ -307,9 +310,10 @@ export const COLLECTION: CollectionLine[] = [
       "NtuVela Luxe · Luxury stays and exclusive experiences in South Africa",
     description:
       "Luxury stays and exclusive experiences in South Africa, planned around you by NtuVela. A bath on the deck with the bushveld below, a villa above the Atlantic and service that notices what you need.",
-    tagline: "Luxury stays and exclusive experiences.",
+    tagline:
+      "Luxury stays and exclusive experiences, with quiet care in every detail.",
     cardText:
-      "Luxury stays and exclusive experiences. A bath on the deck with the bushveld below, a villa above the Atlantic, and service that notices what you need before you ask. Private guides and drivers look after you throughout.",
+      "Luxury stays and exclusive experiences. A bath on the deck with the bushveld below, or a villa above the Atlantic as the sun goes down. Private guides and drivers look after you throughout, and the service notices what you need before you ask.",
     formText: "Luxury stays and exclusive experiences",
     photo: "lodge-suite",
     photoAlt: "A thatched lodge suite with a four-poster bed and a chandelier",
@@ -395,9 +399,10 @@ export const COLLECTION: CollectionLine[] = [
       "NtuVela Global · Educational travel and student mobility in South Africa",
     description:
       "Educational travel and student mobility in South Africa, planned around you by NtuVela. For international students, academics and institutions: accommodation, airport transfers, orientation and cultural tours.",
-    tagline: "Educational travel and student mobility.",
+    tagline:
+      "Educational travel and student mobility, with someone on the ground from the day you land.",
     cardText:
-      "Educational travel and student mobility, for international students, academics and institutions. We help with accommodation, airport transfers, orientation and cultural tours, and prepare quotes and invoices your institution or funder can use.",
+      "Educational travel and student mobility. Arriving to study or teach is easier with someone on the ground. For international students, academics and institutions we arrange accommodation, airport transfers, orientation and cultural tours, with quotes and invoices your institution or funder can use.",
     formText: "Educational travel and student mobility",
     photo: "flower-field-trip",
     photoAlt:
@@ -484,9 +489,10 @@ export const COLLECTION: CollectionLine[] = [
     title: "NtuVela Retreat · Wellness, romance and rest in South Africa",
     description:
       "Wellness, romance and rest in South Africa, planned around you by NtuVela. Spa days in the Winelands, a honeymoon on the Garden Route, or a week in the Drakensberg with nothing planned.",
-    tagline: "Wellness, romance and rest.",
+    tagline:
+      "Wellness, romance and rest, with time to slow down and nothing to manage.",
     cardText:
-      "Wellness, romance and rest. Spa days in the Winelands, a honeymoon on the Garden Route, or a week in the Drakensberg with nothing planned. You move less and stay longer, so there's time to slow down.",
+      "Wellness, romance and rest. Spa days in the Winelands, a honeymoon on the Garden Route, or a week in the Drakensberg with nothing planned but the next walk. You move less and stay longer, so there's time to breathe.",
     formText: "Wellness, romance and rest",
     photo: "blyde-canyon",
     photoAlt: "The Blyde River Canyon in soft morning light",

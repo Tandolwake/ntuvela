@@ -10,12 +10,12 @@ export const HOSTED: { photo: Photo; title: string; text: string }[] = [
   {
     photo: "family-beach",
     title: "The African diaspora",
-    text: "Your story began on this continent, and you want to come back to it, not just visit it.",
+    text: "Your story began on this continent. You want to come back to its heritage, its languages and its tables, not just visit.",
   },
   {
     photo: "table-cheers",
     title: "Couples and families",
-    text: "There's a honeymoon, a milestone birthday or a family reunion to plan, and it has to be right.",
+    text: "There's a honeymoon, a milestone birthday or a family reunion to plan, and every moment of it has to feel right.",
   },
   {
     photo: "friends-lions-head",

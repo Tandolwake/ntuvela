@@ -19,7 +19,7 @@ export const DESTINATIONS: Destination[] = [
     id: "cape-town",
     shortName: "Cape Town",
     name: "Cape Town and the Cape Peninsula",
-    text: "Table Mountain above the city, penguins on Boulders Beach, and the drive to Cape Point.",
+    text: "Table Mountain above the city, penguins on Boulders Beach, and the long coastal drive to Cape Point with the Atlantic beside you.",
     whenToGo:
       "Year-round. Summer (November to March) is warm and dry; winter (June to August) is green, quieter and wetter.",
     addLabel: "Add Cape Town to my journey",
