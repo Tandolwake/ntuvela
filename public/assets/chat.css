@@ -67,10 +67,12 @@
   .nvch{right:0;bottom:0;width:100%;height:min(88dvh,40rem);padding-bottom:env(safe-area-inset-bottom)}
   .nvch-launch .nvch-bird{--d:4.1rem}
   .nvch-say{margin-bottom:2.1rem;padding:.55rem .9rem .6rem;font-size:1rem}
-  /* phones: only the bird stays; it speaks once, after the first scroll, so nothing under it is covered for long */
+}
+@media (max-width:1023px){
+  /* phones and tablets: only the bird stays; it speaks once, after the first scroll, so nothing under it is covered for long */
   .nvch-say{position:absolute;right:calc(100% + .9rem);bottom:0;opacity:0;animation:none}
   .nvch-spoke .nvch-say{animation:nvch-once 6s var(--ease) both}
-  .consent-open .nvch-launch{display:none} /* the cookie bar fills the bottom of a phone */
+  .consent-open .nvch-launch{display:none} /* the cookie bar would push it up over the page's text */
 }
 @media (prefers-reduced-motion:reduce){.nvch,.nvch-say,.nvch-wait i{animation:none}.nvch-bird img,.nvch-chips button{transition:none}}
 @media print{.nvch,.nvch-launch{display:none!important}}

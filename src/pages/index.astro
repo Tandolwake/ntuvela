@@ -17,12 +17,17 @@ import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { HALF, photo } from "@/utils/photo.ts";
+
+// Keeps the mountain top 14% down the screen on wide screens, so the words sit
+// over the water. The photo is 80.5% as tall as it is wide, and the mountain
+// starts a third of the way down.
+const HERO_POSITION = "50% min(0px, max(100svh - 80.5vw, 14svh - 26.5vw))";
 ---
 
 <BaseLayout
   title="NtuVela Travel and Tours · Personalised travel in South Africa"
   description="Personalised travel in South Africa, designed around you. NtuVela plans bespoke safaris, food and wine, heritage, wellness and educational journeys, with personal care from your first message to your return home."
-  shareImage={photo("lodge-terrace")}
+  shareImage={photo("va-waterfront")}
   navOver
   calm
   opening
@@ -32,7 +37,8 @@ import { HALF, photo } from "@/utils/photo.ts";
     variant="home"
     heading={["Every journey", "begins with <em>you</em>"]}
     text="Personalised travel in South Africa, designed around who you are and how you like to travel."
-    image={photo("lodge-terrace")}
+    image={photo("va-waterfront")}
+    imagePosition={HERO_POSITION}
   >
     <Button href="/create-my-journey">Create My Journey</Button>
     <Button variant="link" href="#collection">
@@ -53,24 +59,27 @@ import { HALF, photo } from "@/utils/photo.ts";
         alt: "A smiling dancer in a beaded collar and headband, beside a drum",
       },
       {
-        image: photo("care-walkway"),
-        alt: "A traveller walking a wooden boardwalk above the sea",
+        image: photo("canyon-couple"),
+        alt: "A couple embracing on a rock above the Blyde River Canyon",
+        pegged: true,
       },
       {
-        image: photo("potjie-fire"),
-        alt: "A cast-iron pot cooking over an open fire",
+        image: photo("potjie-flames"),
+        alt: "Cast-iron pots cooking over tall flames",
+        pegged: true,
       },
       {
         image: photo("gorge-drive"),
         alt: "An open vehicle on a dirt road through a green gorge",
       },
       {
-        image: photo("dinner-lights"),
-        alt: "Friends sharing dinner outside under strings of lights",
+        image: photo("market-square"),
+        alt: "A busy open-air market square below Devil's Peak",
       },
       {
-        image: photo("rural-hills"),
-        alt: "Homesteads on green hills in the rural Eastern Cape",
+        image: photo("sea-view-pair"),
+        alt: "Two travellers sitting on a rock high above the sea",
+        pegged: true,
       },
     ]}
   />
@@ -126,7 +135,8 @@ import { HALF, photo } from "@/utils/photo.ts";
         slot="column2"
         variant="constrained"
         sizes={HALF}
-        src={photo("coast-sunrise")}
+        src={photo("mountain-view-seat")}
+        position="10% 50%"
       />
     </ContentWrapper>
   </Section>

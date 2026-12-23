@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Img from "@/components/media/Img.astro";
-import tape from "@/assets/img/tape.png";
+import Peg from "@/components/media/Peg.astro";
 import { mergeStyle } from "@/utils/style.ts";
 
 type Props = Omit<HTMLAttributes<"figure">, "title"> & {
@@ -23,8 +23,10 @@ type Props = Omit<HTMLAttributes<"figure">, "title"> & {
   ratio?: string;
   /** Lean, in degrees. The print straightens when pointed at. */
   tilt?: number;
-  /** Hold the print with a strip of tape. */
-  taped?: boolean;
+  /** Hold the print with a wooden peg. */
+  pegged?: boolean;
+  /** Where the peg sits along the top edge, such as `70%`. Move it off a face. */
+  pegAt?: string;
   /** Responsive `sizes` for the photo. */
   sizes?: string;
 };
@@ -39,7 +41,8 @@ const {
   place,
   ratio,
   tilt = 0,
-  taped = true,
+  pegged = true,
+  pegAt,
   sizes = "(width >= 64rem) 40vw, 90vw",
   class: className,
   style,
@@ -61,11 +64,7 @@ const looks = [
     style={mergeStyle(looks || undefined, style)}
     {...rest}
   >
-    {taped && (
-      <div class="print_tape">
-        <Img src={tape} width={192} variant="densities" transparent />
-      </div>
-    )}
+    <Peg render={pegged} tilt={tilt > 0 ? -4 : 3} at={pegAt} />
     <div class="print_photo">
       <Img
         src={image}
@@ -105,19 +104,6 @@ const looks = [
           scale: 1.015;
         }
       }
-    }
-
-    .print_tape {
-      position: absolute;
-      top: -1.4rem;
-      left: 50%;
-      z-index: 1;
-      width: 6rem;
-      height: 3rem;
-      translate: -50% 0;
-      rotate: -2.5deg;
-      opacity: 0.92;
-      pointer-events: none;
     }
 
     .print_photo {

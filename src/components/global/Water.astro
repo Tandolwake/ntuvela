@@ -63,6 +63,7 @@ const { render = true } = Astro.props;
     uniform sampler2D picture;
     uniform vec2 cell;
     uniform vec2 crop;
+    uniform vec2 focus;
     uniform float bend;
     in vec2 at;
     out vec4 color;
@@ -73,11 +74,18 @@ const { render = true } = Astro.props;
         texture(water, at + vec2(0.0, cell.y)).r -
           texture(water, at - vec2(0.0, cell.y)).r
       );
-      vec2 seen = (at - 0.5 - slope * bend) * crop + 0.5;
+      vec2 seen = (at - slope * bend) * crop + (1.0 - crop) * focus;
       vec3 light = texture(picture, vec2(seen.x, 1.0 - seen.y)).rgb;
       float shine = clamp(dot(slope, vec2(-0.7, 0.7)) * 5.0, -0.06, 0.1);
       color = vec4(light + shine, 1.0);
     }`;
+
+  /** Turns one side of `object-position` into a share of the hidden part. */
+  const share = (position: string, size: number, crop: number) => {
+    const value = parseFloat(position);
+    if (position.endsWith("%")) return value / 100;
+    return crop < 1 ? value / (size - size / crop) : 0.5;
+  };
 
   class Water {
     photo?: HTMLImageElement;
@@ -272,11 +280,15 @@ const { render = true } = Astro.props;
         gl.uniform2f(set("cell"), 1 / this.wide, 1 / this.tall);
         /* The same small bend, in pixels, however large the photo. */
         gl.uniform1f(set("bend"), Math.min(0.7, 1200 / photo.offsetWidth));
-        gl.uniform2f(
-          set("crop"),
-          Math.min(1, box / own),
-          Math.min(1, own / box),
-        );
+        const cropX = Math.min(1, box / own);
+        const cropY = Math.min(1, own / box);
+        gl.uniform2f(set("crop"), cropX, cropY);
+        /* The same part of the photo that the page shows. */
+        const [x = "50%", y = "50%"] =
+          getComputedStyle(photo).objectPosition.split(" ");
+        const focusX = share(x, photo.offsetWidth, cropX);
+        const focusY = share(y, photo.offsetHeight, cropY);
+        gl.uniform2f(set("focus"), focusX, 1 - focusY);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       if (now - this.touched > SETTLED) {
