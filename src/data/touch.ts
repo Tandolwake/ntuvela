@@ -17,8 +17,8 @@ export const TOUCH_STEPS: (TouchPrint & { when: string })[] = [
     text: "A conversation by call or message about you: what you love, how you travel, why now.",
   },
   {
-    photo: "africa-map",
-    alt: "A mosaic map of Africa set into a paved square, seen from above",
+    photo: "table-mountain-frame",
+    alt: "Table Mountain seen through a giant yellow picture frame at the V&A Waterfront",
     title: "Imagine your journey",
     when: "Within a few days",
     text: 'A written proposal: where to go, where to stay, what to do. Change anything. <span class="review-note">[confirm proposal turnaround]</span>',

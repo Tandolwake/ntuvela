@@ -8,7 +8,7 @@ export const HOSTED: { photo: Photo; title: string; text: string }[] = [
     text: "You've wanted to see Africa for years, and you'd like it done beautifully, without managing it yourself.",
   },
   {
-    photo: "friends-toast",
+    photo: "family-beach",
     title: "The African diaspora",
     text: "Your story began on this continent, and you want to come back to it, not just visit it.",
   },
@@ -28,7 +28,7 @@ export const HOSTED: { photo: Photo; title: string; text: string }[] = [
     text: "You're responsible for a whole group, and for every person in it getting home.",
   },
   {
-    photo: "va-waterfront",
+    photo: "executive-arrival",
     title: "Corporate and executive travellers",
     text: "Your time is short and your standards are high. You need discretion, and things that simply work.",
   },

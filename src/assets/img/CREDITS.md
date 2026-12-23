@@ -225,3 +225,23 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 | city-lookout.jpg       | pexels-taryn-elliott-3889687.jpg (Pexels)               | Our Story: Individuality                       |
 | beach-goodbye.jpg      | ethan-smith-VwrY7SEB5k4-unsplash.jpg (Unsplash)         | Touch page: Beyond the journey                 |
 | sea-view-pair.jpg      | jean-van-wyk-gxpWKKZwJa0-unsplash.jpg (Unsplash)        | Homepage story photos                          |
+
+## Found on Unsplash and Pexels at Kwetu's request, 23 Dec 2026
+
+- family-beach.jpg: https://unsplash.com/photos/rDBYkACZKMg (homepage: The African diaspora)
+- executive-arrival.jpg: https://www.pexels.com/photo/4173219/ (homepage: Corporate and executive travellers)
+- wine-tasting.jpg: https://unsplash.com/photos/z38uTGNpNnA (NtuVela Taste main photo)
+- graduation-laughter.jpg: https://unsplash.com/photos/BZbPR9JbalA (NtuVela Global wall)
+- conference-audience.jpg: https://www.pexels.com/photo/16856130/ (NtuVela Global wall)
+- campus-walk.jpg: https://www.pexels.com/photo/7683890/ (NtuVela Global wall)
+- spa-stones.jpg: https://unsplash.com/photos/SMwCQZWayj0 (NtuVela Retreat wall)
+
+## More of Kwetu's 23 Dec photos
+
+- mountain-balance.jpg: bruna-afonso-dYvKM4H7wS8-unsplash.jpg (NtuVela Retreat wall)
+- fynbos-hike.jpg: pexels-bohlemedia-930685.jpg (NtuVela Retreat wall)
+- sunset-lawn.jpg: marius-kriz-rYylyIkPPDo-unsplash.jpg (NtuVela Retreat wall)
+- city-friends.jpg: pexels-ndumiso-zimu-282936158-37741636.jpg (NtuVela Global wall)
+- market-square.jpg: sebastian-canaves-FnrFx_UMebQ-unsplash.jpg (NtuVela Global wall, homepage story)
+- mountain-gaze.jpg: johnny-africa-vPiaERKGmok-unsplash.jpg (Destinations closing photo)
+- table-mountain-frame.jpg: adedayo-adekunle-8s7mp0yvwyA-unsplash.jpg (Touch page: Imagine your journey)
