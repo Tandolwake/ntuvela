@@ -267,3 +267,42 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 - langebaan-bay.jpg: pexels-mimi-3458731-29207148.jpg
 - veld-track.jpg: pexels-magda-ehlers-pexels-5349611.jpg
 - golf-mountains.jpg: pexels-sutha-naidu-857481187-32215865.jpg
+
+## Calmer, warmer photos for the premium look, 23 Dec 2026
+
+Found on Pexels and Unsplash. All have the same gentle colour treatment: greens and blues
+calmed down, slightly warmer. The photos that stayed on the site had it too, over the
+same file names; the untouched versions are in git history before this change.
+Where a photo's page doesn't say where it was taken, its caption names no place.
+
+- grass-portrait.jpg: https://www.pexels.com/photo/28512794/ ("Yiza, sikubonise")
+- golden-slopes.jpg: https://www.pexels.com/photo/39729313/ ("Yiza, sikubonise")
+- canyon-figure.jpg: https://www.pexels.com/photo/4858581/ ("Yiza, sikubonise")
+- linen-table.jpg: https://www.pexels.com/photo/6073809/ ("Yiza, sikubonise")
+- first-conversation.jpg: https://www.pexels.com/photo/8124245/ (The NtuVela Touch: Discover you)
+- linen-lounge.jpg: https://www.pexels.com/photo/27059629/ (The NtuVela Touch: Curate every detail)
+- dusk-drive.jpg: https://www.pexels.com/photo/16448674/ (NtuVela Wild main photo)
+- dawn-drive.jpg: https://www.pexels.com/photo/35471603/ (NtuVela Wild wall)
+- student-library.jpg: https://www.pexels.com/photo/8199678/ (NtuVela Global main photo)
+- students-lawn.jpg: https://www.pexels.com/photo/6146971/ (homepage: International students)
+- library-table.jpg: https://www.pexels.com/photo/6281023/ (homepage: Universities)
+- leafy-table.jpg: https://www.pexels.com/photo/3873818/ (NtuVela Taste closing photo)
+- courtyard-table.jpg: https://www.pexels.com/photo/5283432/ (NtuVela Taste wall)
+- warm-plating.jpg: https://www.pexels.com/photo/28736731/ (NtuVela Taste wall)
+- stone-table.jpg: https://www.pexels.com/photo/27389956/ (NtuVela Taste wall)
+- thatched-lodge.jpg: https://www.pexels.com/photo/6532190/ (NtuVela Luxe wall)
+- misty-coast.jpg: https://www.pexels.com/photo/7046770/ (Our Story closing photo)
+- bay-walker.jpg: https://www.pexels.com/photo/38774102/ (Touch page closing photo)
+- family-dinner.jpg: https://www.pexels.com/photo/4262181/ (Our Story: Humanity)
+- shared-wine.jpg: https://www.pexels.com/photo/4262176/ (Our Story: Why we exist)
+- rocks-walker.jpg: https://www.pexels.com/photo/7866275/ (Our Story: Individuality)
+- fire-patio.jpg: https://www.pexels.com/photo/9564120/ (Our Story: Excellence)
+- quiet-beach.jpg: https://www.pexels.com/photo/13874114/ (Our Story: Integrity)
+- iron-pots.jpg: https://www.pexels.com/photo/14929469/ (Our Story: Authenticity)
+- open-road.jpg: https://unsplash.com/photos/zGYdz03ZBbo (The NtuVela Touch: Imagine your journey)
+- stone-veranda.jpg: https://unsplash.com/photos/hz29iRG_d5s (The NtuVela Touch: Welcome to Africa)
+- house-path.jpg: https://unsplash.com/photos/mTCPI9GPc4Q (spare)
+- mountain-pool.jpg: https://unsplash.com/photos/Jgqqn_QvNwg (NtuVela Luxe wall)
+- atlantic-gold.jpg: https://unsplash.com/photos/-7ZwuyDx2rI (NtuVela Luxe wall)
+- wild-coast-grass.jpg: https://unsplash.com/photos/lEOVk7fBccQ (NtuVela Roots closing photo)
+- cederberg-cave.jpg: https://unsplash.com/photos/stAQH7zDmug (Destinations: the Cederberg)

@@ -13,17 +13,17 @@ export const HOSTED: { photo: Photo; title: string; text: string }[] = [
     text: "Your story began on this continent. You want to come back to its heritage, its languages and its tables, not just visit.",
   },
   {
-    photo: "table-cheers",
+    photo: "canyon-couple",
     title: "Couples and families",
     text: "There's a honeymoon, a milestone birthday or a family reunion to plan, and every moment of it has to feel right.",
   },
   {
-    photo: "friends-lions-head",
+    photo: "students-lawn",
     title: "International students and academics",
     text: "You're coming to study or teach, and you'd like to feel at home quickly, with someone to call.",
   },
   {
-    photo: "student-group",
+    photo: "library-table",
     title: "Universities and institutions",
     text: "You're responsible for a whole group, and for every person in it getting home.",
   },

@@ -45,8 +45,9 @@ export const COLLECTION: CollectionLine[] = [
     cardText:
       "Safaris, game reserves and nature retreats. First light, and a ranger reading tracks in the sand. By mid-morning you're back on a shaded deck while the bush goes quiet in the heat. Go by open vehicle or on foot with a qualified guide, or choose a malaria-free reserve when the children come too.",
     formText: "Safaris, game reserves and nature retreats",
-    photo: "game-drive",
-    photoAlt: "A guide driving an open vehicle along a bush track",
+    photo: "dusk-drive",
+    photoAlt:
+      "An open safari vehicle in long grass at dusk, with green hills behind it",
     closingPhoto: "veld-track",
     guests:
       "First-time safari guests, families, photographers, and anyone who wants wildlife without the crowds.",
@@ -72,8 +73,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "Afternoon drive",
       },
       {
-        photo: "gorge-drive",
-        alt: "An open game vehicle on a track through a green gorge",
+        photo: "dawn-drive",
+        alt: "Open safari vehicles on a bush road as the sun breaks through the mist",
         title: "Out before the heat",
         text: "Early drives find the animals at their busiest. Coffee comes when your guide finds the right spot.",
         place: "First light",
@@ -136,7 +137,7 @@ export const COLLECTION: CollectionLine[] = [
     formText: "Heritage, township, rural and cultural journeys",
     photo: "rural-hills",
     photoAlt: "Homesteads on green hills in the rural Eastern Cape, from above",
-    closingPhoto: "beaded-dancer",
+    closingPhoto: "wild-coast-grass",
     guests:
       "The African diaspora, students, and curious travellers who want to understand the country, not only see it.",
     goodToKnow: [
@@ -146,13 +147,6 @@ export const COLLECTION: CollectionLine[] = [
       'Heritage journeys for the African diaspora, including family-history research <span class="review-note">[confirm]</span>',
     ],
     prints: [
-      {
-        photo: "soweto-signpost",
-        alt: "A signpost in Soweto pointing to Vilakazi Street and other landmarks",
-        title: "History, told by people who lived it",
-        text: "Walk Vilakazi Street, home at different times to Nelson Mandela and Desmond Tutu, with a guide who grew up here.",
-        place: "Soweto, Johannesburg",
-      },
       {
         photo: "bo-kaap",
         alt: "Brightly painted houses along a street in the Bo-Kaap",
@@ -180,13 +174,6 @@ export const COLLECTION: CollectionLine[] = [
         title: "Where Mandela spoke",
         text: "In February 1990, on the day of his release, Nelson Mandela addressed the crowd from this balcony.",
         place: "Grand Parade, Cape Town",
-      },
-      {
-        photo: "cape-flats",
-        alt: "Homes across the Cape Flats seen from a hillside",
-        title: "Neighbourhoods, not sights",
-        text: "Visits led by people who live here, with time to talk, eat and listen.",
-        place: "Cape Town townships",
       },
       {
         photo: "joburg-street",
@@ -225,7 +212,7 @@ export const COLLECTION: CollectionLine[] = [
     formText: "Culinary journeys, wine and private dining",
     photo: "wine-tasting",
     photoAlt: "Wine being poured at a long wooden tasting table",
-    closingPhoto: "lodge-terrace",
+    closingPhoto: "leafy-table",
     guests: "Food and wine lovers, couples and small groups of friends.",
     goodToKnow: [
       "Wine estates in Franschhoek, Stellenbosch and beyond, including sparkling wine houses",
@@ -242,8 +229,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "Franschhoek",
       },
       {
-        photo: "dessert-table",
-        alt: "A host serving from a table of desserts outdoors",
+        photo: "stone-table",
+        alt: "A long table laid for a private dinner in a stone-walled room",
         title: "A table set for you",
         text: "Private dinners in the vineyards or a cellar, for two or for twenty.",
         place: "Celebrations",
@@ -256,8 +243,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "The Winelands",
       },
       {
-        photo: "camp-breakfast",
-        alt: "A woman enjoying the smell of breakfast cooked outdoors",
+        photo: "courtyard-table",
+        alt: "A small table and chairs outside a white wall with green shutters",
         title: "Breakfast outside",
         text: "Eggs in the pan, coffee on the fire and nowhere to be until later.",
         place: "Slow mornings",
@@ -277,8 +264,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "Around the fire",
       },
       {
-        photo: "kitchen-together",
-        alt: "Three women cooking together at a home kitchen stove",
+        photo: "warm-plating",
+        alt: "Two cooks spooning food onto a plate in warm light",
         title: "Cook with local cooks",
         text: "Learn a family recipe at someone's stove, from Cape Malay curries to Xhosa umngqusho.",
         place: "In the kitchen",
@@ -359,8 +346,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "On the coast",
       },
       {
-        photo: "bantry-bay",
-        alt: "Villas and palms above the turquoise water of Bantry Bay",
+        photo: "atlantic-gold",
+        alt: "Golden light over the coast below the Twelve Apostles",
         title: "The coast road, your way",
         text: "A private driver who knows when to stop for the view.",
         place: "The Atlantic seaboard",
@@ -373,18 +360,18 @@ export const COLLECTION: CollectionLine[] = [
         place: "Umhlanga, Durban",
       },
       {
-        photo: "thatched-manor",
-        alt: "A thatched country house with green lawns and flowering shrubs",
-        title: "Thatch, lawns and quiet",
-        text: "Old country houses with deep verandas and gardens made for an afternoon with a book.",
-        place: "Country estates",
+        photo: "thatched-lodge",
+        alt: "A thatched lodge beside a wetland, with a timber-edged pool",
+        title: "Thatch, water and quiet",
+        text: "Lodges beside the water, with a long deck, a cool pool and an afternoon for your book.",
+        place: "Lodge stays",
       },
       {
-        photo: "golf-mountains",
-        alt: "Green lawns and trees with the Drakensberg behind them",
-        title: "Green lawns, blue mountains",
-        text: "Open lawns, tall trees and the Drakensberg behind them.",
-        place: "Cathkin Park, Drakensberg",
+        photo: "mountain-pool",
+        alt: "A long pool below a wall of mountains in evening light",
+        title: "Evening on the mountains",
+        text: "Stay in the water while the rock turns pink, then grey.",
+        place: "The Winelands",
       },
     ],
   },
@@ -400,9 +387,8 @@ export const COLLECTION: CollectionLine[] = [
     cardText:
       "Educational travel and student mobility. Arriving to study or teach is easier with someone on the ground. For international students, academics and institutions we arrange accommodation, airport transfers, orientation and cultural tours, with quotes and invoices your institution or funder can use.",
     formText: "Educational travel and student mobility",
-    photo: "flower-field-trip",
-    photoAlt:
-      "Three young women looking closely at wild flowers on a hillside above the sea",
+    photo: "student-library",
+    photoAlt: "A student reading beside the shelves of a sunny library",
     closingPhoto: "mountain-morning",
     guests:
       "Study-abroad students and their families, visiting academics, and universities and colleges.",
@@ -435,8 +421,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "Cape Town",
       },
       {
-        photo: "waterfront-selfie",
-        alt: "Two friends taking a selfie with Table Mountain behind them",
+        photo: "friends-lions-head",
+        alt: "Friends sitting together on a rock above Cape Town at dusk",
         title: "New friends, new city",
         text: "Small-group outings to markets, beaches and museums help students meet people quickly.",
         place: "Weekends",
@@ -470,8 +456,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "Union Buildings, Pretoria",
       },
       {
-        photo: "city-friends",
-        alt: "Two friends high above Cape Town at dusk",
+        photo: "city-devils-peak",
+        alt: "Cape Town city centre below Devil's Peak in evening light",
         title: "A city to learn in",
         text: "Museums, galleries and the Company's Garden are a short walk from many campuses and residences.",
         place: "Cape Town city centre",
@@ -491,7 +477,7 @@ export const COLLECTION: CollectionLine[] = [
     formText: "Wellness, romance and rest",
     photo: "blyde-canyon",
     photoAlt: "The Blyde River Canyon in soft morning light",
-    closingPhoto: "canyon-couple",
+    closingPhoto: "misty-deck",
     guests:
       "Couples, solo travellers who want to recharge, and anyone who has been busy for too long.",
     goodToKnow: [
