@@ -1,6 +1,5 @@
 ---
 import Heading from "@/components/typography/Heading.astro";
-import Peg from "@/components/media/Peg.astro";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -14,7 +13,6 @@ const { render = true, headingId } = Astro.props;
 
 {render && (
   <div class="host-letter_wrap theme-light">
-    <Peg />
     <Heading id={headingId} variant="h3">
       Andy and Libalele, <em>your hosts</em>
     </Heading>
