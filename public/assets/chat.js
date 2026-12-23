@@ -200,7 +200,7 @@
   panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggle(false); } });
 
   doc.body.append(launch, panel);
-  // on phones the bubble shows once, after the first real scroll (see chat.css)
+  // on phones and tablets the bubble shows once, after the first real scroll (see chat.css)
   const speak = () => { if (window.scrollY < window.innerHeight * .6) return; root.classList.add('nvch-spoke'); removeEventListener('scroll', speak); };
   if (!doc.querySelector('[data-recaptcha]')) addEventListener('scroll', speak, { passive: true }); // not over the forms
   // the form page shows Google's reCAPTCHA badge in the same corner
