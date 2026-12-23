@@ -165,8 +165,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "A family meal",
       },
       {
-        photo: "bo-kaap",
-        alt: "Brightly painted houses along a street in the Bo-Kaap",
+        photo: "bo-kaap-steps",
+        alt: "A woman between a pink and a yellow house in the Bo-Kaap",
         title: "A street in every colour",
         text: "Painted houses on the slopes of Signal Hill, in the old Cape Malay quarter of the city.",
         place: "Bo-Kaap, Cape Town",
@@ -274,8 +274,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "In the kitchen",
       },
       {
-        photo: "braai-grid",
-        alt: "Coiled sausage, chicken and pans on an outdoor grill",
+        photo: "fire-grid",
+        alt: "Meat cooking in an iron pan over an open wood fire",
         title: "Fire, meat and good company",
         text: "South Africa's favourite way to eat. Boerewors, chops, pap and a long afternoon.",
         place: "The braai",
@@ -301,8 +301,10 @@ export const COLLECTION: CollectionLine[] = [
     cardText:
       "Luxury stays and exclusive experiences. A bath on the deck with the bushveld below, or a villa above the Atlantic as the sun goes down. Private guides and drivers look after you throughout, and the service notices what you need before you ask.",
     formText: "Luxury stays and exclusive experiences",
-    photo: "lodge-suite",
-    photoAlt: "A thatched lodge suite with a four-poster bed and a chandelier",
+    photo: "hills-pool",
+    photoAlt:
+      "Loungers beside a still pool on a wooden deck, looking out over green hills",
+    photoPosition: "88% 50%",
     closingPhoto: "coast-sunrise",
     guests:
       "Discerning travellers, milestone celebrations, and corporate and executive guests.",
@@ -328,8 +330,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "Camps Bay, Cape Town",
       },
       {
-        photo: "grand-lounge",
-        alt: "A grand lounge with a crystal chandelier and a velvet sofa",
+        photo: "linen-bedroom",
+        alt: "A calm bedroom with linen bedding and a pale wooden bed",
         title: "Rooms that get the details right",
         text: "Good beds, quiet rooms and someone who remembers how you take your coffee.",
         place: "A city suite",
@@ -342,8 +344,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "Nottingham Road",
       },
       {
-        photo: "seaside-dusk",
-        alt: "White seaside houses and palms above the ocean at dusk",
+        photo: "canvas-suite",
+        alt: "A canvas suite open to a deck and the sea beyond",
         title: "The sea at your door",
         text: "Private stays where the ocean is the only neighbour.",
         place: "On the coast",
@@ -439,15 +441,15 @@ export const COLLECTION: CollectionLine[] = [
         place: "Study tours",
       },
       {
-        photo: "conference-audience",
-        alt: "A delegate applauding in a full conference room",
+        photo: "conference-delegate",
+        alt: "A delegate making notes as a conference room fills up",
         title: "Conferences and research stays",
         text: "Transfers, a good place to stay near the venue, and a few well-chosen evenings out.",
         place: "Academic visits",
       },
       {
-        photo: "graduation-laughter",
-        alt: "Three graduates in gowns laughing together",
+        photo: "graduate-lawn",
+        alt: "A smiling graduate in her gown on a sunny lawn",
         title: "Families fly in for the day",
         text: "When the degree is done, we can plan the family's trip around the ceremony.",
         place: "Graduation",
@@ -527,8 +529,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "Walks with a view",
       },
       {
-        photo: "spa-stones",
-        alt: "A hot stone massage beside white orchids",
+        photo: "spa-bowl",
+        alt: "Candles and petals floating in a wooden bowl",
         title: "An hour that's only yours",
         text: "Spa days in the Winelands, with nothing else to be on time for.",
         place: "Spa and wellness",

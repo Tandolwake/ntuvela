@@ -306,3 +306,19 @@ Where a photo's page doesn't say where it was taken, its caption names no place.
 - atlantic-gold.jpg: https://unsplash.com/photos/-7ZwuyDx2rI (NtuVela Luxe wall)
 - wild-coast-grass.jpg: https://unsplash.com/photos/lEOVk7fBccQ (NtuVela Roots closing photo)
 - cederberg-cave.jpg: https://unsplash.com/photos/stAQH7zDmug (Destinations: the Cederberg)
+
+## Second pass, 23 Dec 2026
+
+Same colour treatment. The full-width photos are now up to 2800px wide, made again from
+the originals.
+
+- hills-pool.jpg: https://www.pexels.com/photo/6532154/ (NtuVela Luxe main photo)
+- canvas-suite.jpg: https://www.pexels.com/photo/4825701/ (NtuVela Luxe wall)
+- linen-bedroom.jpg: https://www.pexels.com/photo/14063721/ (NtuVela Luxe wall)
+- veranda-mountains.jpg: https://www.pexels.com/photo/6130068/ (Touch page hero)
+- conference-delegate.jpg: https://www.pexels.com/photo/8761727/ (NtuVela Global wall)
+- graduate-lawn.jpg: https://www.pexels.com/photo/14723868/ (NtuVela Global wall)
+- spa-bowl.jpg: https://www.pexels.com/photo/7303285/ (NtuVela Retreat wall)
+- fire-grid.jpg: https://www.pexels.com/photo/28153016/ (NtuVela Taste wall)
+- bo-kaap-steps.jpg: https://www.pexels.com/photo/36492378/ (NtuVela Roots wall)
+- dawn-highlands.jpg: https://www.pexels.com/photo/38071581/ (spare full-width photo)
