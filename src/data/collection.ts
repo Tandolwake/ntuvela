@@ -6,8 +6,6 @@ export interface CollectionPrint {
   title: string;
   text: string;
   place: string;
-  /** Where the peg sits along the top edge, such as `70%`. Move it off a face. */
-  pegAt?: string;
 }
 
 export interface CollectionLine {
@@ -72,7 +70,6 @@ export const COLLECTION: CollectionLine[] = [
         title: "Plenty to watch",
         text: "Zebra and impala graze together for safety. Stay a while and you'll see who keeps watch.",
         place: "Afternoon drive",
-        pegAt: "70%",
       },
       {
         photo: "gorge-drive",
@@ -264,7 +261,6 @@ export const COLLECTION: CollectionLine[] = [
         title: "Breakfast outside",
         text: "Eggs in the pan, coffee on the fire and nowhere to be until later.",
         place: "Slow mornings",
-        pegAt: "76%",
       },
       {
         photo: "picnic-spread",
@@ -472,7 +468,6 @@ export const COLLECTION: CollectionLine[] = [
         title: "Where a president was sworn in",
         text: "Nelson Mandela was inaugurated here in 1994. Study tours to Pretoria often start at this statue.",
         place: "Union Buildings, Pretoria",
-        pegAt: "68%",
       },
       {
         photo: "city-friends",
