@@ -4,7 +4,6 @@ import type Section from "@/components/wrapper/Section.astro";
 import Button from "@/components/Button.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
-import Peg from "@/components/media/Peg.astro";
 import Img from "@/components/media/Img.astro";
 
 type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "id"> & {
@@ -17,7 +16,7 @@ type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "id"> & {
   /** Button destination. */
   buttonHref: string;
   /** Six photos. They pass the words in turn, left then right. */
-  photos: { image: ImageMetadata; alt: string; pegged?: boolean }[];
+  photos: { image: ImageMetadata; alt: string }[];
 };
 
 const {
@@ -58,9 +57,8 @@ const titleId = `${id}-title`;
         </Button>
       </div>
       <ul class="story-drift_photos">
-        {photos.map(({ image, alt, pegged = false }) => (
+        {photos.map(({ image, alt }) => (
           <li class="story-drift_item">
-            <Peg render={pegged} />
             <div class="story-drift_photo" data-motion="unveil">
               <div class="motion_photo">
                 <Img
