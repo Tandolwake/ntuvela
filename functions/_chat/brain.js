@@ -8,7 +8,7 @@ export const PICK_MIN = 0.55;
 export const FIT_MIN = 0.65;
 // Similar answers share the score between them, so the closest few (each at least TRY_MIN) are all
 // checked, and the one that fits best is used.
-export const TRY_MIN = 0.1;
+export const TRY_MIN = 0.15;
 export const TRY_MAX = 3;
 // Above these, the question goes to the team: RISKY_MAX for safety, health and legal questions
 // (unless the answer is marked "risk", which means it was written for them),
