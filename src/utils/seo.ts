@@ -41,7 +41,7 @@ const organization = {
   areaServed: { "@type": "Country", name: "South Africa" },
   knowsLanguage: ["en"],
   founder: [
-    { "@type": "Person", name: "Andy Mqoboli" },
+    { "@type": "Person", name: "Andiswa Mrasi", alternateName: "Andy" },
     { "@type": "Person", name: "Libalele Mqoboli" },
   ],
   contactPoint: {
