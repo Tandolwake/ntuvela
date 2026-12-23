@@ -49,7 +49,7 @@ Rules for building with Lumos are in `LUMOS.md`.
 
 ## Chat ("Ask me", the assistant is called Nosiba)
 
-- **Name and picture:** `NAME` at the top of `public/assets/chat.js`, the `greeting` in `functions/_chat/answers.json`, and `public/img/chat-bird.webp` (cut to fit its circle, so a new picture needs the same shape and size).
+- **Name and picture:** `NAME` at the top of `public/assets/chat.js`, the `greeting` in `functions/_chat/answers.json`, and `public/img/nosiba.webp` (cut to fit its circle, so a new picture needs the same shape and size).
 - **Answers:** `functions/_chat/answers.json`. Each entry has the `question`, what it `matches` (this helps the bot recognise it and is never shown) and the `answer`, shown word for word. Only add what the client has confirmed. An entry with `"partial": true` also offers the team.
 - **How it answers:** a Cloudflare Workers AI decision model (`clef-flash`) picks one entry or none. It can't write text of its own. A second check asks whether that answer really covers the question. If not, the chat goes to the team. How strict it is: `PICK_MIN` and `FIT_MIN` in `functions/_chat/brain.js`.
 - **Cost:** Workers AI has a free daily allowance. On the Workers Free plan it stops when used up, and the chat then offers email. On a paid plan it would be billed instead.
