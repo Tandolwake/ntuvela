@@ -23,6 +23,8 @@ export interface CollectionLine {
   /** The page's main photo. Every card that links to the page shows the same one. */
   photo: Photo;
   photoAlt: string;
+  /** Which part of the photo stays visible when it's cropped, mostly on phones. */
+  photoPosition?: string;
   closingPhoto: Photo;
   guests: string;
   /** Can hold inline markup. */
@@ -48,6 +50,7 @@ export const COLLECTION: CollectionLine[] = [
     photo: "dusk-drive",
     photoAlt:
       "An open safari vehicle in long grass at dusk, with green hills behind it",
+    photoPosition: "88% 50%",
     closingPhoto: "veld-track",
     guests:
       "First-time safari guests, families, photographers, and anyone who wants wildlife without the crowds.",
@@ -148,11 +151,11 @@ export const COLLECTION: CollectionLine[] = [
     ],
     prints: [
       {
-        photo: "bo-kaap",
-        alt: "Brightly painted houses along a street in the Bo-Kaap",
-        title: "A street in every colour",
-        text: "Painted houses on the slopes of Signal Hill, in the old Cape Malay quarter of the city.",
-        place: "Bo-Kaap, Cape Town",
+        photo: "wild-coast-aerial",
+        alt: "Green hills meeting the sea on the Wild Coast",
+        title: "Walking between villages",
+        text: "Footpaths link villages above the sea, the way people have walked them for generations.",
+        place: "The Wild Coast",
       },
       {
         photo: "potjie-pots",
@@ -162,11 +165,11 @@ export const COLLECTION: CollectionLine[] = [
         place: "A family meal",
       },
       {
-        photo: "wild-coast-aerial",
-        alt: "Green hills meeting the sea on the Wild Coast",
-        title: "Walking between villages",
-        text: "Footpaths link villages above the sea, the way people have walked them for generations.",
-        place: "The Wild Coast",
+        photo: "bo-kaap",
+        alt: "Brightly painted houses along a street in the Bo-Kaap",
+        title: "A street in every colour",
+        text: "Painted houses on the slopes of Signal Hill, in the old Cape Malay quarter of the city.",
+        place: "Bo-Kaap, Cape Town",
       },
       {
         photo: "city-hall",
@@ -363,14 +366,14 @@ export const COLLECTION: CollectionLine[] = [
         photo: "thatched-lodge",
         alt: "A thatched lodge beside a wetland, with a timber-edged pool",
         title: "Thatch, water and quiet",
-        text: "Lodges beside the water, with a long deck, a cool pool and an afternoon for your book.",
+        text: "A thatched lodge beside the water, a long deck in the shade, and a whole afternoon for your book.",
         place: "Lodge stays",
       },
       {
         photo: "mountain-pool",
         alt: "A long pool below a wall of mountains in evening light",
         title: "Evening on the mountains",
-        text: "Stay in the water while the rock turns pink, then grey.",
+        text: "Stay in the water while the rock turns pink, then grey, and the first stars come out.",
         place: "The Winelands",
       },
     ],
@@ -389,6 +392,7 @@ export const COLLECTION: CollectionLine[] = [
     formText: "Educational travel and student mobility",
     photo: "student-library",
     photoAlt: "A student reading beside the shelves of a sunny library",
+    photoPosition: "88% 50%",
     closingPhoto: "mountain-morning",
     guests:
       "Study-abroad students and their families, visiting academics, and universities and colleges.",

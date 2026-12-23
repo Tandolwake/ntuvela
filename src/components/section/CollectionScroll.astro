@@ -38,6 +38,7 @@ const titleId = `${id}-title`;
                 <div class="collection-scroll_zoom">
                   <Img
                     src={photo(line.photo)}
+                    position={line.photoPosition}
                     variant="constrained"
                     sizes="100vw"
                     loading={i === 0 ? "eager" : "lazy"}
