@@ -19,8 +19,12 @@ const pageExists = href => { const slug = href.replace('.html', '');
 let ip = 0;
 const post = (fn, body, env = {}, origin = ORIGIN) => fn.onRequestPost({ env, request: new Request(ORIGIN + '/api/x', {
   method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': String(ip++) }, body: typeof body === 'string' ? body : JSON.stringify(body) }) });
+// `choice` is one id, or { id: probability } for several. `fits` is one score, or a list in order of probability.
 const model = (choice, p, fits, seen = [], risky = 0, missing = 0) => ({ AI: { run: async (id, req) => { seen.push([id, req]);
-  return { answers: req.questions.topic ? { topic: { choice, probabilities: { [choice]: p } }, risky: { noul: risky } } : { fits: { noul: fits }, missing: { noul: missing } } }; } } });
+  const probabilities = typeof choice === 'string' ? { [choice]: p } : choice;
+  const top = Object.keys(probabilities).sort((a, b) => probabilities[b] - probabilities[a])[0];
+  return { answers: req.questions.topic ? { topic: { choice: top, probabilities }, risky: { noul: risky } }
+    : Object.fromEntries(Object.keys(req.questions).map(k => [k, { noul: k.startsWith('missing') ? missing : [fits].flat()[k.slice(4)] ?? 0 }])) }; } } });
 const ask = async (q, env) => (await post(chat, { message: q }, env)).json();
 
 test('answers file is sound', () => {
@@ -41,11 +45,25 @@ test('a sure match returns the approved words exactly', async () => {
   assert.equal(r.text, DATA.answers.find(a => a.id === 'safari').answer);
 });
 test('unsure, unfitting, unknown and invented choices go to the team', async () => {
-  for (const env of [model('safari', .3, .9), model('safari', .9, .2), model('none', .9, .9), model('made-up', .9, .9),
+  for (const env of [model('safari', .05, .9), model('safari', .9, .2), model('none', .9, .9), model('made-up', .9, .9),
     model('safari', .9, .9, [], .9), model('price', .9, .9, [], .9), model('safari', .9, .9, [], 0, .9)]) {
-    const r = await ask('is a safari safe?', env);
+    const r = await ask('is that lodge safe for us?', env);
     assert.deepEqual([r.kind, r.reason], ['handover', 'unknown']);
   }
+});
+test('close matches are all checked and the best fit is used', async () => {
+  const split = { 'best-time-sa': .4, 'best-time-cape-town': .35, weather: .15 };
+  assert.equal((await ask('when should I come to the Cape?', model(split, 0, [.3, .95, .5]))).id, 'best-time-cape-town');
+  assert.equal((await ask('when should I come to the Cape?', model(split, 0, [.3, .4, .5]))).kind, 'handover');
+});
+test('safety, health and visa questions only get answers written for them', async () => {
+  assert.equal((await ask('is it dangerous there?', model('safety', .9, .9, [], .95))).id, 'safety');
+  const r = await ask('is Hole in the Wall safe?', model({ 'eastern-cape': .6, swimming: .3 }, 0, [.9, .9], [], .95));
+  assert.equal(r.id, 'swimming');
+});
+test('general travel facts carry a source, and visitors never see it', async () => {
+  for (const a of DATA.answers.filter(a => a.risk && !a.partial)) assert.ok(a.source, a.id);
+  assert.ok(!('source' in await ask('When is the best time to visit Cape Town?', {})));
 });
 test('model failure (free allowance used up) goes to the team', async () => {
   const r = await ask('anything', { AI: { run: async () => { throw new Error('3036'); } } });
