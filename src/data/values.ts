@@ -14,8 +14,8 @@ export const VALUES: {
     text: "The person before the booking.",
   },
   {
-    photo: "mountain-lake",
-    alt: "A still mountain lake reflecting the peaks at first light",
+    photo: "city-lookout",
+    alt: "A traveller sitting on a rock high above Sea Point",
     title: "Individuality",
     text: "Your pace, your reasons, your journey.",
   },

@@ -18,7 +18,7 @@ export const HOSTED: { photo: Photo; title: string; text: string }[] = [
     text: "There's a honeymoon, a milestone birthday or a family reunion to plan, and it has to be right.",
   },
   {
-    photo: "cape-town-aerial",
+    photo: "friends-lions-head",
     title: "International students and academics",
     text: "You're coming to study or teach, and you'd like to feel at home quickly, with someone to call.",
   },

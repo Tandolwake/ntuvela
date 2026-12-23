@@ -210,3 +210,18 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 ## Secretary bird cut-outs, 22 Dec 2026
 
 - chat-bird.webp and n/secretary-bird-cut.webp: cut from n/secretary-bird.jpg (Adobe Stock 1855193130, supplied by Kwetu). Not for use in the logo.
+
+## Photos matched to sections, 23 Dec 2026 (supplied by Kwetu)
+
+| File                   | Source file                                             | Used on                                        |
+| ---------------------- | ------------------------------------------------------- | ---------------------------------------------- |
+| flower-field-trip.jpg  | pexels-rdne-7348776.jpg (Pexels)                        | NtuVela Global main photo                      |
+| friends-lions-head.jpg | pexels-chad-witbooi-1263898-5098286.jpg (Pexels)        | Homepage: International students and academics |
+| waterfront-selfie.jpg  | pexels-macd-36972998.jpg (Pexels)                       | NtuVela Global wall                            |
+| mountain-view-seat.jpg | marina-zvada-lUPCv3ccYhg-unsplash.jpg (Unsplash)        | NtuVela Global wall                            |
+| mountain-morning.jpg   | joshua-earle-AZzfPBQA1Bk-unsplash.jpg (Unsplash)        | NtuVela Global closing photo                   |
+| canyon-couple.jpg      | pexels-taryn-elliott-4858577.jpg (Pexels)               | NtuVela Retreat closing photo                  |
+| canyon-traveller.jpg   | arthur-hickinbotham-ttxMOW4IqZk-unsplash.jpg (Unsplash) | Our Story: No two journeys alike               |
+| city-lookout.jpg       | pexels-taryn-elliott-3889687.jpg (Pexels)               | Our Story: Individuality                       |
+| beach-goodbye.jpg      | ethan-smith-VwrY7SEB5k4-unsplash.jpg (Unsplash)         | Touch page: Beyond the journey                 |
+| sea-view-pair.jpg      | jean-van-wyk-gxpWKKZwJa0-unsplash.jpg (Unsplash)        | Homepage story photos                          |

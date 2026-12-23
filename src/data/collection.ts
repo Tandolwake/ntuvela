@@ -118,9 +118,9 @@ export const COLLECTION: CollectionLine[] = [
     cardText:
       "Heritage, township, rural and cultural journeys. Walk Vilakazi Street in Soweto, share a meal in a family home in the Eastern Cape, and hear the history from people who lived it. It's for anyone who wants to understand the country, not only see it.",
     formText: "Heritage, township, rural and cultural journeys",
-    photo: "bo-kaap",
-    photoAlt: "Brightly painted houses along a street in the Bo-Kaap",
-    closingPhoto: "vineyard-peak",
+    photo: "rural-hills",
+    photoAlt: "Homesteads on green hills in the rural Eastern Cape, from above",
+    closingPhoto: "beaded-dancer",
     guests:
       "The African diaspora, students, and curious travellers who want to understand the country, not only see it.",
     goodToKnow: [
@@ -138,11 +138,11 @@ export const COLLECTION: CollectionLine[] = [
         place: "Soweto, Johannesburg",
       },
       {
-        photo: "rural-hills",
-        alt: "Homesteads on green hills in the rural Eastern Cape",
-        title: "Where many stories begin",
-        text: "Homesteads scattered over green hills, and the villages many families still call home.",
-        place: "Eastern Cape",
+        photo: "bo-kaap",
+        alt: "Brightly painted houses along a street in the Bo-Kaap",
+        title: "A street in every colour",
+        text: "Painted houses on the slopes of Signal Hill, in the old Cape Malay quarter of the city.",
+        place: "Bo-Kaap, Cape Town",
       },
       {
         photo: "potjie-pots",
@@ -208,7 +208,7 @@ export const COLLECTION: CollectionLine[] = [
     formText: "Culinary journeys, wine and private dining",
     photo: "long-lunch",
     photoAlt: "Friends and family laughing over a long lunch",
-    closingPhoto: "mountain-lake",
+    closingPhoto: "lodge-terrace",
     guests: "Food and wine lovers, couples and small groups of friends.",
     goodToKnow: [
       "Wine estates in Franschhoek, Stellenbosch and beyond, including sparkling wine houses",
@@ -381,10 +381,10 @@ export const COLLECTION: CollectionLine[] = [
     cardText:
       "Educational travel and student mobility, for international students, academics and institutions. We help with accommodation, airport transfers, orientation and cultural tours, and prepare quotes and invoices your institution or funder can use.",
     formText: "Educational travel and student mobility",
-    photo: "lions-head-clouds",
+    photo: "flower-field-trip",
     photoAlt:
-      "Lion's Head rising above the clouds, seen from the Table Mountain cableway",
-    closingPhoto: "kogelberg-coast",
+      "Three young women looking closely at wild flowers on a hillside above the sea",
+    closingPhoto: "mountain-morning",
     guests:
       "Study-abroad students and their families, visiting academics, and universities and colleges.",
     goodToKnow: [
@@ -395,15 +395,15 @@ export const COLLECTION: CollectionLine[] = [
     ],
     prints: [
       {
-        photo: "cape-town-aerial",
-        alt: "Cape Town between Table Mountain and the sea, seen from above",
+        photo: "mountain-view-seat",
+        alt: "A young woman sitting on a rock across from Table Mountain",
         title: "Study with the mountain in view",
         text: "Cape Town and the Western Cape draw students from all over the world.",
         place: "Cape Town",
       },
       {
-        photo: "africa-map",
-        alt: "A mosaic map of Africa set into a paved square, seen from above",
+        photo: "cape-town-airport",
+        alt: "Aircraft at Cape Town International Airport below the mountains",
         title: "Settled before lectures start",
         text: "We meet students at arrivals, take them to their accommodation and show them around.",
         place: "The first week",
@@ -416,8 +416,8 @@ export const COLLECTION: CollectionLine[] = [
         place: "Pretoria",
       },
       {
-        photo: "va-waterfront",
-        alt: "The V&A Waterfront below Table Mountain at sunset",
+        photo: "waterfront-selfie",
+        alt: "Two friends taking a selfie with Table Mountain behind them",
         title: "New friends, new city",
         text: "Small-group outings to markets, beaches and museums help students meet people quickly.",
         place: "Weekends",
@@ -471,7 +471,7 @@ export const COLLECTION: CollectionLine[] = [
     formText: "Wellness, romance and rest",
     photo: "blyde-canyon",
     photoAlt: "The Blyde River Canyon in soft morning light",
-    closingPhoto: "winelands-valley",
+    closingPhoto: "canyon-couple",
     guests:
       "Couples, solo travellers who want to recharge, and anyone who has been busy for too long.",
     goodToKnow: [

@@ -24,8 +24,8 @@ export const TOUCH_STEPS: (TouchPrint & { when: string })[] = [
     text: 'A written proposal: where to go, where to stay, what to do. Change anything. <span class="review-note">[confirm proposal turnaround]</span>',
   },
   {
-    photo: "hout-bay-coast",
-    alt: "Green mountain slopes falling into the sea near Hout Bay",
+    photo: "grand-lounge",
+    alt: "A grand lounge with a crystal chandelier and a velvet sofa",
     title: "Curate every detail",
     when: "Before you fly",
     text: "Flights, stays, tables and guides, arranged and double-checked.",
@@ -45,8 +45,8 @@ export const TOUCH_STEPS: (TouchPrint & { when: string })[] = [
     text: 'One person to message, and help <span class="review-mark">at any hour</span>.',
   },
   {
-    photo: "camps-bay-dusk",
-    alt: "The Twelve Apostles above Camps Bay at dusk",
+    photo: "beach-goodbye",
+    alt: "A couple on the beach looking across the water to Table Mountain",
     title: "Beyond the journey",
     when: "After you're home",
     text: "We check you're home safely, and remember what you loved for next time.",
@@ -68,8 +68,8 @@ export const TOUCH_PREVIEW: TouchPrint[] = [
     text: "A written proposal, yours to change",
   },
   {
-    photo: "misty-deck",
-    alt: "A plunge pool on a deck with mist over the valley at dawn",
+    photo: "grand-lounge",
+    alt: "A grand lounge with a crystal chandelier and a velvet sofa",
     title: "Curate every detail",
     text: "Every booking checked",
   },
