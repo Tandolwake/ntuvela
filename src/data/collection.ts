@@ -240,7 +240,7 @@ export const COLLECTION: CollectionLine[] = [
       },
       {
         photo: "dessert-table",
-        alt: "A host in a pale suit serving from a dessert table outdoors",
+        alt: "A host serving from a table of desserts outdoors",
         title: "A table set for you",
         text: "Private dinners in the vineyards or a cellar, for two or for twenty.",
         place: "Celebrations",
