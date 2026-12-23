@@ -1,0 +1,41 @@
+---
+import Img from "@/components/media/Img.astro";
+import peg from "@/assets/img/peg.png";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Lean, in degrees. */
+  tilt?: number;
+}
+
+const { render = true, tilt = -3 } = Astro.props;
+---
+
+{render && (
+  <div class="peg_wrap" style={`--_lean: ${tilt}deg`} data-motion="rise">
+    <Img src={peg} width={64} variant="densities" transparent />
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    /* A wooden peg over the top edge of the parent, which needs a position. Its
+       jaws grip the print, and the longer end stands above it. */
+    .peg_wrap {
+      --_height: clamp(4.25rem, 3.8rem + 1.2vw, 5.5rem);
+      position: absolute;
+      top: calc(var(--_height) * -0.56);
+      left: calc(50% - var(--_height) * 0.15);
+      z-index: 1;
+      width: calc(var(--_height) * 0.294);
+      height: var(--_height);
+      rotate: var(--_lean);
+      filter: drop-shadow(
+        0.125rem 0.1875rem 0.1875rem
+          color-mix(in srgb, var(--shade) 35%, transparent)
+      );
+      pointer-events: none;
+    }
+  }
+</style>
