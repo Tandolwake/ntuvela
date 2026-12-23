@@ -23,7 +23,7 @@ export const HOSTED: { photo: Photo; title: string; text: string }[] = [
     text: "You're coming to study or teach, and you'd like to feel at home quickly, with someone to call.",
   },
   {
-    photo: "city-hall",
+    photo: "student-group",
     title: "Universities and institutions",
     text: "You're responsible for a whole group, and for every person in it getting home.",
   },

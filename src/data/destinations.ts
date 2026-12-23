@@ -78,8 +78,8 @@ export const DESTINATIONS: Destination[] = [
     whenToGo:
       "April to May and September to October are mild and clear for walking.",
     addLabel: "Add the Drakensberg to my journey",
-    photo: "sani-pass",
-    photoAlt: "A mountain road winding up through the Drakensberg",
+    photo: "drakensberg-valley",
+    photoAlt: "Green hills and a dam below the Drakensberg",
   },
   {
     id: "johannesburg",
@@ -132,9 +132,9 @@ export const DESTINATIONS: Destination[] = [
     text: "Warm Indian Ocean beaches, the Golden Mile and the city where the bunny chow was born, with Indian and Zulu cultures shaping its food and markets.",
     whenToGo: "Year-round: winters are warm and dry, summers hot and humid.",
     addLabel: "Add Durban to my journey",
-    photo: "durban",
-    photoAlt:
-      "Surfers off a Durban pier, with the Moses Mabhida Stadium arch behind",
+    photo: "umhlanga-lighthouse",
+    photoAlt: "The red and white lighthouse above the beach at Umhlanga",
+    photoPosition: "80% 50%",
   },
 ];
 

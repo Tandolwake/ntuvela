@@ -245,3 +245,25 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 - market-square.jpg: sebastian-canaves-FnrFx_UMebQ-unsplash.jpg (NtuVela Global wall, homepage story)
 - mountain-gaze.jpg: johnny-africa-vPiaERKGmok-unsplash.jpg (Destinations closing photo)
 - table-mountain-frame.jpg: adedayo-adekunle-8s7mp0yvwyA-unsplash.jpg (Touch page: Imagine your journey)
+
+## Kwetu's highlighted photos, 23 Dec 2026
+
+- elephant-drive.jpg: pexels-adrien-olichon-1257089-36702538.jpg
+- plett-zebras.jpg: pexels-bentodela-4180912.jpg
+- potjie-flames.jpg: pexels-kylaroserockola-954677.jpg
+- braai-grid.jpg: pexels-marceloverfe-16550034.jpg
+- camp-breakfast.jpg: pexels-uriel-mont-6271487.jpg
+- picnic-spread.jpg: pexels-anntarazevich-8479698.jpg
+- dessert-table.jpg: pexels-madknoxxdeluxe-34593744.jpg
+- student-group.jpg: pexels-bertellifotografia-3752600.jpg
+- station-friends.jpg: pexels-ketut-subiyanto-4902000.jpg
+- drakensberg-valley.jpg: pexels-alexander-f-ungerer-157458816-31246070.jpg
+- drakensberg-dawn.jpg: pexels-alexander-f-ungerer-157458816-31315432.jpg
+- umhlanga-lighthouse.jpg: pexels-magda-ehlers-pexels-11335747.jpg
+- umhlanga-beach.jpg: pexels-alessandra-collier-299517830-32383518.jpg
+- seaside-dusk.jpg: pexels-magda-ehlers-pexels-7419983.jpg
+- misty-garden.jpg: pexels-alessandra-collier-299517830-32607112.jpg
+- long-beach.jpg: joshua-kettle-_oUuDZdfPpc-unsplash.jpg
+- langebaan-bay.jpg: pexels-mimi-3458731-29207148.jpg
+- veld-track.jpg: pexels-magda-ehlers-pexels-5349611.jpg
+- golf-mountains.jpg: pexels-sutha-naidu-857481187-32215865.jpg
