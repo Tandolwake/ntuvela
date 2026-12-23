@@ -18,11 +18,14 @@ const { render = true, text } = Astro.props;
 <style is:global>
   @layer components {
     .when-to-go_wrap {
-      max-width: 30rem;
-      margin-block: var(--space-4) var(--space-5);
+      margin-block: var(--space-4) 0;
+      padding-top: var(--space-4);
+      border-top: var(--border-width) solid var(--border);
+      color: var(--text-2);
       & > b {
         display: block;
         margin-bottom: var(--space-1);
+        color: var(--text);
       }
     }
   }

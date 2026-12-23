@@ -1,0 +1,56 @@
+---
+import Card from "@/components/item/Card.astro";
+import WhenToGo from "@/components/content/WhenToGo.astro";
+import { DESTINATIONS } from "@/data/destinations.ts";
+import { photo } from "@/utils/photo.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, class: className } = Astro.props;
+---
+
+{render && (
+  <ul class:list={["place-cards_wrap", className]}>
+    {DESTINATIONS.map((place, i) => (
+      <li class="place-cards_item" id={place.id} data-motion="rise">
+        <Card
+          variant={i === 0 ? "wide" : "panel"}
+          image={photo(place.photo)}
+          imageAlt={place.photoAlt}
+          imagePosition={place.photoPosition}
+          heading={place.name}
+          headingTag="h2"
+          text={place.text}
+          buttonLabel={place.addLabel}
+          buttonHref={`/create-my-journey?place=${place.id}`}
+          sizes="(width >= 48rem) 48vw, 92vw"
+        >
+          <WhenToGo text={place.whenToGo} />
+        </Card>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style is:global>
+  @layer components {
+    .place-cards_wrap {
+      display: grid;
+      gap: var(--site-gutter);
+      width: 100%;
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* The first place opens the page at full width. */
+    .place-cards_item:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

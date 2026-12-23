@@ -48,15 +48,6 @@ const titleId = `${id}-title`;
               tabindex={i === 0 ? 0 : -1}
             >
               <span class="host-cards_label">{title}</span>
-              <!-- Two secretary bird footprints, walking toward the card. -->
-              <svg
-                class="host-cards_tracks"
-                viewBox="0 0 30 16"
-                aria-hidden="true"
-              >
-                <path d="M2 11h10M8 11l4.2-3.6M8 11l4.2 3.6" />
-                <path d="M17 5h10M23 5l4.2-3.6M23 5l4.2 3.6" />
-              </svg>
             </button>
           ))}
         </div>
@@ -158,7 +149,6 @@ const titleId = `${id}-title`;
 <style is:global>
   @layer components {
     .host-cards_wrap {
-      --_mat: clamp(0.625rem, 1vw, 1rem);
       display: block;
       padding: var(--section-space-medium) var(--site-margin);
       &.picking {
@@ -182,8 +172,8 @@ const titleId = `${id}-title`;
         min-height: calc(100svh - var(--space-7) - var(--space-5));
         @media (width >= 64rem) {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-          gap: clamp(3rem, 7vw, 7.5rem);
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: var(--site-gutter);
           min-height: min(
             100svh - 2 * min(var(--nav-height) + var(--space-1), 12svh),
             56rem
@@ -197,6 +187,10 @@ const titleId = `${id}-title`;
       flex-direction: column;
       justify-content: center;
       gap: var(--space-3);
+      @media (width >= 64rem) {
+        justify-content: space-between;
+        max-width: 36rem;
+      }
     }
 
     .host-cards_names {
@@ -235,7 +229,7 @@ const titleId = `${id}-title`;
         position: absolute;
         inset: auto 0 0;
         height: var(--border-width);
-        background-color: var(--accent);
+        background-color: var(--heading);
         scale: 0 1;
         transform-origin: left;
         transition: scale 900ms var(--hover-ease);
@@ -249,27 +243,6 @@ const titleId = `${id}-title`;
       }
     }
 
-    .host-cards_tracks {
-      flex: none;
-      width: 1.9em;
-      max-width: 3rem;
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      & > path {
-        opacity: 0;
-        transition: opacity 300ms ease;
-      }
-      [aria-selected="true"] > & > path {
-        opacity: 1;
-        transition-delay: 250ms;
-        &:last-child {
-          transition-delay: 480ms;
-        }
-      }
-    }
-
     .host-cards_stack {
       display: grid;
       gap: var(--space-5);
@@ -280,18 +253,15 @@ const titleId = `${id}-title`;
         flex: 1;
         grid-template-columns: minmax(0, 1fr);
         min-height: 18rem;
-        box-shadow: var(--shadow-print);
       }
     }
 
-    /* Each card is a print: a white border, the photo, and words below it. */
+    /* The photo, and its words on white below it. */
     .host-cards_card {
       display: flex;
       flex-direction: column;
       min-height: 0;
-      padding: var(--_mat);
-      background-color: var(--print);
-      color: var(--on-print);
+      background-color: var(--background);
       .picking & {
         grid-area: 1 / 1;
         visibility: hidden;
@@ -325,7 +295,7 @@ const titleId = `${id}-title`;
       display: flex;
       flex-direction: column;
       gap: var(--space-2);
-      padding: var(--space-4) var(--space-2) var(--space-3);
+      padding-block: var(--space-4);
       & > p {
         max-width: 36rem;
       }
@@ -339,10 +309,10 @@ const titleId = `${id}-title`;
           order: -1;
         }
         @media (width >= 64rem) {
-          min-height: calc(3lh + var(--space-4) + var(--space-2));
-          padding-block: var(--space-4) var(--space-2);
+          min-height: calc(3lh + var(--space-4) * 2);
+          padding-block: var(--space-4);
           & > p {
-            max-width: 26rem;
+            max-width: 32rem;
           }
         }
       }

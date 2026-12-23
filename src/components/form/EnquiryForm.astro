@@ -327,8 +327,15 @@ const thanks = await slotContent(Astro.slots, "thanks");
   @layer components {
     .enquiry-form_wrap {
       width: 100%;
-      max-width: 62rem;
-      margin-inline: auto;
+      &[data-enquiry="journey"] .enquiry-form_card {
+        gap: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+      }
+      &[data-enquiry="journey"] .enquiry-form_thanks {
+        gap: var(--space-3);
+      }
     }
 
     .enquiry-form_card {
@@ -337,15 +344,9 @@ const thanks = await slotContent(Astro.slots, "thanks");
       gap: var(--space-5);
       padding: clamp(1.25rem, 4vw, 3.5rem);
       background-color: var(--background-card);
-      border: var(--border-width) solid var(--border);
 
       &[hidden] {
         display: none;
-      }
-
-      & > fieldset + fieldset {
-        padding-top: var(--space-6);
-        border-top: var(--border-width) solid var(--border);
       }
     }
 
@@ -383,7 +384,6 @@ const thanks = await slotContent(Astro.slots, "thanks");
 
     .enquiry-form_thanks {
       gap: var(--space-3);
-      text-align: center;
       &:focus {
         outline: 0;
       }

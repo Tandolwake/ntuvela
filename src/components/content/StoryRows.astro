@@ -1,0 +1,82 @@
+---
+import Card from "@/components/item/Card.astro";
+import type { CollectionPrint } from "@/data/collection.ts";
+import { photo } from "@/utils/photo.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Photos and their words, in reading order. Designed for seven or nine. */
+  prints: CollectionPrint[];
+  /** Utility classes. */
+  class?: string;
+}
+
+const { render = true, prints, class: className } = Astro.props;
+
+const HALF = { variant: "panel", across: "half" } as const;
+const THIRD = { variant: "rise", across: "third" } as const;
+const FULL = { variant: "wide", across: "full" } as const;
+const THREE = [THIRD, THIRD, THIRD];
+const looks =
+  prints.length === 7
+    ? [FULL, ...THREE, ...THREE]
+    : [HALF, HALF, ...THREE, FULL, ...THREE];
+const SIZES = {
+  half: "(width >= 48rem) 46vw, 92vw",
+  third: "(width >= 48rem) 32vw, 92vw",
+  full: "(width >= 64rem) 48vw, 92vw",
+};
+---
+
+{render && prints.length > 0 && (
+  <ul class:list={["story-rows_wrap", className]}>
+    {prints.map((print, i) => {
+      const { variant, across } = looks[i % looks.length] ?? HALF;
+      return (
+        <li class:list={["story-rows_item", across]} data-motion="rise">
+          <Card
+            variant={variant}
+            image={photo(print.photo)}
+            imageAlt={print.alt}
+            heading={print.title}
+            text={print.text}
+            sizes={SIZES[across]}
+          >
+            <p class="story-rows_place text-style-small">{print.place}</p>
+          </Card>
+        </li>
+      );
+    })}
+  </ul>
+)}
+
+<style is:global>
+  @layer components {
+    .story-rows_wrap {
+      display: grid;
+      gap: var(--site-gutter);
+      width: 100%;
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    .story-rows_item {
+      @media (width >= 48rem) {
+        grid-column: span 3;
+        &.third {
+          grid-column: span 2;
+        }
+        &.full {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+
+    .story-rows_place {
+      margin-top: var(--space-4);
+      color: var(--heading);
+    }
+  }
+</style>

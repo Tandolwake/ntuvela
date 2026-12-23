@@ -17,7 +17,7 @@ export const CREATE: NavItem = {
 
 /** Header menu and footer. */
 export const MAIN_NAV: NavItem[] = [
-  { label: "The Collection", href: "/#collection" },
+  { label: "The Collection", href: "/collection" },
   { label: "Destinations", href: "/destinations" },
   { label: "The NtuVela Touch", href: "/the-ntuvela-touch" },
   { label: "Our Story", href: "/our-story" },

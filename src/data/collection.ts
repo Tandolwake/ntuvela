@@ -51,7 +51,7 @@ export const COLLECTION: CollectionLine[] = [
     photoAlt:
       "An open safari vehicle in long grass at dusk, with green hills behind it",
     photoPosition: "88% 50%",
-    closingPhoto: "veld-track",
+    closingPhoto: "gorge-drive",
     guests:
       "First-time safari guests, families, photographers, and anyone who wants wildlife without the crowds.",
     goodToKnow: [
@@ -483,7 +483,7 @@ export const COLLECTION: CollectionLine[] = [
     formText: "Wellness, romance and rest",
     photo: "blyde-canyon",
     photoAlt: "The Blyde River Canyon in soft morning light",
-    closingPhoto: "misty-deck",
+    closingPhoto: "mountain-lake",
     guests:
       "Couples, solo travellers who want to recharge, and anyone who has been busy for too long.",
     goodToKnow: [

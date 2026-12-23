@@ -12,7 +12,6 @@ export const IN_REVIEW = true;
 /** Routes kept out of search and the sitemap after launch. Surrounding slashes are ignored. */
 export const NOINDEX_ROUTES: string[] = [
   "/404",
-  "/collection",
   "/journeys",
   "/educational-travel",
 ];

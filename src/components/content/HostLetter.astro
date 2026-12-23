@@ -1,5 +1,6 @@
 ---
-import Heading from "@/components/typography/Heading.astro";
+import Img from "@/components/media/Img.astro";
+import { photo } from "@/utils/photo.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -9,58 +10,114 @@ interface Props {
 }
 
 const { render = true, headingId } = Astro.props;
+
+const hosts = [
+  { photo: "host-andy", name: "Andy", place: "Cape Town" },
+  { photo: "host-libalele", name: "Libalele", place: "Eastern Cape" },
+];
 ---
 
 {render && (
-  <div class="host-letter_wrap theme-light">
-    <Heading id={headingId} variant="h3">
-      Andy and Libalele, <em>your hosts</em>
-    </Heading>
-    <p class="review-note">
-      Draft in their voice: Andy and Libalele to rewrite in their own words.
-      Portraits are stock placeholders until theirs are taken.
-    </p>
-    <p>
-      Andy lives in Cape Town and Libalele in the Eastern Cape. We started
-      NtuVela for visitors who had seen the sights but never felt the place.
-    </p>
-    <p>
-      When you write, one of us replies, and stays with you until you're home.
-      With us you're never just another traveller. You're our guest, and this is
-      your journey.
-    </p>
-    <p class="host-letter_sign text-style-h5">
-      Andy &amp; Libalele
-      <small class="text-style-small">Founders, NtuVela</small>
-    </p>
+  <div class="host-letter_wrap">
+    {hosts.map(({ photo: portrait, name, place }) => (
+      <figure class="host-letter_host" data-motion="rise">
+        <div class="host-letter_photo">
+          <Img
+            src={photo(portrait)}
+            alt={`${name}, co-founder of NtuVela`}
+            variant="constrained"
+            sizes="(width >= 64rem) 28vw, 45vw"
+            fill
+          />
+        </div>
+        <figcaption class="host-letter_name">
+          <span class="text-style-h5">{name}</span>
+          <span class="text-style-small">{place}</span>
+        </figcaption>
+      </figure>
+    ))}
+    <div class="host-letter_text" data-motion="rise">
+      <h2 class="host-letter_heading text-style-h2" id={headingId}>
+        Andy and Libalele, <em>your hosts</em>
+      </h2>
+      <p class="review-note">
+        Draft in their voice: Andy and Libalele to rewrite in their own words.
+        Portraits are stock placeholders until theirs are taken.
+      </p>
+      <p>
+        Andy lives in Cape Town and Libalele in the Eastern Cape. We started
+        NtuVela for visitors who had seen the sights but never felt the place.
+      </p>
+      <p>
+        When you write, one of us replies, and stays with you until you're home.
+        With us you're never just another traveller. You're our guest, and this
+        is your journey.
+      </p>
+      <p class="host-letter_sign">
+        <span class="text-style-h5">Andy &amp; Libalele</span>
+        <span class="text-style-small">Founders, NtuVela</span>
+      </p>
+    </div>
   </div>
 )}
 
 <style is:global>
   @layer components {
     .host-letter_wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--site-gutter);
       width: 100%;
-      padding: clamp(2.25rem, 4vw, 3.5rem);
-      background-color: var(--background-card);
-      box-shadow: var(--shadow-print);
-      color: var(--text-2);
       @media (width >= 64rem) {
-        rotate: 0.6deg;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
       }
     }
 
-    .host-letter_sign {
-      margin-top: var(--space-2);
-      font-style: italic;
+    .host-letter_host {
+      @media (width >= 64rem) {
+        grid-column: span 3;
+      }
+    }
+
+    .host-letter_photo {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: clip;
+    }
+
+    .host-letter_name {
+      display: grid;
+      gap: var(--space-1);
+      padding-top: var(--space-4);
+      color: var(--text-2);
+      & > :first-child {
+        color: var(--heading);
+      }
+    }
+
+    .host-letter_text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      grid-column: 1 / -1;
+      color: var(--text-2);
+      @media (width >= 64rem) {
+        grid-column: 7 / -1;
+      }
+    }
+
+    .host-letter_heading {
       color: var(--heading);
-      & > small {
-        display: block;
-        font-style: normal;
-        color: var(--text-2);
+      text-box: trim-start cap alphabetic;
+    }
+
+    .host-letter_sign {
+      display: grid;
+      gap: var(--space-1);
+      padding-top: var(--space-5);
+      border-top: var(--border-width) solid var(--border);
+      & > :first-child {
+        color: var(--heading);
       }
     }
   }

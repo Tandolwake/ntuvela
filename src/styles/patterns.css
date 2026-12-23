@@ -12,11 +12,10 @@
   margin-top: 0;
 }
 
-/* Paper surface, for every section and for custom ones that do their own layout */
+/* The surface of every section, and of custom ones that do their own layout */
 .section,
 .surface {
-  background: var(--background-texture) 0 0 / 64rem repeat var(--background);
-  background-blend-mode: multiply;
+  background-color: var(--background);
   color: var(--text);
 }
 

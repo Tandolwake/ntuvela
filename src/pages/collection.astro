@@ -1,5 +1,105 @@
 ---
-import MovedLayout from "@/layouts/MovedLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Button from "@/components/Button.astro";
+import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
+import Card from "@/components/item/Card.astro";
+import ClosingPanel from "@/components/section/ClosingPanel.astro";
+import HeroMain from "@/components/section/HeroMain.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { COLLECTION } from "@/data/collection.ts";
+import { SITE_URL } from "@/consts.ts";
+import { photo } from "@/utils/photo.ts";
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "The NtuVela Collection" },
+];
 ---
 
-<MovedLayout to="/#collection" />
+<BaseLayout
+  title="The NtuVela Collection · Safari, heritage, wine, luxury, study and wellness journeys"
+  description="Six ways to travel in South Africa with NtuVela: Wild, Roots, Taste, Luxe, Global and Retreat. Choose one, or let us bring a few together around you."
+  shareImage={photo("misty-deck")}
+  crumbs={crumbs}
+  schema={{
+    "@type": "ItemList",
+    name: "The NtuVela Collection",
+    itemListElement: COLLECTION.map(({ line, name }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: `NtuVela ${name}`,
+      url: `${SITE_URL}/collection-${line}`,
+    })),
+  }}
+>
+  <!-- Hero -->
+  <HeroMain
+    heading={["The NtuVela <em>Collection</em>"]}
+    text="Six ways into South Africa, and every one of them begins with who you are."
+    image={photo("misty-deck")}
+    imageAlt="A deck and a still pool in golden grassland, with mist lifting at sunrise"
+  />
+  <Breadcrumbs crumbs={crumbs} />
+
+  <!-- The six lines -->
+  <Section theme="light" aria-labelledby="lines-title">
+    <ContentWrapper variant="heading">
+      <Heading id="lines-title" maxWidth={14} data-motion="words">
+        What would you love <em>to feel?</em>
+      </Heading>
+      <Paragraph slot="column2" data-motion="rise">
+        The quiet of the bush at first light. A long table in the winelands. The
+        village your family came from. Start with the one that speaks to you.
+      </Paragraph>
+    </ContentWrapper>
+    <Grid medium={2}>
+      {COLLECTION.map((line) => (
+        <Card
+          variant="panel"
+          image={photo(line.photo)}
+          imageAlt={line.photoAlt}
+          imagePosition={line.photoPosition}
+          heading={`NtuVela ${line.name}`}
+          text={line.tagline}
+          buttonLabel={`Discover ${line.name}`}
+          buttonHref={`/collection-${line.line}`}
+          sizes="(width >= 48rem) 48vw, 92vw"
+          data-motion="rise"
+        />
+      ))}
+    </Grid>
+  </Section>
+
+  <!-- More than one -->
+  <Section theme="sand" aria-labelledby="mix-title">
+    <ContentWrapper variant="heading">
+      <Heading id="mix-title" data-motion="words">
+        Can't choose <em>just one?</em>
+      </Heading>
+      <Fragment slot="column2">
+        <Paragraph data-motion="rise">
+          You don't have to. Tell us a little about yourself, and we'll suggest
+          the mix.
+        </Paragraph>
+        <Button
+          class="margin-top-4"
+          variant="link"
+          href="/create-my-journey?interest=choose"
+        >
+          Let us choose for you
+        </Button>
+      </Fragment>
+    </ContentWrapper>
+  </Section>
+
+  <!-- Create My Journey -->
+  <ClosingPanel
+    heading="Start with <em>who you are</em>"
+    text="Tell us who's travelling and what moves you. We'll shape the journey around it."
+    image={photo("golden-slopes")}
+  />
+</BaseLayout>

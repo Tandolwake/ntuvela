@@ -1,0 +1,1 @@
+@layer components{.story-rows_wrap{gap:var(--site-gutter);width:100%;display:grid}@media (min-width:48rem){.story-rows_wrap{grid-template-columns:repeat(6,minmax(0,1fr))}}@media (min-width:48rem){.story-rows_item{grid-column:span 3}.story-rows_item.third{grid-column:span 2}.story-rows_item.full{grid-column:1/-1}}.story-rows_place{margin-top:var(--space-4);color:var(--heading)}}

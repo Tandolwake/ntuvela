@@ -20,8 +20,6 @@ type Props = Omit<HTMLAttributes<"figure">, "title"> & {
   place?: string;
   /** Photo shape, as a CSS ratio such as `4 / 5`. */
   ratio?: string;
-  /** Lean, in degrees. The print straightens when pointed at. */
-  tilt?: number;
   /** Responsive `sizes` for the photo. */
   sizes?: string;
 };
@@ -35,7 +33,6 @@ const {
   text,
   place,
   ratio,
-  tilt = 0,
   sizes = "(width >= 64rem) 40vw, 90vw",
   class: className,
   style,
@@ -43,18 +40,12 @@ const {
 } = Astro.props;
 
 const Name = headingTag ?? "p";
-const looks = [
-  ratio && `--_ratio: ${ratio}`,
-  tilt !== 0 && `--_tilt: ${tilt}deg`,
-]
-  .filter(Boolean)
-  .join("; ");
 ---
 
 {render && image && (
   <figure
     class:list={["print_wrap", className]}
-    style={mergeStyle(looks || undefined, style)}
+    style={mergeStyle(ratio && `--_ratio: ${ratio}`, style)}
     {...rest}
   >
     <div class="print_photo">
@@ -85,17 +76,7 @@ const looks = [
       padding: var(--_mat);
       background-color: var(--print);
       color: var(--on-print);
-      rotate: var(--_tilt, 0deg);
       box-shadow: var(--shadow-print);
-      transition:
-        rotate 900ms var(--hover-ease),
-        scale 900ms var(--hover-ease);
-      @media (hover: hover) {
-        &:hover {
-          rotate: 0deg;
-          scale: 1.015;
-        }
-      }
     }
 
     .print_photo {

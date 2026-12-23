@@ -1,0 +1,111 @@
+---
+import type { ComponentProps } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import Button from "@/components/Button.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Img from "@/components/media/Img.astro";
+import { CREATE } from "@/data/site.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme"> & {
+  /** Section heading. Supports inline markup. */
+  heading: string;
+  /** Body text. Supports inline markup. */
+  text: string;
+  /** Button label. */
+  buttonLabel?: string;
+  /** Button destination. */
+  buttonHref?: string;
+  /** Image source. */
+  image: ImageMetadata;
+  /** Which part of the image stays visible when it is cropped: any CSS `object-position` value. */
+  imagePosition?: string;
+};
+
+const {
+  render = true,
+  theme = "white",
+  heading,
+  text,
+  buttonLabel = CREATE.label,
+  buttonHref = CREATE.href,
+  image,
+  imagePosition,
+} = Astro.props;
+---
+
+{render && (
+  <section
+    class:list={["closing-panel_wrap", `theme-${theme}`]}
+    aria-labelledby="close-title"
+  >
+    <div class="closing-panel_text">
+      <Heading id="close-title" maxWidth={16} data-motion="words">
+        <Fragment set:html={heading} />
+      </Heading>
+      <p class="closing-panel_body" data-motion="rise" set:html={text} />
+      <div data-motion="rise">
+        <Button href={buttonHref}>{buttonLabel}</Button>
+      </div>
+    </div>
+    <div class="closing-panel_window" data-progress="arrive">
+      <div class="closing-panel_photo">
+        <Img
+          src={image}
+          position={imagePosition}
+          variant="constrained"
+          sizes="100vw"
+          fill
+        />
+      </div>
+    </div>
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    /* The hero turned over: here the page reaches down into the photo. */
+    .closing-panel_wrap {
+      display: grid;
+      overflow: clip;
+      @media (width >= 64rem) {
+        grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+        min-height: min(100svh, 62rem);
+      }
+    }
+
+    .closing-panel_text {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-5);
+      padding: var(--section-space-medium) var(--site-edge) var(--space-7);
+      background-color: var(--background);
+      @media (width >= 64rem) {
+        grid-area: 1 / 1;
+        padding-right: var(--space-7);
+      }
+    }
+
+    .closing-panel_body {
+      max-width: 32rem;
+      color: var(--text-2);
+    }
+
+    .closing-panel_window {
+      position: relative;
+      min-height: 62svh;
+      overflow: clip;
+      @media (width >= 64rem) {
+        grid-area: 1 / 1 / -1 / -1;
+      }
+    }
+
+    .closing-panel_photo {
+      position: absolute;
+      inset: 0;
+      scale: calc(1.16 - var(--progress, 1) * 0.16);
+    }
+  }
+</style>

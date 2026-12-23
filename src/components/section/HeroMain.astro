@@ -39,31 +39,28 @@ const actions = await slotContent(Astro.slots);
   <section
     class:list={[
       "hero-main_wrap",
-      "theme-dark",
+      "theme-white",
       variant !== "page" && variant,
       className,
     ]}
     aria-labelledby="hero-title"
-    data-progress={variant === "home" ? "leave" : undefined}
+    data-progress="leave"
     {...rest}
   >
-    <div class="hero-main_photo">
-      <Img
-        src={image}
-        alt={imageAlt}
-        position={imagePosition}
-        fill
-        loading="eager"
-        fetchPriority="high"
-      />
+    <div class="hero-main_window">
+      <div class="hero-main_photo">
+        <Img
+          src={image}
+          alt={imageAlt}
+          position={imagePosition}
+          fill
+          loading="eager"
+          fetchPriority="high"
+        />
+      </div>
     </div>
-    <div class="hero-main_content">
-      <h1
-        class:list={[
-          variant === "home" ? "text-style-display" : "text-style-h1",
-        ]}
-        id="hero-title"
-      >
+    <div class="hero-main_panel">
+      <h1 class="hero-main_heading text-style-h1" id="hero-title">
         {heading.map((line, i) => (
           <Fragment>
             {i > 0 && " "}
@@ -73,80 +70,68 @@ const actions = await slotContent(Astro.slots);
           </Fragment>
         ))}
       </h1>
-      {text && <p class="hero-main_text text-style-large" set:html={text} />}
+      {text && <p class="hero-main_text" set:html={text} />}
       {actions && (
         <div class="hero-main_actions">
           <Fragment set:html={actions} />
         </div>
       )}
     </div>
-    {variant === "home" && <span class="hero-main_scroll" aria-hidden="true" />}
   </section>
 )}
 
 <style is:global>
   @layer components {
+    /* The photo runs to the edges, and the page itself rises into its lower
+       left corner to carry the words. */
     .hero-main_wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: end;
-      align-items: center;
-      height: min(88svh, 56rem);
-      min-height: 32rem;
-      padding: var(--nav-height) var(--site-margin) clamp(3.5rem, 10vh, 6.5rem);
+      --_screen: calc(100svh - var(--nav-height));
+      display: grid;
+      grid-template-rows: minmax(18rem, 1fr) auto;
+      min-height: min(var(--_screen), 46rem);
       overflow: clip;
-      isolation: isolate;
-      color: var(--on-photo);
-      text-align: center;
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: var(--photo-shade);
+      @media (width >= 64rem) {
+        grid-template: minmax(11rem, 1fr) auto / repeat(2, minmax(0, 1fr));
+        min-height: clamp(34rem, var(--_screen) * 0.94, 60rem);
       }
-
       &.home {
-        height: 100svh;
-        max-height: 70rem;
-        padding-bottom: clamp(5rem, 12vh, 7.5rem);
-        /* A soft shade behind the words, on top of the usual one. */
-        &::after {
-          background:
-            radial-gradient(
-              70% 45% at 50% 64%,
-              color-mix(in srgb, var(--shade) 38%, transparent),
-              color-mix(in srgb, var(--shade) 0%, transparent)
-            ),
-            var(--photo-shade);
+        min-height: var(--_screen);
+        @media (width >= 64rem) {
+          min-height: clamp(34rem, var(--_screen), 72rem);
         }
-      }
-
-      & em {
-        color: inherit;
       }
     }
 
+    .hero-main_window {
+      position: relative;
+      overflow: clip;
+      @media (width >= 64rem) {
+        grid-area: 1 / 1 / -1 / -1;
+      }
+    }
+
+    /* The photo leaves more slowly than the page. */
     .hero-main_photo {
       position: absolute;
       inset: 0;
-      z-index: -2;
-      /* The photo leaves more slowly than the page. */
-      .home > & {
-        translate: 0 calc(var(--progress, 0) * 18%);
+      translate: 0 calc(var(--progress, 0) * 14%);
+    }
+
+    .hero-main_panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      padding: var(--space-6) var(--site-edge) var(--space-5);
+      background-color: var(--background);
+      @media (width >= 64rem) {
+        grid-area: 2 / 1;
+        padding: var(--space-7) var(--space-7) var(--space-5) var(--site-edge);
       }
     }
 
-    .hero-main_content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-main_content > h1 {
-      max-width: 18ch;
+    .hero-main_heading {
+      max-width: 14ch;
       .home & {
         max-width: none;
       }
@@ -156,8 +141,8 @@ const actions = await slotContent(Astro.slots);
       display: inline-block;
       overflow: clip;
       /* Room for descenders inside the mask. */
-      padding-block: 0.06em 0.18em;
-      margin-block: -0.06em -0.18em;
+      padding-block: 0.06em 0.2em;
+      margin-block: -0.06em -0.2em;
       & > span {
         display: inline-block;
       }
@@ -167,53 +152,35 @@ const actions = await slotContent(Astro.slots);
     }
 
     .hero-main_text {
-      text-wrap: balance;
-      max-width: 36rem;
+      max-width: 34rem;
       margin-top: var(--space-4);
-      font-size: var(--text-main);
-      color: var(--on-photo-2);
+      color: var(--text-2);
     }
 
     .hero-main_actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       align-items: center;
-      gap: var(--space-4) var(--space-6);
+      gap: var(--space-3) var(--space-6);
       margin-top: var(--space-5);
-    }
-
-    .hero-main_scroll {
-      position: absolute;
-      bottom: 1.5rem;
-      left: 50%;
-      width: var(--border-width);
-      height: 2.75rem;
-      background-color: var(--on-photo-line);
-      overflow: clip;
-      &::after {
-        content: "";
-        position: absolute;
-        inset: -50% 0 auto;
-        height: 50%;
-        background-color: var(--on-photo);
-        animation: hero-main-scroll 2400ms var(--hover-ease) infinite;
-      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
       .hero-main_photo {
         animation: hero-main-settle 2700ms var(--hover-ease) both;
       }
+      .hero-main_panel {
+        animation: hero-main-panel 1500ms var(--hover-ease) 250ms both;
+      }
       .hero-main_line > span {
-        animation: hero-main-rise 1400ms var(--hover-ease) 350ms both;
+        animation: hero-main-rise 1400ms var(--hover-ease) 600ms both;
       }
       .hero-main_line:nth-child(2) > span {
-        animation-delay: 500ms;
+        animation-delay: 740ms;
       }
       .hero-main_text,
       .hero-main_actions {
-        animation: hero-main-fade 1200ms var(--hover-ease) 800ms both;
+        animation: hero-main-fade 1200ms var(--hover-ease) 950ms both;
       }
 
       /* After the opening screen, the hero waits for its window. */
@@ -223,14 +190,17 @@ const actions = await slotContent(Astro.slots);
           animation-delay: 1000ms;
           animation-name: hero-main-open;
         }
+        & .hero-main_panel {
+          animation-delay: 2650ms;
+        }
         & .hero-main_line > span {
-          animation-delay: 2350ms;
+          animation-delay: 2950ms;
         }
         & .hero-main_line:nth-child(2) > span {
-          animation-delay: 2500ms;
+          animation-delay: 3090ms;
         }
         & :is(.hero-main_text, .hero-main_actions) {
-          animation-delay: 2800ms;
+          animation-delay: 3300ms;
         }
       }
     }
@@ -248,9 +218,15 @@ const actions = await slotContent(Astro.slots);
     }
   }
 
+  @keyframes hero-main-panel {
+    from {
+      translate: 0 100%;
+    }
+  }
+
   @keyframes hero-main-rise {
     from {
-      translate: 0 120%;
+      translate: 0 130%;
     }
   }
 
@@ -258,12 +234,6 @@ const actions = await slotContent(Astro.slots);
     from {
       opacity: 0;
       translate: 0 1.25rem;
-    }
-  }
-
-  @keyframes hero-main-scroll {
-    to {
-      translate: 0 300%;
     }
   }
 </style>

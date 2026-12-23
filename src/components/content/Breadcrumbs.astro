@@ -6,24 +6,14 @@ interface Props {
   render?: boolean;
   /** Path to this page, from Home down. The last one is the page itself. */
   crumbs: Crumb[];
-  /** Clear the fixed header. Use when the page has no hero. */
-  first?: boolean;
 }
 
-const { render = true, crumbs, first = false } = Astro.props;
+const { render = true, crumbs } = Astro.props;
 const path = cleanPath(Astro.url.pathname);
 ---
 
 {render && crumbs.length > 0 && (
-  <nav
-    class:list={[
-      "breadcrumbs_wrap",
-      "theme-white",
-      "surface",
-      first && "first",
-    ]}
-    aria-label="Breadcrumb"
-  >
+  <nav class="breadcrumbs_wrap theme-white" aria-label="Breadcrumb">
     <ol class="breadcrumbs_list text-style-small">
       {crumbs.map(({ label, href = path }) => (
         <li class="breadcrumbs_item">
@@ -42,12 +32,6 @@ const path = cleanPath(Astro.url.pathname);
 
 <style is:global>
   @layer components {
-    .breadcrumbs_wrap {
-      &.first {
-        padding-top: var(--nav-height);
-      }
-    }
-
     .breadcrumbs_list {
       display: flex;
       flex-wrap: wrap;
@@ -55,7 +39,7 @@ const path = cleanPath(Astro.url.pathname);
       width: var(--site-width);
       max-width: var(--max-width-main);
       margin-inline: auto;
-      padding-block: var(--space-4) 0;
+      padding-block: var(--space-4);
       color: var(--text-2);
     }
 
