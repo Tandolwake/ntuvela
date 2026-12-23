@@ -1,7 +1,6 @@
 ---
 import Heading from "@/components/typography/Heading.astro";
-import Img from "@/components/media/Img.astro";
-import tape from "@/assets/img/tape.png";
+import Peg from "@/components/media/Peg.astro";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -15,9 +14,7 @@ const { render = true, headingId } = Astro.props;
 
 {render && (
   <div class="host-letter_wrap theme-light">
-    <div class="host-letter_tape">
-      <Img src={tape} width={192} variant="densities" transparent />
-    </div>
+    <Peg />
     <Heading id={headingId} variant="h3">
       Andy and Libalele, <em>your hosts</em>
     </Heading>
@@ -54,18 +51,6 @@ const { render = true, headingId } = Astro.props;
       @media (width >= 64rem) {
         rotate: 0.6deg;
       }
-    }
-
-    .host-letter_tape {
-      position: absolute;
-      top: -1.35rem;
-      left: 50%;
-      width: 6.5rem;
-      height: 3rem;
-      translate: -50% 0;
-      rotate: 2deg;
-      opacity: 0.92;
-      pointer-events: none;
     }
 
     .host-letter_sign {
