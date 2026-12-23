@@ -377,9 +377,9 @@ export const COLLECTION: CollectionLine[] = [
       },
       {
         photo: "golf-mountains",
-        alt: "A green golf course with the Drakensberg behind it",
+        alt: "Green lawns and trees with the Drakensberg behind them",
         title: "Green lawns, blue mountains",
-        text: "Golf or simply a long walk, with the Drakensberg behind you.",
+        text: "Open lawns, tall trees and the Drakensberg behind them.",
         place: "Cathkin Park, Drakensberg",
       },
     ],
