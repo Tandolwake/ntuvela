@@ -19,7 +19,7 @@ export const DESTINATIONS: Destination[] = [
     id: "cape-town",
     shortName: "Cape Town",
     name: "Cape Town and the Cape Peninsula",
-    text: "Table Mountain above the city, penguins on Boulders Beach, and the drive to Cape Point.",
+    text: "Table Mountain above the city, penguins on Boulders Beach, and the long coastal drive to Cape Point with the Atlantic beside you.",
     whenToGo:
       "Year-round. Summer (November to March) is warm and dry; winter (June to August) is green, quieter and wetter.",
     addLabel: "Add Cape Town to my journey",
@@ -111,8 +111,8 @@ export const DESTINATIONS: Destination[] = [
     whenToGo:
       "August to October for wild flowers; summer days are hot, winter nights cold.",
     addLabel: "Add the Cederberg to my journey",
-    photo: "cederberg",
-    photoAlt: "Weathered orange sandstone in the Cederberg mountains",
+    photo: "cederberg-cave",
+    photoAlt: "Sunrise seen from a sandstone overhang in the Cederberg",
   },
   {
     id: "robben-island",
@@ -132,9 +132,8 @@ export const DESTINATIONS: Destination[] = [
     text: "Warm Indian Ocean beaches, the Golden Mile and the city where the bunny chow was born, with Indian and Zulu cultures shaping its food and markets.",
     whenToGo: "Year-round: winters are warm and dry, summers hot and humid.",
     addLabel: "Add Durban to my journey",
-    photo: "umhlanga-lighthouse",
-    photoAlt: "The red and white lighthouse above the beach at Umhlanga",
-    photoPosition: "80% 50%",
+    photo: "durban",
+    photoAlt: "Durban's long pier and beachfront on a clear morning",
   },
 ];
 
