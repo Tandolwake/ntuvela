@@ -7,13 +7,19 @@ interface Props {
   render?: boolean;
   /** Lean, in degrees. */
   tilt?: number;
+  /** Place along the top edge, such as `70%`. */
+  at?: string;
 }
 
-const { render = true, tilt = -3 } = Astro.props;
+const { render = true, tilt = -3, at = "50%" } = Astro.props;
 ---
 
 {render && (
-  <div class="peg_wrap" style={`--_lean: ${tilt}deg`} data-motion="rise">
+  <div
+    class="peg_wrap"
+    style={`--_lean: ${tilt}deg; --_at: ${at}`}
+    data-motion="rise"
+  >
     <Img src={peg} width={64} variant="densities" transparent />
   </div>
 )}
@@ -26,7 +32,7 @@ const { render = true, tilt = -3 } = Astro.props;
       --_height: clamp(4.25rem, 3.8rem + 1.2vw, 5.5rem);
       position: absolute;
       top: calc(var(--_height) * -0.56);
-      left: calc(50% - var(--_height) * 0.15);
+      left: calc(var(--_at) - var(--_height) * 0.15);
       z-index: 1;
       width: calc(var(--_height) * 0.294);
       height: var(--_height);

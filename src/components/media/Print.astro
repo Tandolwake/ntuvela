@@ -25,6 +25,8 @@ type Props = Omit<HTMLAttributes<"figure">, "title"> & {
   tilt?: number;
   /** Hold the print with a wooden peg. */
   pegged?: boolean;
+  /** Where the peg sits along the top edge, such as `70%`. Move it off a face. */
+  pegAt?: string;
   /** Responsive `sizes` for the photo. */
   sizes?: string;
 };
@@ -40,6 +42,7 @@ const {
   ratio,
   tilt = 0,
   pegged = true,
+  pegAt,
   sizes = "(width >= 64rem) 40vw, 90vw",
   class: className,
   style,
@@ -61,7 +64,7 @@ const looks = [
     style={mergeStyle(looks || undefined, style)}
     {...rest}
   >
-    <Peg render={pegged} tilt={tilt > 0 ? -4 : 3} />
+    <Peg render={pegged} tilt={tilt > 0 ? -4 : 3} at={pegAt} />
     <div class="print_photo">
       <Img
         src={image}
