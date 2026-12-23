@@ -118,7 +118,7 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 
 | File                       | Source file (licence)                                       | Used on                                                             |
 | -------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------- |
-| n/lodge-terrace.jpg        | matthias-wesselmann-nYfBQMMEaIw-unsplash.jpg (Unsplash)     | Homepage hero                                                       |
+| n/lodge-terrace.jpg        | matthias-wesselmann-nYfBQMMEaIw-unsplash.jpg (Unsplash)     | Taste closing photo, Our Story values                               |
 | n/camps-bay-dusk.jpg       | finding-dan-dan-grinwis-d6QlQivhZWA-unsplash.jpg (Unsplash) | Destinations hero                                                   |
 | n/cape-town-aerial.jpg     | marlin-clark-kpdWINVf3JI-unsplash.jpg (Unsplash)            | Destinations: Cape Town                                             |
 | n/winelands-vineyard.jpg   | AdobeStock_1158374287.jpeg (Adobe Stock, supplied by Kwetu) | Destinations: Winelands, Create My Journey                          |
@@ -153,7 +153,7 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 | n/bantry-bay.jpg | AdobeStock_302660914.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
 | n/victoria-falls.jpg | AdobeStock_336405966.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
 | n/church-square.jpg | AdobeStock_338819039.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
-| n/va-waterfront.jpg | AdobeStock_363668516.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
+| n/va-waterfront.jpg | AdobeStock_363668516.jpeg (Adobe Stock, supplied by Kwetu) | Homepage hero (try-out, 23 Dec 2026) |
 | n/potjie-pots.jpg | AdobeStock_378064156.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
 | n/dinner-lights.jpg | AdobeStock_384757552.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
 | n/gorge-drive.jpg | AdobeStock_403265439.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |

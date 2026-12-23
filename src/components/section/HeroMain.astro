@@ -14,6 +14,8 @@ type Props = HTMLAttributes<"section"> & {
   image: ImageMetadata;
   /** Image alt text. Omit for decorative images. */
   imageAlt?: string;
+  /** Which part of the image stays visible when it is cropped: any CSS `object-position` value. */
+  imagePosition?: string;
   /** `home` fills the screen, `page` leaves a glimpse of what follows. */
   variant?: "page" | "home";
 };
@@ -24,6 +26,7 @@ const {
   text,
   image,
   imageAlt,
+  imagePosition,
   variant = "page",
   class: className,
   ...rest
@@ -48,6 +51,7 @@ const actions = await slotContent(Astro.slots);
       <Img
         src={image}
         alt={imageAlt}
+        position={imagePosition}
         fill
         loading="eager"
         fetchPriority="high"
@@ -108,6 +112,16 @@ const actions = await slotContent(Astro.slots);
         height: 100svh;
         max-height: 70rem;
         padding-bottom: clamp(5rem, 12vh, 7.5rem);
+        /* A soft shade behind the words, on top of the usual one. */
+        &::after {
+          background:
+            radial-gradient(
+              70% 45% at 50% 64%,
+              color-mix(in srgb, var(--shade) 38%, transparent),
+              color-mix(in srgb, var(--shade) 0%, transparent)
+            ),
+            var(--photo-shade);
+        }
       }
 
       & em {
