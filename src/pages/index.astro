@@ -1,20 +1,21 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/Button.astro";
+import CtaRing from "@/components/global/CtaRing.astro";
+import Glide from "@/components/global/Glide.astro";
 import Motion from "@/components/global/Motion.astro";
-import Card from "@/components/item/Card.astro";
 import Img from "@/components/media/Img.astro";
 import HeroMain from "@/components/section/HeroMain.astro";
 import CollectionScroll from "@/components/section/CollectionScroll.astro";
-import StoryFeature from "@/components/section/StoryFeature.astro";
+import HostCards from "@/components/section/HostCards.astro";
+import PhotoOpen from "@/components/section/PhotoOpen.astro";
+import StoryDrift from "@/components/section/StoryDrift.astro";
 import TouchPrints from "@/components/content/TouchPrints.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
-import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { HOSTED } from "@/data/hosts.ts";
 import { HALF, photo } from "@/utils/photo.ts";
 ---
 
@@ -23,6 +24,8 @@ import { HALF, photo } from "@/utils/photo.ts";
   description="Personalised travel in South Africa, designed around you. NtuVela plans bespoke safaris, food and wine, heritage, wellness and educational journeys, with personal care from your first message to your return home."
   shareImage={photo("lodge-terrace")}
   navOver
+  calm
+  opening
 >
   <!-- Hero -->
   <HeroMain
@@ -36,6 +39,41 @@ import { HALF, photo } from "@/utils/photo.ts";
       Explore the Collection
     </Button>
   </HeroMain>
+
+  <!-- Our story -->
+  <StoryDrift
+    id="yiza"
+    heading="Yiza, <em>sikubonise.</em>"
+    text={`<i>Come, let us show you.</i> It's what we'd say if you were standing at our door. Not Africa as a backdrop, but the Africa we know: its people, its kitchens, its quiet places and the roads we drive ourselves. <span class="review-note">[Libalele to confirm the phrase and its spelling]</span>`}
+    buttonLabel="Our story"
+    buttonHref="/our-story"
+    photos={[
+      {
+        image: photo("beaded-dancer"),
+        alt: "A smiling dancer in a beaded collar and headband, beside a drum",
+      },
+      {
+        image: photo("care-walkway"),
+        alt: "A traveller walking a wooden boardwalk above the sea",
+      },
+      {
+        image: photo("potjie-fire"),
+        alt: "A cast-iron pot cooking over an open fire",
+      },
+      {
+        image: photo("gorge-drive"),
+        alt: "An open vehicle on a dirt road through a green gorge",
+      },
+      {
+        image: photo("dinner-lights"),
+        alt: "Friends sharing dinner outside under strings of lights",
+      },
+      {
+        image: photo("rural-hills"),
+        alt: "Homesteads on green hills in the rural Eastern Cape",
+      },
+    ]}
+  />
 
   <!-- The Collection -->
   <CollectionScroll />
@@ -57,70 +95,18 @@ import { HALF, photo } from "@/utils/photo.ts";
     </Button>
   </Section>
 
-  <!-- Our story -->
-  <StoryFeature
-    id="yiza"
-    heading="Yiza, <em>sikubonise.</em>"
-    text={`<i>Come, let us show you.</i> It's what we'd say if you were standing at our door. Not Africa as a backdrop, but the Africa we know: its people, its kitchens, its quiet places and the roads we drive ourselves. <span class="review-note">[Libalele to confirm the phrase and its spelling]</span>`}
-    buttonLabel="Our story"
-    buttonHref="/our-story"
-    image={photo("hout-bay-coast")}
-    imageAlt="Green mountain slopes falling into the sea near Hout Bay"
-    printImage={photo("rural-hills")}
-    printAlt="Homesteads on green hills in the rural Eastern Cape"
-    printText="The Wild Coast hills"
-  />
-
   <!-- Who we host -->
-  <Section theme="white" id="who" aria-labelledby="who-title">
-    <ContentWrapper variant="heading">
-      <Heading id="who-title" data-motion="words">
-        Who we <em>host</em>
-      </Heading>
-      <Paragraph slot="column2" data-motion="rise">
-        No two guests are alike. These are some of the people we plan for,
-        including students, academics and institutions through{" "}
-        <a href="/collection-global">NtuVela Global</a>.
-      </Paragraph>
-    </ContentWrapper>
-    <Grid class="gap-row-6" xsmall={1} small={2} large={3}>
-      {HOSTED.map(({ photo: name, title, text }) => (
-        <div data-motion="rise">
-          <Card
-            variant="stacked"
-            image={photo(name)}
-            heading={title}
-            text={text}
-            sizes="(width >= 64rem) 33vw, (width >= 30rem) 50vw, 100vw"
-          />
-        </div>
-      ))}
-    </Grid>
-  </Section>
+  <HostCards />
 
   <!-- Destinations -->
-  <Section theme="sand" aria-labelledby="destinations-title">
-    <ContentWrapper variant="contain" class="theme-dark" reverse>
-      <Heading id="destinations-title" maxWidth={14} data-motion="words">
-        South Africa, the way <em>we know it</em>
-      </Heading>
-      <Paragraph class="margin-top-3 color-faded" maxWidth={48}>
-        From the Winelands to the Wild Coast: the places we drive ourselves and
-        the people we'd like you to meet.
-      </Paragraph>
-      <ButtonWrapper>
-        <Button href="/destinations" emphasis="secondary">
-          Destinations
-        </Button>
-      </ButtonWrapper>
-      <Img
-        slot="column2"
-        variant="constrained"
-        sizes={HALF}
-        src={photo("camps-bay-dusk")}
-      />
-    </ContentWrapper>
-  </Section>
+  <PhotoOpen
+    id="destinations"
+    heading="South Africa, the way <em>we know it</em>"
+    text="From the Winelands to the Wild Coast: the places we drive ourselves and the people we'd like you to meet."
+    buttonLabel="Destinations"
+    buttonHref="/destinations"
+    image={photo("camps-bay-dusk")}
+  />
 
   <!-- Create My Journey -->
   <Section theme="white" id="invite" aria-labelledby="invite-title">
@@ -146,4 +132,6 @@ import { HALF, photo } from "@/utils/photo.ts";
   </Section>
 
   <Motion />
+  <Glide />
+  <CtaRing />
 </BaseLayout>

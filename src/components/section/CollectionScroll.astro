@@ -1,6 +1,7 @@
 ---
 import type { ComponentProps } from "astro/types";
 import type Section from "@/components/wrapper/Section.astro";
+import Button from "@/components/Button.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Img from "@/components/media/Img.astro";
 import { COLLECTION } from "@/data/collection.ts";
@@ -18,107 +19,120 @@ const titleId = `${id}-title`;
     id={id}
     aria-labelledby={titleId}
     data-collection-scroll
+    style={`--_count: ${COLLECTION.length}`}
   >
-    <div class="collection-scroll_pin">
-      <div class="collection-scroll_top margin-trim">
-        <Heading id={titleId} data-motion="words">
-          The NtuVela Collection
-        </Heading>
-        <div class="collection-scroll_names text-style-h6">
-          {COLLECTION.map(({ name }, i) => (
-            <button
-              class:list={["collection-scroll_name", i === 0 && "current"]}
-              type="button"
-              aria-label={`Show NtuVela ${name}`}
+    <div class="collection-scroll_top">
+      <Heading id={titleId} data-motion="words">
+        The NtuVela Collection
+      </Heading>
+    </div>
+    <div class="collection-scroll_run" data-progress="arrive">
+      <div class="collection-scroll_stage">
+        <ol class="collection-scroll_list">
+          {COLLECTION.map((line, i) => (
+            <li
+              class:list={["collection-scroll_item", i === 0 && "current"]}
+              data-layer
             >
-              {name}
-            </button>
-          ))}
-        </div>
-      </div>
-      <ol class="collection-scroll_track">
-        {COLLECTION.map((line, i) => (
-          <li class="collection-scroll_card">
-            <a
-              class="collection-scroll_link"
-              href={`/collection-${line.line}`}
-              data-cursor="Explore"
-            >
-              <div class="collection-scroll_photo" data-motion="zoom">
-                <div class="collection-scroll_zoom motion_photo">
+              <div class="collection-scroll_photo">
+                <div class="collection-scroll_zoom">
                   <Img
                     src={photo(line.photo)}
                     variant="constrained"
-                    sizes="(width >= 48rem) 50rem, 84vw"
-                    loading={i < 2 ? "eager" : "lazy"}
+                    sizes="100vw"
+                    loading={i === 0 ? "eager" : "lazy"}
                     fill
                   />
                 </div>
               </div>
-              <div class="collection-scroll_text">
-                <h3 class="text-style-h4">NtuVela {line.name}</h3>
+              <h3 class="collection-scroll_title">
+                NtuVela <em>{line.name}</em>
+              </h3>
+              <div class="collection-scroll_body theme-dark">
                 <p>{line.cardText}</p>
+                <Button href={`/collection-${line.line}`} emphasis="secondary">
+                  {`Explore ${line.name}`}
+                </Button>
               </div>
-              <span class="collection-scroll_more text-style-label">
-                Explore
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
+            </li>
+          ))}
+        </ol>
+        <span class="collection-scroll_line" aria-hidden="true" />
+      </div>
     </div>
   </section>
 )}
 
 <script>
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   document
     .querySelectorAll<HTMLElement>("[data-collection-scroll]")
     .forEach((section) => {
-      const track = section.querySelector<HTMLElement>(
-        ".collection-scroll_track",
-      );
-      const cards = [
-        ...section.querySelectorAll<HTMLElement>(".collection-scroll_card"),
+      const all = (name: string) => [
+        ...section.querySelectorAll<HTMLElement>(`.collection-scroll_${name}`),
       ];
-      const names = [
-        ...section.querySelectorAll<HTMLElement>(".collection-scroll_name"),
-      ];
-      if (!track || cards.length < 2) return;
+      const [run] = all("run");
+      const items = all("item");
+      const titles = all("title");
+      const last = items.length - 1;
+      if (!run || last < 1 || calm) return;
 
-      const last = cards.length - 1;
-      let distance = 0;
-      let top = 0;
+      /* Where each title starts on the long line of titles. */
+      let starts: number[] = [];
+      let distance = 1;
 
       const move = () => {
-        const progress = distance
-          ? Math.min(1, Math.max(0, (scrollY - top) / distance))
-          : 0;
-        track.style.translate = `${-progress * distance}px 0`;
-        const current = Math.round(progress * last);
-        names.forEach((name, i) =>
-          name.classList.toggle("current", i === current),
-        );
+        const { top } = run.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, -top / distance));
+        const at = progress * last;
+        const from = Math.min(last - 1, Math.floor(at));
+        /* Each title rests a while, then the line slides on to the next. */
+        const part = Math.min(1, Math.max(0, (at - from - 0.22) / 0.56));
+        const eased = part * part * (3 - 2 * part);
+        const a = starts[from] ?? 0;
+        const x = a + ((starts[from + 1] ?? a) - a) * eased;
+        const current = from + (eased > 0.5 ? 1 : 0);
+
+        titles.forEach((title, i) => {
+          title.style.translate = `${((starts[i] ?? 0) - x).toFixed(1)}px 0`;
+        });
+        items.forEach((item, i) => {
+          item.classList.toggle("current", i === current);
+          item.classList.toggle("shown", i <= current);
+        });
+        section.style.setProperty("--_done", progress.toFixed(4));
+        section.classList.toggle("open", top < innerHeight * 0.12);
       };
       const measure = () => {
-        distance = Math.max(0, track.scrollWidth - section.clientWidth);
-        section.style.height = `calc(100svh + ${distance}px)`;
-        top = section.getBoundingClientRect().top + scrollY;
+        distance = Math.max(1, run.offsetHeight - innerHeight);
+        const gap = section.clientWidth * 0.1;
+        let x = 0;
+        starts = titles.map((title) => {
+          const start = x;
+          x += title.offsetWidth + gap;
+          return start;
+        });
         move();
       };
-      const goTo = (i: number) =>
-        scrollTo({ top: top + (distance * i) / last });
+      const goTo = (i: number) => {
+        const y =
+          run.getBoundingClientRect().top + scrollY + (distance * i) / last;
+        /* Where the page glides, the glide has to do the moving. */
+        if (document.documentElement.classList.contains("glide"))
+          dispatchEvent(new CustomEvent("glide-to", { detail: y }));
+        else scrollTo({ top: y });
+      };
 
       section.classList.add("pinned");
       addEventListener("scroll", () => requestAnimationFrame(move), {
         passive: true,
       });
       new ResizeObserver(measure).observe(document.body);
-      names.forEach((name, i) => name.addEventListener("click", () => goTo(i)));
-      cards.forEach((card, i) =>
-        card.addEventListener("focusin", () => {
-          if (!card.querySelector(":focus-visible")) return;
-          section.scrollLeft = 0;
-          goTo(i);
+      document.fonts.ready.then(measure);
+      items.forEach((item, i) =>
+        item.addEventListener("focusin", () => {
+          if (item.querySelector(":focus-visible")) goTo(i);
         }),
       );
       measure();
@@ -128,134 +142,208 @@ const titleId = `${id}-title`;
 <style is:global>
   @layer components {
     .collection-scroll_wrap {
+      --_mat: clamp(0.75rem, 1.7vw, 2rem);
+      --_edge: calc(var(--_mat) + clamp(1rem, 3vw, 3.5rem));
+      --_title-size: min(11vw, 3rem + 3.6vw);
       display: block;
       padding: 0;
-      overflow: clip;
-      scroll-margin-top: calc(var(--nav-height) * -1);
-    }
-
-    .collection-scroll_pin {
-      position: sticky;
-      top: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 100svh;
-      min-height: 34rem;
-      padding-block: clamp(6rem, 12svh, 7.5rem) clamp(1.5rem, 4svh, 3rem);
-      overflow-x: auto;
-      .pinned > & {
-        overflow-x: clip;
-      }
     }
 
     .collection-scroll_top {
-      position: sticky;
-      left: 0;
-      margin-bottom: clamp(1.75rem, 4svh, 3rem);
-      padding-inline: var(--site-margin);
+      display: flex;
+      justify-content: center;
+      padding: var(--section-space-medium) var(--site-margin) var(--space-7);
       text-align: center;
     }
 
-    .collection-scroll_names {
-      display: none;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--space-1) clamp(1.25rem, 2.6vw, 2.75rem);
-      margin-top: var(--space-3);
-      @media (width >= 48rem) {
-        display: flex;
-      }
-    }
-
-    .collection-scroll_name {
-      padding-block: var(--space-1);
-      color: var(--stone-500);
-      transition: color 600ms var(--hover-ease);
-      &:is(:hover, .current) {
-        color: var(--text);
-      }
-    }
-
-    .collection-scroll_track {
-      display: flex;
-      gap: var(--site-gutter);
-      width: max-content;
-      padding-inline: max(
-        var(--site-margin),
-        (100vw - var(--max-width-main)) / 2
-      );
-    }
-
-    .collection-scroll_card {
-      flex: none;
-      width: 84vw;
-      @media (width >= 48rem) {
-        width: min(50rem, 70vw);
-      }
-    }
-
-    .collection-scroll_link {
-      display: grid;
-      gap: var(--space-2) var(--space-5);
-      align-items: end;
-      @media (width >= 48rem) {
-        grid-template-columns: minmax(0, 1fr) auto;
-      }
-      @media (hover: hover) {
-        &:hover {
-          & .collection-scroll_zoom {
-            scale: 1.04;
-          }
-          & .collection-scroll_more::after {
-            scale: 1.45 1;
-          }
-        }
-      }
-    }
-
-    .collection-scroll_photo {
+    /* Without the scroll effect, the six stand one under the other. */
+    .collection-scroll_item {
       position: relative;
-      grid-column: 1 / -1;
-      /* The heading, the photo and its text always fit one screen together. */
-      height: clamp(14rem, 100svh - 24rem, 36rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: start;
+      gap: var(--space-4);
+      min-height: 85svh;
+      padding: var(--_edge);
+      color: var(--on-photo);
+    }
+
+    /* Every photo is a print with its own thick white border. */
+    .collection-scroll_photo {
+      position: absolute;
+      inset: 0;
       overflow: clip;
-      @media (width >= 48rem) {
-        height: clamp(14rem, 100svh - 27.75rem, 36rem);
+      border: var(--_mat) solid var(--print);
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          color-mix(in srgb, var(--shade) 12%, transparent) 20%,
+          color-mix(in srgb, var(--shade) 64%, transparent) 60%,
+          color-mix(in srgb, var(--shade) 72%, transparent)
+        );
       }
     }
 
     .collection-scroll_zoom {
-      height: 100%;
-      transition: scale 1600ms var(--hover-ease);
+      position: absolute;
+      inset: 0;
     }
 
-    .collection-scroll_text {
+    .collection-scroll_title {
+      position: relative;
+      font-family: var(--secondary-family);
+      font-size: var(--_title-size);
+      font-weight: var(--secondary-regular);
+      line-height: var(--line-height-medium);
+      letter-spacing: var(--letter-spacing-tight);
+      white-space: nowrap;
+      color: inherit;
+      & em {
+        color: inherit;
+      }
+    }
+
+    .collection-scroll_body {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: var(--space-1);
+      align-items: start;
+      gap: var(--space-5);
+      max-width: 34rem;
+      background: none;
+      color: inherit;
       & > p {
-        max-width: 34rem;
-        color: var(--text-2);
-      }
-      & > h3 {
-        color: var(--heading);
+        font-size: 0.92em;
+        line-height: var(--line-height-huge);
       }
     }
 
-    .collection-scroll_more {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-3);
-      color: var(--link-text);
-      &::after {
-        content: "";
-        width: 3.5rem;
+    .collection-scroll_line {
+      display: none;
+    }
+
+    .pinned {
+      & .collection-scroll_run {
+        height: calc(100svh + (var(--_count) - 1) * 90svh);
+      }
+
+      & .collection-scroll_stage {
+        /* Always leaves room for the words and the button below the line. */
+        --_line: min(62%, 100% - 21rem);
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        min-height: 30rem;
+        overflow: clip;
+        color: var(--on-photo);
+        /* Arrives as a small print and grows to fill the screen. */
+        scale: calc(0.45 + var(--progress, 1) * 0.55);
+        transform-origin: top;
+        /* The border again on top, so the sliding titles pass behind it. */
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          border: var(--_mat) solid var(--print);
+          pointer-events: none;
+        }
+      }
+
+      & .collection-scroll_item {
+        display: block;
+        position: static;
+        min-height: 0;
+        padding: 0;
+      }
+
+      & .collection-scroll_photo {
+        opacity: 0;
+        transition: opacity 1100ms var(--curtain-ease);
+        & > .collection-scroll_zoom {
+          scale: 1.12;
+          transition: scale 2600ms var(--hover-ease);
+        }
+      }
+
+      & .shown > .collection-scroll_photo {
+        opacity: 1;
+      }
+
+      & .current > .collection-scroll_photo > .collection-scroll_zoom {
+        scale: 1;
+      }
+
+      & .collection-scroll_title {
+        position: absolute;
+        bottom: calc(100% - var(--_line) + var(--space-4));
+        left: var(--_edge);
+        z-index: 2;
+        opacity: 0;
+        transition: opacity 700ms ease;
+      }
+
+      & .collection-scroll_body {
+        position: absolute;
+        top: calc(var(--_line) + var(--space-5));
+        left: var(--_edge);
+        z-index: 2;
+        max-width: min(34rem, 100% - var(--_edge) * 2);
+        opacity: 0;
+        pointer-events: none;
+        translate: 0 1.75rem;
+        transition:
+          opacity 350ms ease,
+          translate 350ms ease;
+        @media (width >= 48rem) {
+          left: 50%;
+          max-width: min(34rem, 50% - var(--_edge));
+        }
+      }
+
+      & .collection-scroll_line {
+        position: absolute;
+        top: var(--_line);
+        inset-inline: var(--_edge);
+        z-index: 2;
+        display: block;
         height: var(--border-width);
-        background-color: currentcolor;
-        opacity: 0.7;
+        background-color: var(--on-photo-line);
+        scale: 0 1;
         transform-origin: left;
-        transition: scale var(--hover-duration) var(--hover-ease);
+        transition: scale 1400ms var(--hover-ease);
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background-color: var(--on-photo);
+          scale: var(--_done, 0) 1;
+          transform-origin: left;
+        }
+      }
+    }
+
+    /* The words wait until the photo has filled the screen. */
+    .pinned.open {
+      & .collection-scroll_title {
+        opacity: 0.4;
+      }
+      & .current > .collection-scroll_title {
+        opacity: 1;
+      }
+      & .current > .collection-scroll_body {
+        opacity: 1;
+        pointer-events: auto;
+        translate: 0 0;
+        transition:
+          opacity 900ms var(--hover-ease) 250ms,
+          translate 1200ms var(--hover-ease) 250ms;
+      }
+      & .collection-scroll_line {
+        scale: 1 1;
       }
     }
   }

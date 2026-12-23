@@ -41,6 +41,7 @@ const actions = await slotContent(Astro.slots);
       className,
     ]}
     aria-labelledby="hero-title"
+    data-progress={variant === "home" ? "leave" : undefined}
     {...rest}
   >
     <div class="hero-main_photo">
@@ -118,6 +119,10 @@ const actions = await slotContent(Astro.slots);
       position: absolute;
       inset: 0;
       z-index: -2;
+      /* The photo leaves more slowly than the page. */
+      .home > & {
+        translate: 0 calc(var(--progress, 0) * 18%);
+      }
     }
 
     .hero-main_content {
@@ -195,12 +200,36 @@ const actions = await slotContent(Astro.slots);
       .hero-main_actions {
         animation: hero-main-fade 1200ms var(--hover-ease) 800ms both;
       }
+
+      /* After the opening screen, the hero waits for its window. */
+      .opening .hero-main_wrap.home {
+        & .hero-main_photo {
+          animation-duration: 2600ms;
+          animation-delay: 1000ms;
+          animation-name: hero-main-open;
+        }
+        & .hero-main_line > span {
+          animation-delay: 2350ms;
+        }
+        & .hero-main_line:nth-child(2) > span {
+          animation-delay: 2500ms;
+        }
+        & :is(.hero-main_text, .hero-main_actions) {
+          animation-delay: 2800ms;
+        }
+      }
     }
   }
 
   @keyframes hero-main-settle {
     from {
       scale: 1.08;
+    }
+  }
+
+  @keyframes hero-main-open {
+    from {
+      scale: 1.3;
     }
   }
 

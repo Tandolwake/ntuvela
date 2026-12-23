@@ -109,6 +109,21 @@ const { render = true } = Astro.props;
       }
     }
 
+    /* A photo drawn up from its lower edge, as its picture settles. */
+    .motion [data-motion="unveil"] {
+      & > .motion_photo {
+        clip-path: inset(100% 0 0);
+        scale: 1.18;
+        transition:
+          clip-path 1500ms var(--hover-ease),
+          scale 2200ms var(--hover-ease);
+      }
+      &.motion-in > .motion_photo {
+        clip-path: inset(0);
+        scale: 1;
+      }
+    }
+
     .motion_photo {
       position: absolute;
       inset: 0;

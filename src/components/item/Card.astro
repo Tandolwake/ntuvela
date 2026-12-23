@@ -134,7 +134,13 @@ if (import.meta.env.DEV && render) {
   >
     {hasImage && (
       <div class="card_visual">
-        <Img src={image!} alt={imageAlt} variant="constrained" sizes={sizes} />
+        <Img
+          data-still
+          src={image!}
+          alt={imageAlt}
+          variant="constrained"
+          sizes={sizes}
+        />
         {variant === "cover" && <Overlay variant="gradient" />}
       </div>
     )}

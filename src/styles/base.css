@@ -297,6 +297,17 @@
   --ease: var(--hover-ease);
 }
 
+/* Calm scale: quieter headings with more room around them, so the photos lead. */
+:root.scale-calm {
+  --h1-max: 74;
+  --h2-min: 34;
+  --h2-max: 60;
+  --h3-min: 26;
+  --h3-max: 42;
+  --section-space-medium-min: 80;
+  --section-space-medium-max: 184;
+}
+
 /* Color themes
    Every light theme shares one set of colors; only the background differs, so
    neighboring sections can each sit on their own quiet tone. */

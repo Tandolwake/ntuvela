@@ -1,0 +1,401 @@
+---
+import type { ComponentProps } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Img from "@/components/media/Img.astro";
+import { HOSTED } from "@/data/hosts.ts";
+import { photo } from "@/utils/photo.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "id">;
+
+const { render = true, theme = "light", id = "who" } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+{render && (
+  <section
+    class:list={["host-cards_wrap", "surface", `theme-${theme}`]}
+    id={id}
+    aria-labelledby={titleId}
+    data-host-cards
+  >
+    <div class="host-cards_layout">
+      <div class="host-cards_side margin-trim">
+        <Heading id={titleId} data-motion="words">
+          Who we <em>host</em>
+        </Heading>
+        <Paragraph class="color-faded" maxWidth={44} data-motion="rise">
+          No two guests are alike. Students, academics and institutions travel
+          with us through <a href="/collection-global">NtuVela Global</a>.
+        </Paragraph>
+        <div
+          class="host-cards_names"
+          role="tablist"
+          aria-orientation="vertical"
+          aria-labelledby={titleId}
+          hidden
+        >
+          {HOSTED.map(({ title }, i) => (
+            <button
+              class="host-cards_name"
+              type="button"
+              role="tab"
+              id={`${id}-name-${i}`}
+              aria-controls={`${id}-card-${i}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              <span class="host-cards_label">{title}</span>
+              <!-- Two secretary bird footprints, walking toward the card. -->
+              <svg
+                class="host-cards_tracks"
+                viewBox="0 0 30 16"
+                aria-hidden="true"
+              >
+                <path d="M2 11h10M8 11l4.2-3.6M8 11l4.2 3.6" />
+                <path d="M17 5h10M23 5l4.2-3.6M23 5l4.2 3.6" />
+              </svg>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="host-cards_stack" data-motion="rise">
+        {HOSTED.map(({ photo: name, title, text }, i) => (
+          <div
+            class:list={["host-cards_card", i === 0 && "current"]}
+            id={`${id}-card-${i}`}
+            data-layer
+          >
+            <div class="host-cards_photo">
+              <div class="host-cards_zoom">
+                <Img
+                  src={photo(name)}
+                  variant="constrained"
+                  sizes="(width >= 64rem) 50vw, 100vw"
+                  fill
+                />
+              </div>
+            </div>
+            <div class="host-cards_text">
+              <h3 class="host-cards_title text-style-h4">{title}</h3>
+              <p>{text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  /* Long enough that a mouse crossing the names on its way to the card
+     doesn't change it. */
+  const HOVER_WAIT = 140;
+
+  document
+    .querySelectorAll<HTMLElement>("[data-host-cards]")
+    .forEach((section) => {
+      const list = section.querySelector<HTMLElement>(".host-cards_names");
+      const names = [
+        ...section.querySelectorAll<HTMLButtonElement>(".host-cards_name"),
+      ];
+      const cards = [
+        ...section.querySelectorAll<HTMLElement>(".host-cards_card"),
+      ];
+      if (!list || names.length !== cards.length) return;
+
+      let current = 0;
+      let waiting: number | undefined;
+
+      const show = (next: number) => {
+        clearTimeout(waiting);
+        if (next === current) return;
+        cards.forEach((card, i) => {
+          card.classList.toggle("current", i === next);
+          card.classList.toggle("previous", i === current);
+        });
+        names.forEach((name, i) => {
+          name.setAttribute("aria-selected", String(i === next));
+          name.tabIndex = i === next ? 0 : -1;
+        });
+        current = next;
+      };
+
+      cards.forEach((card, i) => {
+        card.setAttribute("role", "tabpanel");
+        card.setAttribute("aria-labelledby", names[i]?.id ?? "");
+      });
+      names.forEach((name, i) => {
+        name.addEventListener("click", () => show(i));
+        name.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "mouse") return;
+          clearTimeout(waiting);
+          waiting = window.setTimeout(() => show(i), HOVER_WAIT);
+        });
+        name.addEventListener("pointerleave", () => clearTimeout(waiting));
+      });
+      list.addEventListener("keydown", (event) => {
+        const last = names.length - 1;
+        const next = {
+          ArrowDown: current === last ? 0 : current + 1,
+          ArrowUp: current === 0 ? last : current - 1,
+          Home: 0,
+          End: last,
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        show(next);
+        names[next]?.focus({ preventScroll: true });
+      });
+
+      list.hidden = false;
+      section.classList.add("picking");
+    });
+</script>
+
+<style is:global>
+  @layer components {
+    .host-cards_wrap {
+      --_mat: clamp(0.625rem, 1vw, 1rem);
+      display: block;
+      padding: var(--section-space-medium) var(--site-margin);
+      &.picking {
+        padding-block: var(--space-7) var(--space-5);
+        @media (width >= 64rem) {
+          /* Clears the menu bar, so the section fits even while it shows. */
+          padding-block: min(var(--nav-height) + var(--space-1), 12svh);
+        }
+      }
+    }
+
+    .host-cards_layout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      width: 100%;
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+      .picking > & {
+        gap: var(--space-4);
+        min-height: calc(100svh - var(--space-7) - var(--space-5));
+        @media (width >= 64rem) {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+          gap: clamp(3rem, 7vw, 7.5rem);
+          min-height: min(
+            100svh - 2 * min(var(--nav-height) + var(--space-1), 12svh),
+            56rem
+          );
+        }
+      }
+    }
+
+    .host-cards_side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-3);
+    }
+
+    .host-cards_names {
+      display: flex;
+      flex-direction: column;
+      @media (width >= 64rem) {
+        margin-top: min(var(--space-6), 4svh);
+      }
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    .host-cards_name {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 0.28em 0;
+      background: none;
+      color: var(--text-2);
+      font-family: var(--secondary-family);
+      font-size: var(--text-large);
+      line-height: var(--line-height-large);
+      text-align: start;
+      cursor: pointer;
+      transition: color var(--hover-duration) var(--hover-ease);
+      @media (width >= 64rem) {
+        padding-block: min(0.45em, 1.5svh);
+        color: var(--border-strong);
+        font-size: clamp(1.5rem, min(3.5svh, 2vw), 2.25rem);
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: var(--border-width);
+        background-color: var(--accent);
+        scale: 0 1;
+        transform-origin: left;
+        transition: scale 900ms var(--hover-ease);
+      }
+      &:hover,
+      &[aria-selected="true"] {
+        color: var(--heading);
+      }
+      &[aria-selected="true"]::after {
+        scale: 1 1;
+      }
+    }
+
+    .host-cards_tracks {
+      flex: none;
+      width: 1.9em;
+      max-width: 3rem;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      & > path {
+        opacity: 0;
+        transition: opacity 300ms ease;
+      }
+      [aria-selected="true"] > & > path {
+        opacity: 1;
+        transition-delay: 250ms;
+        &:last-child {
+          transition-delay: 480ms;
+        }
+      }
+    }
+
+    .host-cards_stack {
+      display: grid;
+      gap: var(--space-5);
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .picking & {
+        flex: 1;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 18rem;
+        box-shadow: var(--shadow-print);
+      }
+    }
+
+    /* Each card is a print: a white border, the photo, and words below it. */
+    .host-cards_card {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: var(--_mat);
+      background-color: var(--print);
+      color: var(--on-print);
+      .picking & {
+        grid-area: 1 / 1;
+        visibility: hidden;
+        &.previous {
+          visibility: visible;
+        }
+        &.current {
+          z-index: 1;
+          visibility: visible;
+        }
+      }
+    }
+
+    .host-cards_photo {
+      position: relative;
+      flex: 1;
+      min-height: 9rem;
+      overflow: clip;
+      .host-cards_wrap:not(.picking) & {
+        flex: none;
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    .host-cards_zoom {
+      position: absolute;
+      inset: 0;
+    }
+
+    .host-cards_text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding: var(--space-4) var(--space-2) var(--space-3);
+      & > p {
+        max-width: 36rem;
+      }
+      .picking & {
+        /* The same height for all six, so the photo never changes size. */
+        min-height: calc(3lh + var(--space-3) * 2);
+        padding-block: var(--space-3);
+        /* On small screens the words sit above the photo, and on wide ones
+           they stay narrow, so the chat bird never covers them. */
+        @media (width < 64rem) {
+          order: -1;
+        }
+        @media (width >= 64rem) {
+          min-height: calc(3lh + var(--space-4) + var(--space-2));
+          padding-block: var(--space-4) var(--space-2);
+          & > p {
+            max-width: 26rem;
+          }
+        }
+      }
+    }
+
+    /* The chosen name on the left is the card's title. */
+    .host-cards_title {
+      color: var(--heading);
+      .picking & {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* The new card is drawn up over the one before. */
+      .previous ~ .host-cards_card.current,
+      .host-cards_card.current:has(~ .previous) {
+        animation: host-cards-draw 1100ms var(--hover-ease) both;
+        & .host-cards_zoom {
+          animation: host-cards-settle 1800ms var(--hover-ease) both;
+        }
+        & .host-cards_text > p {
+          animation: host-cards-words 900ms var(--hover-ease) 250ms both;
+        }
+      }
+    }
+
+    @keyframes host-cards-draw {
+      from {
+        clip-path: inset(100% 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+
+    @keyframes host-cards-settle {
+      from {
+        scale: 1.16;
+      }
+      to {
+        scale: 1;
+      }
+    }
+
+    @keyframes host-cards-words {
+      from {
+        opacity: 0;
+        translate: 0 1rem;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+</style>

@@ -16,7 +16,7 @@ export interface CollectionLine {
   title: string;
   description: string;
   tagline: string;
-  /** Homepage card. */
+  /** On the homepage photo. */
   cardText: string;
   /** Tile on the Create My Journey form. */
   formText: string;
@@ -41,7 +41,8 @@ export const COLLECTION: CollectionLine[] = [
     description:
       "Safaris, game reserves and nature retreats in South Africa, planned around you by NtuVela. Out at first light with a ranger who reads tracks in the sand, and back on the deck when the day gets hot.",
     tagline: "Safaris, game reserves and nature retreats.",
-    cardText: "Out at first light with a ranger who reads tracks in the sand.",
+    cardText:
+      "Safaris, game reserves and nature retreats. You're out at first light with a ranger who reads tracks in the sand, and back on the deck when the day gets hot. Go by open vehicle or walk with a qualified guide, and take the children to a malaria-free reserve.",
     formText: "Safaris, game reserves and nature retreats",
     photo: "game-drive",
     photoAlt: "A guide driving an open vehicle along a bush track",
@@ -115,7 +116,7 @@ export const COLLECTION: CollectionLine[] = [
       "Heritage, township, rural and cultural journeys in South Africa, planned around you by NtuVela. Walk Vilakazi Street in Soweto, share a meal in a family home in the Eastern Cape and hear the history from people who lived it.",
     tagline: "Heritage, township, rural and cultural journeys.",
     cardText:
-      "Heritage, township and rural journeys, and the people behind them.",
+      "Heritage, township, rural and cultural journeys. Walk Vilakazi Street in Soweto, share a meal in a family home in the Eastern Cape, and hear the history from people who lived it. It's for anyone who wants to understand the country, not only see it.",
     formText: "Heritage, township, rural and cultural journeys",
     photo: "bo-kaap",
     photoAlt: "Brightly painted houses along a street in the Bo-Kaap",
@@ -203,7 +204,7 @@ export const COLLECTION: CollectionLine[] = [
       "Culinary journeys, wine and private dining in South Africa, planned around you by NtuVela. Cellar doors in Franschhoek and Stellenbosch, a tasting before lunch and a long table under old oaks.",
     tagline: "Culinary journeys, wine and private dining.",
     cardText:
-      "Cellar doors, a chef at your table and lunch that runs long under old oaks.",
+      "Culinary journeys, wine and private dining. Cellar doors in Franschhoek and Stellenbosch, a tasting before lunch and a long table under old oaks. Dietary needs are planned in from the start, so everyone at the table can enjoy it.",
     formText: "Culinary journeys, wine and private dining",
     photo: "long-lunch",
     photoAlt: "Friends and family laughing over a long lunch",
@@ -290,7 +291,7 @@ export const COLLECTION: CollectionLine[] = [
       "Luxury stays and exclusive experiences in South Africa, planned around you by NtuVela. A bath on the deck with the bushveld below, a villa above the Atlantic and service that notices what you need.",
     tagline: "Luxury stays and exclusive experiences.",
     cardText:
-      "Exceptional stays, and service that notices what you need before you ask.",
+      "Luxury stays and exclusive experiences. A bath on the deck with the bushveld below, a villa above the Atlantic, and service that notices what you need before you ask. Private guides and drivers look after you throughout.",
     formText: "Luxury stays and exclusive experiences",
     photo: "lodge-suite",
     photoAlt: "A thatched lodge suite with a four-poster bed and a chandelier",
@@ -377,7 +378,8 @@ export const COLLECTION: CollectionLine[] = [
     description:
       "Educational travel and student mobility in South Africa, planned around you by NtuVela. For international students, academics and institutions: accommodation, airport transfers, orientation and cultural tours.",
     tagline: "Educational travel and student mobility.",
-    cardText: "Educational travel for students, academics and institutions.",
+    cardText:
+      "Educational travel and student mobility, for international students, academics and institutions. We help with accommodation, airport transfers, orientation and cultural tours, and prepare quotes and invoices your institution or funder can use.",
     formText: "Educational travel and student mobility",
     photo: "lions-head-clouds",
     photoAlt:
@@ -464,7 +466,8 @@ export const COLLECTION: CollectionLine[] = [
     description:
       "Wellness, romance and rest in South Africa, planned around you by NtuVela. Spa days in the Winelands, a honeymoon on the Garden Route, or a week in the Drakensberg with nothing planned.",
     tagline: "Wellness, romance and rest.",
-    cardText: "Wellness, romance and rest, with nothing planned but the view.",
+    cardText:
+      "Wellness, romance and rest. Spa days in the Winelands, a honeymoon on the Garden Route, or a week in the Drakensberg with nothing planned. You move less and stay longer, so there's time to slow down.",
     formText: "Wellness, romance and rest",
     photo: "blyde-canyon",
     photoAlt: "The Blyde River Canyon in soft morning light",
