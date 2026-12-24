@@ -1,6 +1,7 @@
 ---
 import Img from "@/components/media/Img.astro";
 import ridge from "@/assets/img/ridge-cut.webp";
+import { letters } from "@/data/logo.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -8,6 +9,9 @@ interface Props {
 }
 
 const { render = true } = Astro.props;
+
+/** The logo without its TM, in two halves that rise one after the other. */
+const halves = [letters.slice(0, 3), letters.slice(3)];
 ---
 
 {render && (
@@ -19,8 +23,15 @@ const { render = true } = Astro.props;
         We don't fit you into a journey. We design the journey to fit you.
       </p>
       <h2 id="name-title" class="name-rise_name" aria-label="NtuVela">
-        <span>Ntu</span>
-        <em>Vela</em>
+        <svg viewBox="0 0 4494 712" aria-hidden="true" focusable="false">
+          {halves.map((half) => (
+            <g>
+              {half.map((d) => (
+                <path d={d} fill-rule="evenodd" />
+              ))}
+            </g>
+          ))}
+        </svg>
       </h2>
     </div>
     <div class="name-rise_ridge">
@@ -37,13 +48,13 @@ const { render = true } = Astro.props;
 )}
 
 <script>
-  /** How far each half of the name starts below its place, in parts of its own height. */
-  const DEPTH = 0.85;
+  /** How far each half of the name starts below its place, in parts of the logo's height. */
+  const DEPTH = 1.1;
 
   const layout = document.querySelector<HTMLElement>(".name-rise_layout");
   const ridge = document.querySelector<HTMLElement>(".name-rise_ridge");
   const halves = [
-    ...document.querySelectorAll<HTMLElement>(".name-rise_name > *"),
+    ...document.querySelectorAll<SVGGElement>(".name-rise_name g"),
   ];
 
   if (
@@ -90,11 +101,11 @@ const { render = true } = Astro.props;
       padding-block: var(--section-space-medium);
     }
 
-    /* The second column starts exactly where "Vela" starts in the name below. */
+    /* The second column starts exactly where the V starts in the logo below. */
     .name-rise_layout {
       container-type: inline-size;
       display: grid;
-      grid-template-columns: 47.4% minmax(0, 1fr);
+      grid-template-columns: 45.7% minmax(0, 1fr);
       width: var(--site-width);
       max-width: var(--max-width-main);
       margin-inline: auto;
@@ -126,17 +137,16 @@ const { render = true } = Astro.props;
 
     .name-rise_name {
       grid-column: 1 / -1;
-      font-family: var(--secondary-family);
-      margin-inline-start: -1.25cqw; /* The N's own side space, so its stem meets the grid. */
-      font-size: 30cqw;
-      font-weight: var(--secondary-regular);
-      line-height: 1;
-      margin-top: -0.05em;
-      letter-spacing: var(--letter-spacing-tight);
-      white-space: nowrap;
+      margin-top: var(--space-5);
       color: var(--heading);
-      & > * {
-        display: inline-block;
+      & svg {
+        display: block;
+        overflow: visible;
+        width: 100%;
+        fill: currentcolor;
+      }
+      & g {
+        transform-box: view-box;
       }
     }
 
@@ -145,7 +155,7 @@ const { render = true } = Astro.props;
       aspect-ratio: 2800 / 1100;
       min-height: 17rem;
       width: 100%;
-      margin-top: -7vw;
+      margin-top: -4.5vw;
     }
 
     .name-rise_wrap .name-rise_photo {
