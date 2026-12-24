@@ -6,9 +6,9 @@
 @media (hover:hover){.nvch-launch:hover{background:var(--slate);color:var(--on-dark)}}
 .nvch-open .nvch-launch{translate:110% 0;visibility:hidden;transition:translate .6s var(--ease),visibility 0s .6s} /* hides late but shows at once, so it can take the focus back */
 
-/* clicked: Nosiba rises beside the greeting. The bird sits in a Forest circle; --d is the circle's width and the photo is cut to match it */
+/* clicked: Nosiba rises beside the greeting. Nosiba's portrait fills the circle; --d is its width */
 .nvch-bird{--d:4.25rem;position:relative;flex:none;display:block;width:var(--d);height:var(--d);border-radius:50%;background:var(--slate)}
-.nvch-bird img{position:absolute;left:calc(var(--d)*-.18);bottom:0;width:calc(var(--d)*1.36);max-width:none;height:auto}
+.nvch-bird img{display:block;width:100%;height:100%;border-radius:50%}
 .nvch-hello{right:var(--edge);bottom:calc(var(--edge) + var(--consent-h,0px));display:flex;align-items:center;gap:1.1rem;cursor:pointer}
 .nvch-hello[hidden]{display:none}
 .nvch-hello p{margin:0;padding:.85rem 1.2rem;background:var(--paper);box-shadow:0 .5rem 1.75rem color-mix(in srgb,var(--ink) 14%,transparent);color:var(--slate);font:400 1.2rem/1.2 var(--serif);white-space:nowrap;animation:nvch-word .7s var(--ease) .45s both}
