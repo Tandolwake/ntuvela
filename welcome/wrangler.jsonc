@@ -1,0 +1,7 @@
+{
+  // The welcome page's own Cloudflare Pages settings. Without this file Cloudflare
+  // reads the main site's wrangler.jsonc one folder up and the deployment fails.
+  "name": "ntuvela-welcome",
+  "pages_build_output_dir": "./",
+  "compatibility_date": "2026-12-01"
+}

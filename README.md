@@ -39,6 +39,15 @@ Rules for building with Lumos are in `LUMOS.md`.
 - Every `*.pages.dev` address is `noindex`.
 - `/collection`, `/journeys` and `/educational-travel` are forwarding pages for old links.
 
+## Welcome page (`welcome/`)
+
+The page on ntuvela.com while the website is under maintenance. Plain HTML, separate from the Astro site and not part of `dist/`.
+
+- It has its own Cloudflare Pages project, so staging is untouched: `ntuvela-welcome`, production branch `main`, no build command, root directory `welcome`. `welcome/wrangler.jsonc` publishes the folder as it is; keep that file, or Cloudflare picks up the main site's settings.
+- The words never say or hint that the site is being built or is about to launch (the client's wish).
+- The first version had a countdown. To bring it back, take it from commit `984f731`.
+- **When the full site goes live:** remove `ntuvela.com` and `www.ntuvela.com` from the welcome project's custom domains and add them to the `ntuvela` project. Touch no other DNS record: the mailboxes and Resend run on the same domain.
+
 ## Before launch
 
 - Set `IN_REVIEW` to `false` in `src/consts.ts`. Until then every page carries `noindex`.

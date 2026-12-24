@@ -1,0 +1,316 @@
+/* The welcome page on ntuvela.com while the website is under maintenance.
+   Colours, type and motion follow src/styles/base.css and HeroMain. */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display-italic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --white: #ffffff;
+  --ivory: #f8f4eb;
+  --hairline: #ddd1bd;
+  --stone: #57534b;
+  --forest: #203d32;
+  --forest-deep: #1a3329;
+  --charcoal: #262626;
+  --gold-deep: #7a6436;
+  /* Space between lines of the panel. Follows the screen height, so the whole
+     page, footer included, stays in one view. */
+  --gap: clamp(0.75rem, 2.2svh, 1.25rem);
+  --edge: max(clamp(1.25rem, 5vw, 5rem), (100vw - 107.5rem) / 2);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sweep: cubic-bezier(0.65, 0, 0.35, 1);
+  --serif: "Playfair Display", georgia, serif;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--white);
+  color: var(--stone);
+  font: 400 clamp(1rem, 0.95rem + 0.2vw, 1.125rem) / 1.65 "Montserrat", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: clamp(3.75rem, 10svh, 5.75rem);
+  padding-inline: var(--edge);
+  border-bottom: 1px solid var(--hairline);
+}
+.header_logo {
+  font: 500 clamp(1.6rem, 1.35rem + 0.65vw, 1.95rem) / 1 var(--serif);
+  color: var(--forest);
+}
+.header_line {
+  font-size: 0.875rem;
+  color: var(--charcoal);
+}
+
+/* The words on white, the photo beside them (above them on phones). The photo
+   position keeps the arch in view in every crop. */
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-rows: minmax(clamp(5rem, 15svh, 12rem), 1fr) auto;
+  overflow: clip;
+}
+.hero_window {
+  position: relative;
+  overflow: clip;
+}
+.hero_photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 68%;
+}
+
+.panel {
+  position: relative;
+  padding: clamp(1.1rem, 3svh, 2.5rem) var(--edge);
+  background: var(--white);
+}
+.panel_heading {
+  font: 400 clamp(2.4rem, 1.7rem + 2.7vw, 4.25rem) / 1.08 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+.panel_line {
+  display: block;
+  overflow: clip;
+  padding-block: 0.06em 0.2em;
+  margin-block: -0.06em -0.2em;
+}
+.panel_line > span {
+  display: inline-block;
+}
+.panel_body {
+  max-width: 35rem;
+  margin-top: var(--gap);
+  text-wrap: pretty;
+}
+.panel_body p + p {
+  margin-top: var(--gap);
+}
+.panel_sign {
+  font-family: var(--serif);
+  font-size: 1.25em;
+  line-height: 1.4;
+  color: var(--forest);
+}
+
+.panel_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 2.5rem;
+  margin-top: calc(var(--gap) * 1.5);
+}
+.button,
+.link {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.button {
+  padding: clamp(0.9rem, 2svh, 1.15rem) 2rem;
+  background: linear-gradient(var(--charcoal), var(--charcoal)) left / 0% 100% no-repeat var(--forest);
+  color: var(--ivory);
+  transition: background-size 700ms var(--sweep);
+}
+.button:hover,
+.button:focus-visible {
+  background-size: 100% 100%;
+}
+.link {
+  padding-block: 0.75rem 0.35rem;
+  background: linear-gradient(currentcolor, currentcolor) left bottom / 100% 1px no-repeat;
+  color: var(--forest);
+  transition: background-size 500ms var(--sweep);
+}
+.link:hover {
+  background-size: 35% 1px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2.5rem;
+  padding: clamp(0.8rem, 2.4svh, 1.4rem) var(--edge);
+  background: var(--forest-deep);
+  color: color-mix(in srgb, var(--ivory) 82%, transparent);
+  font-size: 0.875rem;
+}
+.footer_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  list-style: none;
+}
+.footer a {
+  display: inline-block;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color 500ms var(--ease);
+}
+.footer a:hover {
+  text-decoration-color: currentcolor;
+}
+.footer :focus-visible {
+  outline-color: var(--ivory);
+}
+
+@media (width < 48rem) {
+  .footer_list {
+    gap: 0.25rem 1rem;
+  }
+  .footer_name {
+    display: none;
+  }
+}
+/* Phones with a short screen */
+@media (width < 48rem) and (height < 54rem) {
+  body {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .header {
+    min-height: 3.25rem;
+  }
+  .footer {
+    font-size: 0.8125rem;
+  }
+  .panel_heading {
+    font-size: 2rem;
+  }
+}
+@media (width < 24rem) {
+  .header_line {
+    font-size: 0.75rem;
+  }
+  .button,
+  .link {
+    letter-spacing: 0.1em;
+  }
+  .button {
+    padding-inline: 1.4rem;
+  }
+  .panel_actions {
+    column-gap: 1.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .hero {
+    grid-template: 1fr / repeat(2, minmax(0, 1fr));
+  }
+  .hero_window {
+    grid-column: 2;
+  }
+  .panel {
+    grid-area: 1 / 1;
+    align-self: center;
+    padding-block: clamp(1.25rem, 4svh, 4rem);
+    padding-inline-end: 3.5rem;
+  }
+}
+/* Laptop screens */
+@media (width >= 64rem) and (height < 50rem) {
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .panel_heading {
+    font-size: clamp(2.25rem, 7svh, 3.4rem);
+  }
+}
+@media (width >= 64rem) and (height < 40rem), (64rem <= width < 80rem) and (height < 50rem) {
+  body {
+    font-size: 0.9375rem;
+  }
+  .panel_heading {
+    font-size: min(3.7vw, 7svh);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero_photo {
+    animation: settle 2700ms var(--ease) both;
+  }
+  .panel_line > span {
+    animation: rise 1400ms var(--ease) 300ms both;
+  }
+  .panel_line:nth-child(2) > span {
+    animation-delay: 440ms;
+  }
+  .panel_body,
+  .panel_actions {
+    animation: fade 1200ms var(--ease) 650ms both;
+  }
+}
+@keyframes settle {
+  from {
+    scale: 1.08;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 130%;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
