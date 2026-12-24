@@ -50,7 +50,7 @@ The page on ntuvela.com while the website is under maintenance. Plain HTML, sepa
 
 ## Before launch
 
-- Set `IN_REVIEW` to `false` in `src/consts.ts`. Until then every page carries `noindex`.
+- Set `IN_REVIEW` to `false` in `src/consts.ts`. Until then every page carries `noindex`. It also moves the link preview addresses from staging to ntuvela.com.
 - Legal pages are drafts for review by a South African attorney. Highlighted `[...]` items need real company details. Update `LEGAL_UPDATED` when the text changes.
 - Google Analytics: put the GA4 measurement ID in `GA_ID` in `src/consts.ts`. It loads only after a visitor accepts in the cookie bar.
 - Both forms post to `functions/api/journey.js`, which emails bookings@ntuvela.com through Resend. It needs the secret `RESEND_API_KEY` in the Pages project. Until that is set the form says it didn't send. Never put the key in this repository.

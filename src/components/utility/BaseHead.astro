@@ -1,8 +1,13 @@
 ---
-import { Font, getImage } from "astro:assets";
-import { SITE_DESCRIPTION, SITE_NAME } from "@/consts.ts";
+import { Font } from "astro:assets";
+import {
+  SHARE_IMAGE,
+  SHARE_IMAGE_ALT,
+  SHARE_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+} from "@/consts.ts";
 import { cleanPath, isNoindexRoute, pageSchema } from "@/utils/seo.ts";
-import { photo } from "@/utils/photo.ts";
 import type { SeoProps } from "@/types.ts";
 
 type Props = SeoProps;
@@ -10,7 +15,6 @@ type Props = SeoProps;
 const {
   title,
   description = SITE_DESCRIPTION,
-  shareImage = photo("hero-lodge"),
   noindex,
   crumbs = [],
   schema,
@@ -19,14 +23,8 @@ const {
 const path = cleanPath(Astro.url.pathname);
 const isNoindex = noindex ?? isNoindexRoute(path);
 const canonical = new URL(path, Astro.site);
-const card = await getImage({
-  src: shareImage,
-  width: 1200,
-  height: 630,
-  fit: "cover",
-  format: "jpg",
-});
-const socialImage = new URL(card.src, Astro.site);
+const shareUrl = new URL(path, SHARE_URL);
+const socialImage = new URL(SHARE_IMAGE, SHARE_URL);
 const jsonLd = JSON.stringify(pageSchema(path, crumbs, schema)).replace(
   /</g,
   "\\u003c",
@@ -53,8 +51,10 @@ const jsonLd = JSON.stringify(pageSchema(path, crumbs, schema)).replace(
 <meta property="og:locale" content="en_ZA" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+<meta property="og:url" content={shareUrl} />
 <meta property="og:image" content={socialImage} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content={SHARE_IMAGE_ALT} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
