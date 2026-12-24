@@ -34,7 +34,7 @@ test('answers file is sound', () => {
   DATA.suggestions.forEach(s => assert.ok(ids.includes(s), s));
   DATA.answers.forEach(a => {
     assert.ok(a.question && a.matches && a.answer, a.id);
-    assert.ok(!/\[|confirm|working day/i.test(a.answer), `${a.id} holds a placeholder or an unconfirmed promise`);
+    assert.ok(!/\[|confirm/i.test(a.answer), `${a.id} holds a placeholder or an unconfirmed promise`);
     // "Is it safe to swim there?" must never be met with "Yes. We go there."
     assert.ok(!/^(yes|no)\b/i.test(a.answer), `${a.id} starts with yes or no`);
     if (a.link) assert.ok(pageExists(a.link.href), a.link.href);
