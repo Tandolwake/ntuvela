@@ -84,7 +84,7 @@ export function confirmation(d, email, site) {
 
   const hello = name ? `${name},` : 'Hello,', glad = "we're so glad you wrote.";
   const got = "Your enquiry has reached us, and it's in good hands. We'll read every word you wrote and write back to you personally.";
-  const more = "If something else comes to mind, a birthday along the way, a favourite dish, a place you've wanted to see since you were small, just reply to this email. Those are the details we love most.";
+  const more = "If something else comes to mind, just reply to this email. We'd love to hear it.";
   const picture = 'We can already start to picture it.';
   const ps = "If you didn't send us an enquiry, someone may have typed your address by mistake. You can ignore this email.";
 
