@@ -1,7 +1,6 @@
 // Run: node --test tests/*.test.mjs   (Node 22+). Uses a stand-in for the model and for Resend; nothing is sent.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import { readFileSync, existsSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 
