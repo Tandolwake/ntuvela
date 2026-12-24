@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
-import HostLetter from "@/components/content/HostLetter.astro";
+import WhyLetter from "@/components/content/WhyLetter.astro";
 import Card from "@/components/item/Card.astro";
 import BirdBand from "@/components/section/BirdBand.astro";
 import ClosingPanel from "@/components/section/ClosingPanel.astro";
@@ -21,7 +21,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
 
 <BaseLayout
   title="Our Story · The meaning of NtuVela"
-  description="NtuVela means a person, emerging. Meet Andy and Libalele and the values behind personalised travel in South Africa, designed around each guest."
+  description="NtuVela means a person, emerging. Read why we started and the values behind personalised travel in South Africa, designed around each guest."
   shareImage={photo("canyon-traveller")}
   crumbs={crumbs}
   schema={{ "@type": "AboutPage", name: "Our Story", about: ORG_REF }}
@@ -84,9 +84,9 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
     </Grid>
   </Section>
 
-  <!-- Your hosts -->
-  <Section theme="white" id="hosts" aria-labelledby="hosts-title">
-    <HostLetter headingId="hosts-title" />
+  <!-- Why we started -->
+  <Section theme="white" id="why" aria-labelledby="why-title">
+    <WhyLetter headingId="why-title" />
   </Section>
 
   <!-- Create My Journey -->
