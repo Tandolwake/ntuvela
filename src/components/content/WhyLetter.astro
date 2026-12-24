@@ -1,0 +1,84 @@
+---
+import LineList from "@/components/content/LineList.astro";
+import Img from "@/components/media/Img.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import { photo } from "@/utils/photo.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Element ID for the heading, so a section can point to it. */
+  headingId?: string;
+}
+
+const { render = true, headingId } = Astro.props;
+---
+
+{render && (
+  <div class="why-letter_wrap">
+    <div class="why-letter_photo" data-motion="unveil">
+      <Img
+        src={photo("rural-hills")}
+        alt="Round houses and a winding dirt road on green hills in warm evening light"
+        variant="constrained"
+        sizes="(width >= 64rem) 48vw, 92vw"
+        position="40% 50%"
+        fill
+      />
+    </div>
+    <div class="why-letter_text margin-trim" data-motion="rise">
+      <Heading id={headingId}>
+        Why we started <em>NtuVela</em>
+      </Heading>
+      <Paragraph variant="h5">
+        We at NtuVela started because a place should be felt, not only seen.
+      </Paragraph>
+      <LineList
+        items={[
+          "Because no two travellers are the same, and a journey should fit the person taking it.",
+          "Because Africa is best known through its people, their heritage and their stories.",
+          "Because being cared for is what you remember long after you're home.",
+        ]}
+      />
+      <Paragraph>
+        With us you're never just another traveller. You're our guest, and this
+        is your journey.
+      </Paragraph>
+    </div>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .why-letter_wrap {
+      display: grid;
+      gap: var(--space-6) var(--site-gutter);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .why-letter_photo {
+      position: relative;
+      aspect-ratio: 5 / 4;
+      overflow: clip;
+      @media (width >= 64rem) {
+        aspect-ratio: auto;
+        min-height: 38rem;
+      }
+    }
+
+    .why-letter_text {
+      display: flex;
+      flex-direction: column;
+      align-self: center;
+      gap: var(--space-5);
+      color: var(--text-2);
+      @media (width >= 64rem) {
+        padding-inline-start: var(--space-6);
+      }
+    }
+  }
+</style>

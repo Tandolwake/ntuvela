@@ -20,4 +20,4 @@ export const GA_ID = "";
 /** Public reCAPTCHA v3 site key. The secret key lives in Cloudflare. Without this the server refuses every enquiry. */
 export const RECAPTCHA_SITE_KEY = "6LcvZU4uAAAAAE9JNhcTwjgj2OMaZleHpHLpOBG6";
 /** Bump whenever the legal pages change. */
-export const LEGAL_UPDATED = "2026-12-21";
+export const LEGAL_UPDATED = "2026-12-24";

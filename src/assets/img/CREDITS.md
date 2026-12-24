@@ -28,8 +28,6 @@ Chosen on 20 Dec 2026 to match the brand strategy's mood: contemporary African l
 | trip-coast-to-coast.jpg     | photo-1680866514940-6383e638270e                               |                                          |
 | words-oak-road.jpg          | photo-1704037184953-89794b28d081                               |                                          |
 | invite-dusk.jpg             | photo-1581596326467-be575967dbfa                               |                                          |
-| host-andy.jpg               | photo-1767396857504-99375ab21c1a (stock stand-in for Andy)     |                                          |
-| host-libalele.jpg           | photo-1781040493590-2c73dd49f8b2 (stock stand-in for Libalele) |                                          |
 | region-kruger.jpg           | photo-1682397995089-c90be0061192                               |                                          |
 | region-kruger-elephants.jpg | photo-1559303971-79e61ad9750d                                  |                                          |
 | region-drakensberg.jpg      | photo-1542878909-b444d587c249                                  |                                          |
@@ -143,7 +141,7 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 | n/lions-head-clouds.jpg    | thomas-bennie-R1_Rt0Xz1_I-unsplash.jpg (Unsplash), cropped  | NtuVela Global cover and Educational Travel hero (22 Dec)           |
 | col-taste.jpg              | (existing)                                                  | NtuVela Taste cover now, replacing the vineyard photo (22 Dec)      |
 
-### More of Kwetu's new photos (22 Dec 2026: Kwetu asked to use all of them, replacing every older photo except the hosts' portraits)
+### More of Kwetu's new photos (22 Dec 2026: Kwetu asked to use all of them, replacing every older photo)
 
 | n/bo-kaap.jpg | AdobeStock_1147861019.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
 | n/secretary-bird.jpg | AdobeStock_1855193130.jpeg (Adobe Stock, supplied by Kwetu) | Collection pages and site-wide swaps |
@@ -354,3 +352,11 @@ Same colour treatment. The place in brackets is the one given on the photo's own
 - richtersveld-track.jpg: https://www.pexels.com/photo/6488343/ (Richtersveld, Northern Cape)
 - namaqua-fields.jpg: https://www.pexels.com/photo/5348052/ (Northern Cape)
 - golden-slopes.jpg: the same photo as before, now 2800px wide for the NtuVela Retreat hero
+
+## Our Story, "The bird that walks", 24 Dec 2026
+
+- secretary-bird-walking.jpg: https://unsplash.com/photos/a-secretarybird-stands-tall-in-dry-savanna-grass-G6fR3meETXg (Alida Mare, Kruger National Park), colours calmed
+
+## Our Story, the NtuVela name, 24 Dec 2026
+
+- ridge-cut.webp: golden-slopes.jpg (above) with its sky cut away, so the name can rise from behind the hills

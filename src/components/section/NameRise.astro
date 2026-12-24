@@ -1,0 +1,166 @@
+---
+import Img from "@/components/media/Img.astro";
+import ridge from "@/assets/img/ridge-cut.webp";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <section class="name-rise_wrap theme-light" aria-labelledby="name-title">
+    <div class="name-rise_layout" data-motion="emerge">
+      <p class="name-rise_ntu text-style-h4">a person</p>
+      <p class="name-rise_vela text-style-h4">to emerge</p>
+      <p class="name-rise_promise">
+        We don't fit you into a journey. We design the journey to fit you.
+      </p>
+      <h2 id="name-title" class="name-rise_name" aria-label="NtuVela">
+        <span>Ntu</span>
+        <em>Vela</em>
+      </h2>
+    </div>
+    <div class="name-rise_ridge">
+      <Img
+        src={ridge}
+        alt="Golden hills below the Drakensberg mountains in early light"
+        variant="full-width"
+        position="50% 0"
+        fill
+        class="name-rise_photo"
+      />
+    </div>
+  </section>
+)}
+
+<script>
+  /** How far each half of the name starts below its place, in parts of its own height. */
+  const DEPTH = 0.85;
+
+  const layout = document.querySelector<HTMLElement>(".name-rise_layout");
+  const ridge = document.querySelector<HTMLElement>(".name-rise_ridge");
+  const halves = [
+    ...document.querySelectorAll<HTMLElement>(".name-rise_name > *"),
+  ];
+
+  if (
+    layout &&
+    ridge &&
+    matchMedia("(prefers-reduced-motion: no-preference)").matches
+  ) {
+    let shown = -1;
+    let frame = 0;
+
+    /** 0 as the hills reach the foot of the screen, 1 once they are well inside it. */
+    const wanted = () => {
+      const top = ridge.getBoundingClientRect().top / innerHeight;
+      return Math.min(1, Math.max(0, (1 - top) / 0.4));
+    };
+
+    const draw = () => {
+      const goal = wanted();
+      shown = shown < 0 ? goal : shown + (goal - shown) * 0.14;
+      if (Math.abs(goal - shown) < 0.001) shown = goal;
+      for (const [index, half] of halves.entries()) {
+        // "Vela" follows a little behind "Ntu".
+        const part = Math.min(1, Math.max(0, (shown - index * 0.3) / 0.7));
+        const left = (1 - part) ** 2 * DEPTH * 100;
+        half.style.translate = `0 ${left.toFixed(2)}%`;
+      }
+      frame = requestAnimationFrame(draw);
+    };
+
+    new IntersectionObserver(
+      ([entry]) => {
+        cancelAnimationFrame(frame);
+        if (entry?.isIntersecting) frame = requestAnimationFrame(draw);
+      },
+      { rootMargin: "20% 0px" },
+    ).observe(layout.parentElement ?? layout);
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .name-rise_wrap {
+      overflow: clip;
+      padding-block: var(--section-space-medium);
+    }
+
+    /* The second column starts exactly where "Vela" starts in the name below. */
+    .name-rise_layout {
+      container-type: inline-size;
+      display: grid;
+      grid-template-columns: 47.4% minmax(0, 1fr);
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+    }
+
+    .name-rise_ntu,
+    .name-rise_vela {
+      grid-row: 2;
+      @media (width >= 48rem) {
+        grid-row: 1;
+      }
+      color: var(--heading);
+      font-style: italic;
+    }
+
+    .name-rise_promise {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      max-width: 26rem;
+      margin-bottom: var(--space-5);
+      @media (width >= 48rem) {
+        grid-column: 2;
+        grid-row: 2;
+        margin-block: var(--space-2) 0;
+      }
+      color: var(--text-2);
+      text-wrap: pretty;
+    }
+
+    .name-rise_name {
+      grid-column: 1 / -1;
+      font-family: var(--secondary-family);
+      margin-inline-start: -1.25cqw; /* The N's own side space, so its stem meets the grid. */
+      font-size: 30cqw;
+      font-weight: var(--secondary-regular);
+      line-height: 1;
+      margin-top: -0.05em;
+      letter-spacing: var(--letter-spacing-tight);
+      white-space: nowrap;
+      color: var(--heading);
+      & > * {
+        display: inline-block;
+      }
+    }
+
+    .name-rise_ridge {
+      position: relative;
+      aspect-ratio: 2800 / 1100;
+      min-height: 17rem;
+      width: 100%;
+      margin-top: -7vw;
+    }
+
+    .name-rise_wrap .name-rise_photo {
+      background: none;
+      object-fit: cover;
+    }
+
+    .motion [data-motion="emerge"] {
+      & p {
+        opacity: 0;
+        transition: opacity 1400ms ease;
+      }
+      &.motion-in p {
+        opacity: 1;
+      }
+    }
+  }
+</style>

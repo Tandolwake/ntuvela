@@ -40,10 +40,6 @@ const organization = {
   description: SITE_DESCRIPTION,
   areaServed: { "@type": "Country", name: "South Africa" },
   knowsLanguage: ["en"],
-  founder: [
-    { "@type": "Person", name: "Andiswa Mrasi", alternateName: "Andy" },
-    { "@type": "Person", name: "Libalele Mqoboli" },
-  ],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",

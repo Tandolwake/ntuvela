@@ -1,11 +1,12 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
-import HostLetter from "@/components/content/HostLetter.astro";
+import WhyLetter from "@/components/content/WhyLetter.astro";
 import Card from "@/components/item/Card.astro";
 import BirdBand from "@/components/section/BirdBand.astro";
 import ClosingPanel from "@/components/section/ClosingPanel.astro";
 import HeroMain from "@/components/section/HeroMain.astro";
+import NameRise from "@/components/section/NameRise.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
@@ -20,7 +21,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
 
 <BaseLayout
   title="Our Story · The meaning of NtuVela"
-  description="NtuVela means a person, emerging. Meet Andy and Libalele and the values behind personalised travel in South Africa, designed around each guest."
+  description="NtuVela means a person, emerging. Read why we started and the values behind personalised travel in South Africa, designed around each guest."
   shareImage={photo("canyon-traveller")}
   crumbs={crumbs}
   schema={{ "@type": "AboutPage", name: "Our Story", about: ORG_REF }}
@@ -36,43 +37,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
   <Breadcrumbs crumbs={crumbs} />
 
   <!-- The name -->
-  <Section theme="light" aria-labelledby="name-title">
-    <ContentWrapper variant="heading">
-      <Heading id="name-title" data-motion="words">
-        <em>Ntu</em>, a person.
-        <br />
-        <em>Vela</em>, to emerge.
-      </Heading>
-      <Paragraph slot="column2" data-motion="rise">
-        Ntu comes from Mntu, a person. Vela means to emerge, to appear, to show
-        yourself. Together they hold our promise: we don't fit you into a
-        journey, we design the journey to fit you.{" "}
-        <span class="review-note">[Libalele to confirm language notes]</span>
-      </Paragraph>
-    </ContentWrapper>
-    <Grid small={2}>
-      <Card
-        variant="panel"
-        ratio="5 / 4"
-        image={photo("care-walkway")}
-        imageAlt="A traveller walking a wooden boardwalk above the sea"
-        heading="<em>Ntu</em>"
-        text="a person"
-        sizes="(width >= 30rem) 48vw, 92vw"
-        data-motion="rise"
-      />
-      <Card
-        variant="panel"
-        ratio="5 / 4"
-        image={photo("coast-sunrise")}
-        imageAlt="The sun rising over a rocky coastline"
-        heading="<em>Vela</em>"
-        text="to emerge"
-        sizes="(width >= 30rem) 48vw, 92vw"
-        data-motion="rise"
-      />
-    </Grid>
-  </Section>
+  <NameRise />
 
   <!-- The secretary bird -->
   <BirdBand />
@@ -119,9 +84,9 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
     </Grid>
   </Section>
 
-  <!-- Your hosts -->
-  <Section theme="white" id="hosts" aria-labelledby="hosts-title">
-    <HostLetter headingId="hosts-title" />
+  <!-- Why we started -->
+  <Section theme="white" id="why" aria-labelledby="why-title">
+    <WhyLetter headingId="why-title" />
   </Section>
 
   <!-- Create My Journey -->
