@@ -14,7 +14,7 @@ import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { NINE_PROVINCES } from "@/data/destinations.ts";
-import { TOUCH_PREVIEW } from "@/data/touch.ts";
+import { TOUCH_PROMISES } from "@/data/touch.ts";
 import { photo } from "@/utils/photo.ts";
 ---
 
@@ -139,24 +139,24 @@ import { photo } from "@/utils/photo.ts";
       </Heading>
       <Fragment slot="column2">
         <Paragraph data-motion="rise">
-          We listen. We understand. We personalise. And then we go a little
-          further, from your first conversation to the day you're home, with one
-          person looking after you the whole way.
+          Travel is personal, so we keep it that way. You'll feel it in the
+          welcome, in the small things, and in having someone close by who knows
+          you.
         </Paragraph>
         <Button class="margin-top-4" variant="link" href="/the-ntuvela-touch">
-          See all six steps
+          How we care for you
         </Button>
       </Fragment>
     </ContentWrapper>
     <Grid small={2} large={4}>
-      {TOUCH_PREVIEW.map((step) => (
+      {TOUCH_PROMISES.map((promise) => (
         <Card
           variant="rise"
           ratio="3 / 4"
-          image={photo(step.photo)}
-          imageAlt={step.alt}
-          heading={step.title}
-          text={step.text}
+          image={photo(promise.photo)}
+          imageAlt={promise.alt}
+          heading={promise.title}
+          text={promise.text}
           sizes="(width >= 64rem) 24vw, (width >= 30rem) 48vw, 92vw"
           data-motion="rise"
         />

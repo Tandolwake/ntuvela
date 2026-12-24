@@ -4,9 +4,6 @@ import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
 import PlaceCards from "@/components/content/PlaceCards.astro";
 import ClosingPanel from "@/components/section/ClosingPanel.astro";
 import HeroMain from "@/components/section/HeroMain.astro";
-import Heading from "@/components/typography/Heading.astro";
-import Paragraph from "@/components/typography/Paragraph.astro";
-import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { DESTINATIONS } from "@/data/destinations.ts";
 import { photo } from "@/utils/photo.ts";
@@ -17,7 +14,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Destinations" }];
 <BaseLayout
   title="Destinations in South Africa · When to go and where | NtuVela Travel and Tours"
   description="From the Kalahari and Mapungubwe to the Wild Coast, Kruger, Golden Gate and Cape Town: where to go in South Africa's nine provinces and when, planned around you."
-  shareImage={photo("drakensberg-peaks")}
+  shareImage={photo("hole-in-the-wall")}
   crumbs={crumbs}
   schema={{
     "@type": "TouristDestination",
@@ -32,29 +29,15 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Destinations" }];
   <HeroMain
     heading={["Destinations in <em>South Africa</em>"]}
     text="Places in all nine provinces, how they feel, and when to go."
-    image={photo("drakensberg-peaks")}
-    imageAlt="Golden slopes rising to the peaks of the Drakensberg"
+    image={photo("hole-in-the-wall")}
+    imageAlt="Two women walking the beach at Hole in the Wall, with the sea showing through the arch in the cliff"
+    imagePosition="12% 45%"
   />
   <Breadcrumbs crumbs={crumbs} />
 
   <!-- Places -->
   <Section theme="light" aria-label="Places in South Africa">
     <PlaceCards />
-  </Section>
-
-  <!-- Beyond South Africa -->
-  <Section theme="sand" aria-labelledby="beyond-title">
-    <ContentWrapper variant="heading">
-      <Heading id="beyond-title" data-motion="words">
-        Beyond <em>South Africa</em>
-      </Heading>
-      <Paragraph slot="column2" data-motion="rise">
-        NtuVela's long-term home is the whole continent. We'll add selected
-        African destinations only once we know them as well as we know our own
-        country, so that every guest gets the same care wherever they travel.{" "}
-        <span class="review-note">[confirm which destinations and when]</span>
-      </Paragraph>
-    </ContentWrapper>
   </Section>
 
   <!-- Create My Journey -->

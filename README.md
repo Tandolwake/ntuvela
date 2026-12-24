@@ -22,7 +22,7 @@ npm run build      # writes the finished site to dist/
 | To change                                                 | Go to                                                                             |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | Words on a page                                           | `src/pages/<page>.astro`                                                          |
-| Collection lines, destinations, FAQ, hosts, values, steps | `src/data/*.ts` (each is used on every page that shows it)                        |
+| Collection lines, destinations, FAQ, hosts, values, Touch | `src/data/*.ts` (each is used on every page that shows it)                        |
 | Phone, email, menu and footer links                       | `src/data/site.ts`                                                                |
 | Colours, type sizes, spacing                              | top of `src/styles/base.css`                                                      |
 | Section backgrounds                                       | `theme` on each `<Section>` in the page                                           |

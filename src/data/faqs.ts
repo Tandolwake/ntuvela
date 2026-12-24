@@ -3,7 +3,7 @@ export const FAQS: { question: string; answer: string }[] = [
   {
     question: "What is personalised travel?",
     answer:
-      "It's travel designed around you. We learn what you enjoy, how you like to travel and what you want to spend, then design a journey around that. Nothing is fixed until it fits.",
+      "It's travel designed around you: what you enjoy, how you like to travel and what you want to spend. Nothing is fixed until it fits.",
   },
   {
     question: "How much does a personalised trip to South Africa cost?",
@@ -13,7 +13,7 @@ export const FAQS: { question: string; answer: string }[] = [
   {
     question: "How do I pay?",
     answer:
-      'After you approve your proposal, we send an invoice with our banking details. We don\'t take card payments on the website. <b>We will never change our banking details by email.</b> If an email asks you to pay into a new account, don\'t pay: call us first on <a href="tel:+27738364904">+27 73 836 4904</a>, or WhatsApp <a href="https://wa.me/27736534134" rel="noopener">+27 73 653 4134</a>.',
+      'When you\'re ready to book, we send an invoice with our banking details. We don\'t take card payments on the website. <b>We will never change our banking details by email.</b> If an email asks you to pay into a new account, don\'t pay: call us first on <a href="tel:+27738364904">+27 73 836 4904</a>, or WhatsApp <a href="https://wa.me/27736534134" rel="noopener">+27 73 653 4134</a>.',
   },
   {
     question: "How do you get between regions?",
