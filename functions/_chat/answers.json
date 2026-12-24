@@ -133,7 +133,7 @@
       "link": { "label": "Our Story", "href": "our-story.html" } },
     { "id": "nosiba", "question": "Who is Nosiba?",
       "matches": "The chat assistant's name, why the bird, what bird it is, the secretary bird",
-      "answer": "I'm named after the secretary bird. In isiXhosa it's inxhanxhosi, and unosiba is its nickname. It's a bird that explores on foot, walking 20 to 30 km a day. That's how we like to travel too.",
+      "answer": "I'm named after the secretary bird. In isiXhosa it's inxhanxhosi, and unosiba is its nickname. It's a born explorer: it can soar high above the plains, cover 20 to 30 km on foot in a day, and not even a cobra scares it. We like to travel in that spirit too.",
       "link": { "label": "Our Story", "href": "our-story.html" },
       "source": "SANBI; Rhodes University" },
     { "id": "best-time-sa", "question": "When is the best time to visit South Africa?",
