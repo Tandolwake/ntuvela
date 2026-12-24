@@ -1,7 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Button from "@/components/Button.astro";
-import { RECAPTCHA_SITE_KEY } from "@/consts.ts";
 import { EMAIL } from "@/data/site.ts";
 import { slotContent } from "@/utils/slots.ts";
 
@@ -42,7 +41,6 @@ const thanks = await slotContent(Astro.slots, "thanks");
       action="#"
       method="post"
       novalidate
-      data-recaptcha={RECAPTCHA_SITE_KEY}
       data-save={saveAs}
       {...rest}
     >
@@ -90,43 +88,12 @@ const thanks = await slotContent(Astro.slots, "thanks");
 )}
 
 <script>
-  interface Captcha {
-    ready: (callback: () => void) => void;
-    execute: (key: string, options: { action: string }) => Promise<string>;
-  }
+  import { captchaToken, loadCaptcha } from "@/utils/recaptcha.ts";
+
   type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
   type Answers = Record<string, string | string[]>;
 
   const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const captcha = () =>
-    (window as unknown as { grecaptcha?: Captcha }).grecaptcha;
-
-  /** Google's spam check. One copy serves both forms, and the chat if it asked first. */
-  let loading: Promise<void> | undefined;
-  const loadCaptcha = (key: string) =>
-    (loading ??= new Promise<void>((resolve, reject) => {
-      const ready = () => captcha()?.ready(resolve);
-      if (captcha()) return ready();
-      const script = document.createElement("script");
-      script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(key)}`;
-      script.addEventListener("load", ready);
-      script.addEventListener("error", () => {
-        loading = undefined;
-        reject(new Error("reCAPTCHA was blocked"));
-      });
-      document.head.append(script);
-    }));
-
-  /** A pass from the spam check, or nothing after ten seconds so a slow line never blocks an enquiry. */
-  const captchaToken = async (key: string): Promise<string> => {
-    const wait = new Promise<string>((resolve) => {
-      setTimeout(resolve, 10_000, "");
-    });
-    const ask = loadCaptcha(key).then(
-      () => captcha()?.execute(key, { action: "journey" }) ?? "",
-    );
-    return Promise.race([ask, wait]).catch(() => "");
-  };
 
   const isFilled = (field: Field) => {
     const value = field.value.trim();
@@ -149,7 +116,6 @@ const thanks = await slotContent(Astro.slots, "thanks");
     const thanks = enquiry.querySelector<HTMLElement>("[data-enquiry-thanks]");
     if (!form || !submit || !label || !error || !thanks) continue;
 
-    const key = form.dataset.recaptcha ?? "";
     const saveKey = form.dataset.save;
     const boxes = [
       ...form.querySelectorAll<HTMLInputElement>("input[type=checkbox]"),
@@ -248,14 +214,13 @@ const thanks = await slotContent(Astro.slots, "thanks");
       if (field.closest(".field.invalid") && isFilled(field)) mark(field, true);
       save();
     });
-    if (key)
-      form.addEventListener(
-        "focusin",
-        () => {
-          loadCaptcha(key).catch(() => {});
-        },
-        { once: true },
-      );
+    form.addEventListener(
+      "focusin",
+      () => {
+        loadCaptcha().catch(() => {});
+      },
+      { once: true },
+    );
 
     let sending = false;
     form.addEventListener("submit", async (event) => {
@@ -289,7 +254,7 @@ const thanks = await slotContent(Astro.slots, "thanks");
             ...(enquiry.dataset.enquiry === "question" && { kind: "question" }),
             ...answers(),
             company_website: trap.value,
-            recaptcha: key ? await captchaToken(key) : "",
+            recaptcha: await captchaToken("journey"),
           }),
         });
         const answer = await response.json();

@@ -2,6 +2,7 @@
 import "@/styles/global.css";
 import BaseHead from "@/components/utility/BaseHead.astro";
 import SkipLink from "@/components/global/SkipLink.astro";
+import SpamCheck from "@/components/global/SpamCheck.astro";
 import Opening from "@/components/global/Opening.astro";
 import PageCurtain from "@/components/global/PageCurtain.astro";
 import Nav from "@/components/global/Nav.astro";
@@ -63,6 +64,7 @@ const { theme = "inherit", opening = false, ...seo } = Astro.props;
     <Glide />
     <Motion />
     <Water />
+    <SpamCheck />
     <ChatWidget />
   </body>
 </html>

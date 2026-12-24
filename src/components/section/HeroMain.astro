@@ -213,7 +213,7 @@ const actions = await slotContent(Astro.slots);
       overflow: clip;
       background-color: var(--background);
       &.home {
-        --_foot: calc(var(--space-6) + 1.5rem);
+        --_foot: calc(var(--space-6) + 2.75rem);
         min-height: max(30rem, var(--_screen));
       }
     }
@@ -251,7 +251,7 @@ const actions = await slotContent(Astro.slots);
       &:not(.current) {
         opacity: 0;
       }
-      &:not(.current, .ready) {
+      &:not(.current, .ready, .leaving) {
         display: none;
       }
       &.current {
@@ -331,12 +331,14 @@ const actions = await slotContent(Astro.slots);
       z-index: 1;
       inset: auto var(--site-margin) var(--space-4);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: var(--space-3);
+      gap: var(--space-2);
     }
 
     .hero-main_places {
       display: grid;
+      text-align: center;
       font-size: var(--text-small);
     }
 
