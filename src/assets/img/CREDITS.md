@@ -352,3 +352,7 @@ Same colour treatment. The place in brackets is the one given on the photo's own
 - richtersveld-track.jpg: https://www.pexels.com/photo/6488343/ (Richtersveld, Northern Cape)
 - namaqua-fields.jpg: https://www.pexels.com/photo/5348052/ (Northern Cape)
 - golden-slopes.jpg: the same photo as before, now 2800px wide for the NtuVela Retreat hero
+
+## Our Story, "The bird that walks", 24 Dec 2026
+
+- secretary-bird-walking.jpg: https://unsplash.com/photos/a-secretarybird-stands-tall-in-dry-savanna-grass-G6fR3meETXg (Alida Mare, Kruger National Park), colours calmed
