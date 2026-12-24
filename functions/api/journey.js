@@ -3,7 +3,7 @@
 // Never put either key in this repository.
 
 import { human } from '../_chat/http.js';
-import { esc, FOREST, GOLD, GUEST_FROM, firstName, IVORY, letter, sans, send, serif } from '../_mail.js';
+import { esc, FOREST, GOLD, GUEST_FROM, firstName, IVORY, letter, logo, logoImage, picture as image, SAND, sans, send, serif } from '../_mail.js';
 
 const MAIL_TO = 'bookings@ntuvela.com';
 const MAIL_FROM = 'NtuVela website <website@ntuvela.com>';
@@ -86,15 +86,20 @@ export function confirmation(d, email, site) {
     `NtuVela Travel and Tours\nThe human touch in travel\n${MAIL_TO}`, ps].filter(Boolean).join('\n\n');
 
   const html = letter({
-    title: `${hello} ${glad}`, hello, glad: esc(glad).replace('you wrote', 'you&nbsp;wrote'), scene, paras: [got, more], ps,
-    rows: `<tr><td bgcolor="${FOREST}" style="background:${FOREST};font-size:0;line-height:0"><img src="cid:photo" width="640" alt="${esc(alt)}" style="display:block;width:100%;height:auto;border:0"></td></tr>
+    title: `${hello} ${glad}`, paras: [got, more], ps,
+    scene: scene && `<p class="scene" style="margin:0 0 32px;${serif};font-style:italic;font-size:30px;line-height:1.35;color:${FOREST}">${esc(scene)}</p>`,
+    top: `<tr><td class="pad" bgcolor="${FOREST}" style="background:${FOREST};padding:40px 40px 24px">
+<div style="margin:0 0 44px">${logoImage(190)}</div>
+<h1 class="h1" style="margin:0;${serif};font-weight:normal;font-size:60px;line-height:1.08;color:${IVORY}">${esc(hello)}<br><em style="color:${SAND}">${esc(glad).replace('you wrote', 'you&nbsp;wrote')}</em></h1>
+</td></tr>
+<tr><td bgcolor="${FOREST}" style="background:${FOREST};font-size:0;line-height:0"><img src="cid:photo" width="640" alt="${esc(alt)}" style="display:block;width:100%;height:auto;border:0"></td></tr>
 ${trip.length ? `<tr><td class="pad" bgcolor="${GOLD}" style="background:${GOLD};padding:16px 40px 44px">
 ${trip.map(t => `<p class="trip" style="margin:0;padding:12px 0;border-bottom:1px solid ${FOREST};${serif};font-size:36px;line-height:1.2;color:${FOREST}">${esc(t)}</p>`).join('\n')}
 <p style="margin:20px 0 0;${sans};font-size:17px;line-height:1.5;color:${FOREST}">${picture}</p>
 </td></tr>` : `<tr><td height="24" bgcolor="${GOLD}" style="background:${GOLD};height:24px;font-size:0;line-height:0">&nbsp;</td></tr>`}`,
   });
   return { from: GUEST_FROM, to: [email], reply_to: MAIL_TO, subject: name ? `${name}, we've got your enquiry` : "We've got your enquiry", text, html,
-    attachments: [{ path: `${site}/img/email/${file}`, filename: file, content_type: 'image/jpeg', content_id: 'photo' }] };
+    attachments: [image(site, file, 'photo'), logo(site)] };
 }
 
 export async function onRequestPost({ request, env }) {
