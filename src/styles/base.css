@@ -516,7 +516,7 @@ p {
 b,
 strong,
 th {
-  font-weight: 600;
+  font-weight: var(--primary-bold);
 }
 :is(h1, h2, h3, h4) em {
   font-style: italic;
