@@ -9,7 +9,6 @@ import AccordionItem from "@/components/interactive/AccordionItem.astro";
 import Card from "@/components/item/Card.astro";
 import ClosingPanel from "@/components/section/ClosingPanel.astro";
 import HeroMain from "@/components/section/HeroMain.astro";
-import StepPanels from "@/components/section/StepPanels.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
@@ -24,7 +23,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
 
 <BaseLayout
   title="The NtuVela Touch · How we look after you"
-  description="Our six-step way of planning and hosting: a personal consultation, a tailored proposal, every detail arranged, a warm welcome, support while you travel, and care after."
+  description="How NtuVela cares for every guest in South Africa: people first, thoughtful small touches, and someone who knows you close by throughout your journey."
   shareImage={photo("veranda-mountains")}
   crumbs={crumbs}
   schema={{
@@ -46,21 +45,30 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
   />
   <Breadcrumbs crumbs={crumbs} />
 
-  <!-- Six steps -->
-  <Section theme="light" aria-labelledby="steps-title">
+  <!-- Why we do it this way -->
+  <Section theme="light" aria-labelledby="people-title">
     <ContentWrapper variant="heading">
-      <Heading id="steps-title" maxWidth={14} data-motion="words">
-        From first conversation <em>to home again</em>
+      <Heading id="people-title" data-motion="words">
+        People first, <em>always</em>
       </Heading>
-      <Paragraph slot="column2" data-motion="rise">
-        Six steps, and one person beside you through all of them.
+      <Paragraph slot="column2" variant="h4" data-motion="rise">
+        <em>Ntu</em> means a person. It's where our name begins, and it's where
+        every journey with us begins too.
       </Paragraph>
     </ContentWrapper>
+    <Card
+      variant="wide"
+      image={photo("first-conversation")}
+      imageAlt="Two people talking over coffee beside a tall window"
+      heading="Someone who knows you"
+      text="Our two founders look after every guest themselves. So whenever you call or write, you're speaking to someone who knows your name, your plans and what matters to you. You get to relax and enjoy being here."
+      sizes="(width >= 64rem) 48vw, 92vw"
+      data-motion="rise"
+    />
   </Section>
-  <StepPanels />
 
   <!-- The small things, and travelling with confidence -->
-  <Section theme="light" aria-label="What you can count on">
+  <Section theme="sand" aria-label="What you can count on">
     <Grid medium={2}>
       <Card
         variant="panel"
@@ -105,7 +113,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
   </Section>
 
   <!-- FAQ -->
-  <Section theme="sand" id="questions" aria-labelledby="questions-title">
+  <Section theme="light" id="questions" aria-labelledby="questions-title">
     <ContentWrapper variant="columns" column1Class="gap-4">
       <Heading id="questions-title" maxWidth={12} data-motion="words">
         Frequently asked questions
@@ -133,7 +141,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
 
   <!-- Create My Journey -->
   <ClosingPanel
-    heading="Ready for step one: <em>Discover you?</em>"
+    heading="Come as you are. <em>We'd love to meet you.</em>"
     text="Tell us a little about yourself. We'll take it from there."
     image={photo("pilanesberg-hills")}
     imagePosition="15% 50%"
