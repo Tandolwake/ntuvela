@@ -65,6 +65,7 @@ export const COLLECTION: CollectionLine[] = [
       'Private and small-group game drives in Kruger, the North West and private reserves <span class="review-note">[confirm reserves]</span>',
       "Walking safaris with qualified guides",
       "Malaria-free reserves for families with young children",
+      "Day trips for short stays in Cape Town: shark cage diving, Aquila and Cheetah Outreach",
       "Lodges chosen for their guiding and their setting",
     ],
     prints: [
@@ -114,7 +115,7 @@ export const COLLECTION: CollectionLine[] = [
         photo: "penguins",
         alt: "African penguins on white sand between boulders",
         title: "Wild by the sea",
-        text: "Not all the wildlife is in the bush. African penguins nest on the beaches near Simon's Town.",
+        text: "Short on time? Penguins nest on the beaches near Simon's Town, sharks swim off Gansbaai, and there's a Big Five reserve about two hours inland.",
         place: "Boulders Beach, Cape Town",
       },
       {
@@ -204,9 +205,9 @@ export const COLLECTION: CollectionLine[] = [
       {
         photo: "mandela-arrival",
         alt: "Nelson Mandela greeting officials on a red carpet, in an archive photograph",
-        title: "Within living memory",
-        text: "The end of apartheid is recent history. Many of the people you'll meet remember where they were in 1990 and 1994.",
-        place: "Living history",
+        title: "Following Mandela's story",
+        text: "From his boyhood hills in Qunu and the museum in Mthatha to his house on Vilakazi Street. Many people you'll meet remember 1990 and 1994.",
+        place: "Eastern Cape and Soweto",
       },
     ],
   },
@@ -417,6 +418,7 @@ export const COLLECTION: CollectionLine[] = [
       'Accommodation for incoming students <span class="review-mark">with Best Homes</span>',
       "Arrival, orientation and city introduction",
       'Cultural and educational tours <span class="review-mark">with partner universities</span>',
+      "Research and study routes, such as the Nelson Mandela Museum, the University of Fort Hare and Mandela House in Soweto",
       "Quotes and invoices your institution or funder can use",
     ],
     prints: [
@@ -435,11 +437,11 @@ export const COLLECTION: CollectionLine[] = [
         place: "The first week",
       },
       {
-        photo: "market-square",
-        alt: "A busy open-air market square below Devil's Peak",
-        title: "Saturday at the market",
-        text: "Food stalls, music and people of every age. An easy first weekend out.",
-        place: "Cape Town",
+        photo: "rural-hills",
+        alt: "Homesteads on green hills in the rural Eastern Cape, from above",
+        title: "Where leaders were students",
+        text: "Nelson Mandela and Oliver Tambo studied at Fort Hare, the university in Alice. So did Seretse Khama, Botswana's first president.",
+        place: "Eastern Cape",
       },
       {
         photo: "friends-lions-head",
@@ -480,7 +482,7 @@ export const COLLECTION: CollectionLine[] = [
         photo: "joburg-skyline",
         alt: "The Johannesburg skyline at dusk",
         title: "A city to learn in",
-        text: "Constitution Hill, the Apartheid Museum and Soweto: the history in your books, with people who remember it.",
+        text: "Constitution Hill, the Apartheid Museum and Mandela House in Soweto: the history in your books, with people who remember it.",
         place: "Johannesburg",
       },
     ],
