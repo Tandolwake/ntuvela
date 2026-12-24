@@ -96,6 +96,11 @@ const { render = true } = Astro.props;
     page.gtag("config", gaId, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      // Staging visits are marked, so they can be filtered out of the real numbers.
+      ...(location.hostname.endsWith(".pages.dev") && {
+        traffic_type: "internal",
+        debug_mode: true,
+      }),
     });
     const script = document.createElement("script");
     script.async = true;

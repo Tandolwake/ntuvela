@@ -52,13 +52,13 @@ The page shown on ntuvela.com while the website is under maintenance. Not in use
 
 - `IN_REVIEW` in `src/consts.ts` is `false` since the launch on 24 December 2026. Set to `true`, it hides every page from search engines and moves link previews to staging.
 - Legal pages: update `LEGAL_UPDATED` in `src/consts.ts` when the text changes. Booking terms aren't on the site, because NtuVela sends them to guests directly.
-- Google Analytics: put the GA4 measurement ID in `GA_ID` in `src/consts.ts`. It loads only after a visitor accepts in the cookie bar.
+- Google Analytics: put the GA4 measurement ID in `GA_ID` in `src/consts.ts`. It loads only after a visitor accepts in the cookie bar. A sent form or chat is recorded as the event `generate_lead`, with `lead_source` saying which one and none of what the visitor wrote. Visits on `*.pages.dev` are marked `traffic_type: internal`, so Google Analytics can filter them out.
 - Both forms post to `functions/api/journey.js`, which emails bookings@ntuvela.com through Resend. It needs the secret `RESEND_API_KEY` in the Pages project. Until that is set the form says it didn't send. Never put the key in this repository.
 - reCAPTCHA v3 protects both forms. The public site key is in `src/consts.ts`; the secret is `RECAPTCHA_SECRET_KEY` in the Pages project. The check is skipped until the secret is set.
 
 ## Chat ("Ask me", the assistant is called Nosiba)
 
-- **Name and picture:** `NAME` at the top of `public/assets/chat.js`, the `greeting` in `functions/_chat/answers.json`, and `public/img/nosiba.webp` (cut to fit its circle, so a new picture needs the same shape and size).
+- **Name and picture:** `NAME` at the top of `public/assets/chat.js`, the `greeting` in `functions/_chat/answers.json`, and `public/img/nosiba-head.webp` (cut to fit its circle, so a new picture needs the same shape and size).
 - **Answers:** `functions/_chat/answers.json`. Each entry has the `question`, what it `matches` (this helps the bot recognise it and is never shown) and the `answer`, shown word for word. Anything about NtuVela itself must be confirmed by the client. General travel facts must be checked first, and their `source` noted (it is never shown). `"risk": true` marks an answer written for a safety, health, visa or legal question; without it, those questions go to the team. An entry with `"partial": true` also offers the team.
 - **How it answers:** a Cloudflare Workers AI decision model (`clef-flash`) picks the closest entries or none. It can't write text of its own. A second check asks which of them really covers the question. If none does, the chat goes to the team. How strict it is: `PICK_MIN` and `FIT_MIN` in `functions/_chat/brain.js`.
 - **Cost:** Workers AI has a free daily allowance. On the Workers Free plan it stops when used up, and the chat then offers email. On a paid plan it would be billed instead.
