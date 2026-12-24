@@ -73,7 +73,7 @@
       "link": { "label": "Destinations", "href": "destinations.html" } },
     { "id": "outside-sa", "question": "Do you plan trips outside South Africa?",
       "matches": "Trips to any other country, for example Kenya, Zimbabwe, Victoria Falls, Namibia, Mozambique, Europe or Dubai, or to the rest of Africa",
-      "answer": "For now we plan journeys within South Africa only. In time we hope to add selected African destinations.",
+      "answer": "For now we plan journeys within South Africa only.",
       "link": { "label": "Destinations", "href": "destinations.html" } },
     { "id": "arrangements", "question": "Do you arrange flights, stays and transfers?",
       "matches": "Whether flights, accommodation, airport transfers, dining and activities are arranged. Not travel insurance and not visas",
