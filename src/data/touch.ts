@@ -17,21 +17,21 @@ export const TOUCH_PROMISES: {
     text: "We host you the way we'd host someone we love.",
   },
   {
-    photo: "shared-wine",
-    alt: "Two friends raising a glass over a shared meal",
-    title: "Known by name",
-    text: "Your pace, your tastes and your reasons for coming matter to us.",
-  },
-  {
     photo: "linen-lounge",
     alt: "A calm sitting room with linen sofas and a carved wooden table",
-    title: "The small things",
-    text: "Quiet, thoughtful touches that make it feel like yours.",
+    title: "Free to enjoy it",
+    text: "You take in the view. We take care of the rest.",
   },
   {
     photo: "game-drive",
     alt: "A guide driving an open vehicle along a bush track",
-    title: "Always someone there",
-    text: "One person who knows you, never far away.",
+    title: "A journey to remember",
+    text: "Days you'll still be talking about years from now.",
+  },
+  {
+    photo: "shared-wine",
+    alt: "Two friends raising a glass over a shared meal",
+    title: "Until we meet again",
+    text: "And yes, we hope to see you back here.",
   },
 ];
