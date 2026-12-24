@@ -1,0 +1,56 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && <span data-spam-check hidden />}
+
+<script>
+  import { captchaToken, loadCaptcha } from "@/utils/recaptcha.ts";
+
+  /* Google's badge shows on every page, on tablets and computers. On phones it
+     would cover the first words of each line, so there the check waits for a
+     form or the chat, which carry Google's written notice instead. */
+  if (document.querySelector("[data-spam-check]")) {
+    /* The chat (public/assets/chat.js) asks for its pass through this. */
+    Object.assign(window, {
+      ntuvelaCaptcha: { load: loadCaptcha, token: captchaToken },
+    });
+
+    const wide = matchMedia("(width >= 48rem)");
+    const show = () => {
+      if (wide.matches) loadCaptcha().catch(() => {});
+    };
+    if (document.readyState === "complete") show();
+    else addEventListener("load", show, { once: true });
+    wide.addEventListener("change", show);
+  }
+</script>
+
+<style is:global>
+  /* stylelint-disable declaration-no-important -- Google sets its styles on the badge itself, so these must outrank them. */
+  .grecaptcha-badge {
+    z-index: 74 !important;
+    bottom: calc(var(--chat-edge) + var(--consent-h, 0rem)) !important;
+    /* Small enough to sit in the page margin, clear of the words. */
+    transform: scale(0.7);
+    transform-origin: left bottom;
+    @media (width < 48rem) {
+      visibility: hidden !important;
+    }
+    @media (width >= 64rem) {
+      transform: scale(0.8);
+    }
+    /* stylelint-disable-next-line lumos/grid-breakpoints -- from here the margin is as wide as the badge. */
+    @media (width >= 90rem) {
+      transform: none;
+    }
+    @media print {
+      display: none !important;
+    }
+  }
+</style>

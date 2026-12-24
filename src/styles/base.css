@@ -278,6 +278,7 @@
   --on-photo: var(--light-100);
 
   /* Names the chat window reads (public/assets/chat.css) */
+  --chat-edge: clamp(1rem, 2vw, 1.75rem);
   --bone: var(--light-300);
   --paper: var(--light-100);
   --slate: var(--dark-700);

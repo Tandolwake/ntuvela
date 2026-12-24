@@ -3,7 +3,6 @@
 (() => {
   'use strict';
   const TEAM = 'bookings@ntuvela.com', KEY = 'nv-chat', MAX = 400;
-  const RECAPTCHA = '6LcvZU4uAAAAAE9JNhcTwjgj2OMaZleHpHLpOBG6'; // public site key, the same as the Create My Journey form
   const doc = document, root = doc.documentElement;
   if (doc.getElementById('nv-chat') || !window.fetch) return;
 
@@ -33,24 +32,29 @@
   /* ---------------- The window ---------------- */
   const NAME = 'Nosiba'; // from unosiba, an isiXhosa nickname for the secretary bird
   const bird = () => el('span', { class: 'nvch-bird', 'aria-hidden': 'true' }, el('img', { src: 'img/nosiba.webp', alt: '', width: '390', height: '335' }));
+  const hey = () => ["Hey, I'm ", el('em', { text: NAME })];
   const launch = el('button', { type: 'button', class: 'nvch-launch', 'aria-expanded': 'false', 'aria-controls': 'nv-chat' },
-    el('span', { class: 'nvch-say', text: 'Ask me' }), bird());
-  const title = el('h2', { id: 'nvch-title', tabindex: '-1', text: NAME });
+    el('span', { text: 'Ask ' + NAME }));
+  // the hello between the tab and the chat; the chat's own title says the same words to screen readers
+  const hello = el('div', { class: 'nvch-hello', 'aria-hidden': 'true', hidden: true }, el('p', {}, ...hey()), bird());
+  const title = el('h2', { id: 'nvch-title', tabindex: '-1' }, ...hey());
   const log = el('div', { class: 'nvch-log', role: 'log', 'aria-live': 'polite', 'aria-labelledby': 'nvch-title', tabindex: '0' });
   const input = el('textarea', { id: 'nvch-q', rows: '1', maxlength: String(MAX), placeholder: 'Type your question', autocomplete: 'off', enterkeyhint: 'send' });
   const send = el('button', { type: 'submit', class: 'nvch-send', text: 'Send' });
   const form = el('form', { class: 'nvch-form' },
     el('label', { for: 'nvch-q', class: 'sr-only', text: 'Your question' }), input, send);
+  const head = bird();
   const panel = el('div', { id: 'nv-chat', class: 'nvch', role: 'dialog', 'aria-labelledby': 'nvch-title', hidden: true },
-    el('div', { class: 'nvch-head' },
-      bird(),
-      el('div', { class: 'nvch-who' }, title, el('p', { text: 'Automated answers, with our team by email' })),
-      el('button', { type: 'button', class: 'nvch-close', text: 'Close', onclick: () => toggle(false) })),
-    log,
-    form,
-    el('p', { class: 'nvch-note' },
-      el('button', { type: 'button', text: 'Contact our team', onclick: () => handover('') }),
-      el('a', { href: 'privacy-policy.html', text: 'Privacy policy' })));
+    el('div', { class: 'nvch-body' },
+      el('div', { class: 'nvch-head' },
+        el('div', { class: 'nvch-who' }, title, el('p', { text: 'Automated answers, with our team by email' })),
+        el('button', { type: 'button', class: 'nvch-close', text: 'Close', onclick: () => toggle(false) })),
+      log,
+      form,
+      el('p', { class: 'nvch-note' },
+        el('button', { type: 'button', text: 'Contact our team', onclick: () => handover('') }),
+        el('a', { href: 'privacy-policy.html', text: 'Privacy policy' }))),
+    head);
 
   const down = () => { log.scrollTop = log.scrollHeight; };
   const add = node => { log.append(node); down(); return node; };
@@ -71,6 +75,7 @@
     const box = el('div', { class: 'nvch-chips' });
     setup.suggestions.forEach(q => box.append(el('button', { type: 'button', text: q, onclick: () => question(q) })));
     add(box);
+    log.scrollTop = 0; // the greeting reads from its first line
   }
 
   /* ---------------- Asking ---------------- */
@@ -108,20 +113,8 @@
       el('p', { class: 'nvch-small', text: 'Or write to ' + TEAM + '. Nothing is sent until you send it.' }));
   }
 
-  /* Google's spam check loads only when someone starts filling in the hand-over form */
-  let captcha = null;
-  const loadCaptcha = () => captcha = captcha || new Promise((ok, no) => {
-    root.classList.add('nvch-badge');
-    if (window.grecaptcha && window.grecaptcha.execute) { window.grecaptcha.ready(ok); return; }
-    const s = el('script', { src: 'https://www.google.com/recaptcha/api.js?render=' + RECAPTCHA });
-    s.onload = () => window.grecaptcha.ready(ok);
-    s.onerror = () => { captcha = null; no(new Error('blocked')); };
-    doc.head.append(s);
-  });
-  const token = () => Promise.race([
-    loadCaptcha().then(() => window.grecaptcha.execute(RECAPTCHA, { action: 'chat' })),
-    new Promise(r => setTimeout(r, 10000, ''))
-  ]).catch(() => '');
+  /* Google's spam check, shared with the forms (src/components/global/SpamCheck.astro) */
+  const captcha = window.ntuvelaCaptcha || { load: () => Promise.resolve(), token: () => Promise.resolve('') };
 
   function handover(text) {
     log.querySelectorAll('.nvch-card').forEach(n => n.remove());
@@ -141,7 +134,7 @@
       el('label', { for: 'nvch-name', text: 'Your name' }), name,
       el('label', { for: 'nvch-email', text: 'Your email' }), email, trap, go,
       el('p', { class: 'nvch-small' }, 'Protected by reCAPTCHA. Google\'s ', out('https://policies.google.com/privacy', 'privacy policy'), ' and ', out('https://policies.google.com/terms', 'terms'), ' apply.'));
-    card.addEventListener('focusin', () => { loadCaptcha().catch(() => {}); }, { once: true });
+    card.addEventListener('focusin', () => { captcha.load().catch(() => {}); }, { once: true });
     card.addEventListener('submit', async e => {
       e.preventDefault();
       if (go.disabled) return;
@@ -149,7 +142,7 @@
       let sent = false;
       try {
         const res = await fetch('/api/handover', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: name.value, email: email.value, website: trap.value, recaptcha: await token(), transcript: transcript() }) });
+          body: JSON.stringify({ name: name.value, email: email.value, website: trap.value, recaptcha: await captcha.token('chat'), transcript: transcript() }) });
         sent = res.ok && (await res.json()).sent === true;
       } catch (err) {}
       card.remove();
@@ -171,6 +164,7 @@
   let drawn = false;
   async function toggle(open, focus = true) {
     chat.open = open; save();
+    stopHello();
     panel.hidden = !open;
     root.classList.toggle('nvch-open', open);
     launch.setAttribute('aria-expanded', String(open));
@@ -185,9 +179,35 @@
     chips();
   }
 
-  launch.addEventListener('click', () => toggle(panel.hidden));
+  /* Nosiba rises and says hello, then the chat opens around the bird. Once a visitor has
+     asked something, or when they prefer less motion, the chat opens straight away. */
+  const HELLO = 1900;
+  let greeting = 0;
+  function stopHello() { clearTimeout(greeting); greeting = 0; hello.hidden = true; }
+  function meet() {
+    if (greeting || !panel.hidden) return;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches || !head.animate || chat.turns.some(t => t.from === 'visitor')) { toggle(true); return; }
+    load(); // so the first message is ready when the chat opens
+    hello.hidden = false;
+    root.classList.add('nvch-open');
+    greeting = setTimeout(settle, HELLO);
+  }
+  /* The same bird travels from the hello to its place in the chat. */
+  function settle() {
+    const from = hello.lastChild.getBoundingClientRect();
+    toggle(true);
+    const to = head.getBoundingClientRect();
+    head.animate([
+      { transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + from.width / to.width + ')' },
+      { transform: 'none' }
+    ], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  hello.addEventListener('click', settle);
+  doc.addEventListener('keydown', e => { if (greeting && e.key === 'Escape') toggle(false); });
+
+  launch.addEventListener('click', meet);
   // anything on a page marked data-chat-open opens the chat too (the FAQ intro uses it)
-  doc.querySelectorAll('[data-chat-open]').forEach(n => n.addEventListener('click', () => toggle(true)));
+  doc.querySelectorAll('[data-chat-open]').forEach(n => n.addEventListener('click', meet));
   form.addEventListener('submit', e => { e.preventDefault(); const q = input.value; if (!q.trim() || busy) return; input.value = ''; grow(); question(q); });
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
   const grow = () => {
@@ -199,12 +219,7 @@
   input.addEventListener('input', grow);
   panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggle(false); } });
 
-  doc.body.append(launch, panel);
-  // on phones and tablets the bubble shows once, after the first real scroll (see chat.css)
-  const speak = () => { if (window.scrollY < window.innerHeight * .6) return; root.classList.add('nvch-spoke'); removeEventListener('scroll', speak); };
-  if (!doc.querySelector('[data-recaptcha]')) addEventListener('scroll', speak, { passive: true }); // not over the forms
-  // the form page shows Google's reCAPTCHA badge in the same corner
-  if (doc.querySelector('.captcha, .grecaptcha-badge, [data-recaptcha]')) root.classList.add('nvch-badge');
+  doc.body.append(launch, hello, panel);
   // still open after moving to another page, except on phones where it would cover the page
   if (chat.open) { if (matchMedia('(min-width:700px)').matches) toggle(true, false); else { chat.open = false; save(); } }
 })();

@@ -1,0 +1,1 @@
+import{n as e,t}from"./recaptcha.ClmOuHfB.js";if(document.querySelector(`[data-spam-check]`)){Object.assign(window,{ntuvelaCaptcha:{load:e,token:t}});let n=matchMedia(`(width >= 48rem)`),r=()=>{n.matches&&e().catch(()=>{})};document.readyState===`complete`?r():addEventListener(`load`,r,{once:!0}),n.addEventListener(`change`,r)}
