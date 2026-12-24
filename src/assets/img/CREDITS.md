@@ -377,3 +377,4 @@ Same colour treatment. They take turns in the page heroes (src/data/hero-photos.
 - drakensberg-hiker.jpg: https://unsplash.com/photos/Z3sju3xFFdY (Injisuthi, Giant's Castle, Drakensberg, KwaZulu-Natal)
 - jeffreys-bay-surfer.jpg: https://unsplash.com/photos/cZAhLejLplY (Supertubes, Jeffreys Bay, Eastern Cape), cropped
 - great-white-shark.jpg: https://unsplash.com/photos/8DO2XXCoB0Q (the page tags the Pacific Ocean, so name no place)
+- public/img/email/chat-nosiba.jpg (chat confirmation email): the Nosiba photo above, cut out and mirrored, with the logo and headline. chat-canyon.jpg: blyde-canyon.jpg, cropped.

@@ -126,8 +126,11 @@ test('hand-over: reCAPTCHA is checked for this form and this site', async () => 
   } finally { globalThis.fetch = real; }
 });
 test('the confirmation repeats nothing but a plain first name', () => {
-  const mail = hand.confirmation('Dana <b>Buy now</b>', 'dana@example.com');
+  const mail = hand.confirmation('Dana <b>Buy now</b>', 'dana@example.com', 'https://ntuvela.com');
   assert.equal(mail.subject, "Dana, we've received your chat with Nosiba");
   assert.doesNotMatch(mail.html + mail.text, /Buy now/);
+  // every picture it shows is sent along and exists on the site
+  assert.deepEqual([...new Set([...mail.html.matchAll(/cid:(\w+)/g)].map(m => m[1]))].sort(), mail.attachments.map(a => a.content_id).sort());
+  for (const a of mail.attachments) assert.ok(existsSync(new URL('../public' + new URL(a.path).pathname, import.meta.url)), a.path);
   assert.equal(hand.confirmation('http://x.co win', 'a@b.co').subject, "We've received your chat with Nosiba");
 });
