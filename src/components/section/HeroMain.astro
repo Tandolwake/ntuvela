@@ -1,7 +1,16 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import Button from "@/components/Button.astro";
 import Img from "@/components/media/Img.astro";
 import { slotContent } from "@/utils/slots.ts";
+
+interface Slide {
+  image: ImageMetadata;
+  /** Where the photo was taken, shown in the corner. */
+  place?: string;
+  /** Which part of the image stays visible when it is cropped: any CSS `object-position` value. */
+  position?: string;
+}
 
 type Props = HTMLAttributes<"section"> & {
   /** Set to `false` to omit the component. */
@@ -11,11 +20,13 @@ type Props = HTMLAttributes<"section"> & {
   /** Body text. Supports inline markup. */
   text?: string;
   /** Image source. */
-  image: ImageMetadata;
+  image?: ImageMetadata;
   /** Image alt text. Omit for decorative images. */
   imageAlt?: string;
   /** Which part of the image stays visible when it is cropped: any CSS `object-position` value. */
   imagePosition?: string;
+  /** Photos that take turns, in place of `image`. */
+  slides?: Slide[];
   /** `home` fills the screen, `page` leaves a glimpse of what follows. */
   variant?: "page" | "home";
 };
@@ -27,19 +38,23 @@ const {
   image,
   imageAlt,
   imagePosition,
+  slides,
   variant = "page",
   class: className,
   ...rest
 } = Astro.props;
 
+const photos: Slide[] =
+  slides ?? (image ? [{ image, position: imagePosition }] : []);
+const rotates = photos.length > 1;
 const actions = await slotContent(Astro.slots);
 ---
 
-{render && heading.length > 0 && image && (
+{render && heading.length > 0 && photos.length > 0 && (
   <section
     class:list={[
       "hero-main_wrap",
-      "theme-white",
+      "theme-dark",
       variant !== "page" && variant,
       className,
     ]}
@@ -49,17 +64,24 @@ const actions = await slotContent(Astro.slots);
   >
     <div class="hero-main_window">
       <div class="hero-main_photo">
-        <Img
-          src={image}
-          alt={imageAlt}
-          position={imagePosition}
-          fill
-          loading="eager"
-          fetchPriority="high"
-        />
+        {photos.map(({ image: src, position }, i) => (
+          <div
+            class:list={["hero-main_slide", i === 0 && "current"]}
+            data-layer
+          >
+            <Img
+              src={src}
+              alt={rotates ? undefined : imageAlt}
+              position={position}
+              fill
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "low"}
+            />
+          </div>
+        ))}
       </div>
     </div>
-    <div class="hero-main_panel">
+    <div class="hero-main_content">
       <h1 class="hero-main_heading text-style-h1" id="hero-title">
         {heading.map((line, i) => (
           <Fragment>
@@ -77,61 +99,196 @@ const actions = await slotContent(Astro.slots);
         </div>
       )}
     </div>
+    {rotates && (
+      <div class="hero-main_foot">
+        <Button
+          variant="play"
+          element="button"
+          emphasis="secondary"
+          label="Play the photos"
+          pressed
+        />
+        <p class="hero-main_places">
+          {photos.map(({ place }, i) => (
+            <span class:list={["hero-main_place", i === 0 && "current"]}>
+              {place}
+            </span>
+          ))}
+        </p>
+      </div>
+    )}
   </section>
 )}
 
+<script>
+  const HOLD = 5000;
+  /* The opening screen covers the first photo for this long. */
+  const OPENING = 3000;
+
+  for (const hero of document.querySelectorAll<HTMLElement>(
+    ".hero-main_wrap",
+  )) {
+    const slides = [...hero.querySelectorAll<HTMLElement>(".hero-main_slide")];
+    const places = [...hero.querySelectorAll<HTMLElement>(".hero-main_place")];
+    const toggle = hero.querySelector<HTMLButtonElement>(
+      ".hero-main_foot button",
+    );
+    if (slides.length < 2 || !toggle) continue;
+
+    let at = 0;
+    let timer = 0;
+    let seen = true;
+    let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /** Fetches a photo ahead of its turn. */
+    const fetchPhoto = (i: number) => {
+      slides[i]?.classList.add("ready");
+      return slides[i]?.querySelector("img")?.decode();
+    };
+
+    const wait = (time = HOLD) => {
+      clearTimeout(timer);
+      if (playing && seen && !document.hidden)
+        timer = window.setTimeout(advance, time);
+    };
+
+    const advance = async () => {
+      const next = (at + 1) % slides.length;
+      try {
+        await fetchPhoto(next);
+      } catch {
+        /* Not here yet: the photo in view stays a little longer. */
+        wait();
+        return;
+      }
+      if (!playing) return;
+      for (const set of [slides, places]) {
+        set.forEach((each, i) => {
+          each.classList.toggle("current", i === next);
+          each.classList.toggle("leaving", i === at);
+        });
+      }
+      at = next;
+      wait();
+      fetchPhoto((at + 1) % slides.length)?.catch(() => {});
+    };
+
+    toggle.setAttribute("aria-pressed", String(playing));
+    toggle.addEventListener("click", () => {
+      playing = !playing;
+      toggle.setAttribute("aria-pressed", String(playing));
+      wait(1000);
+    });
+
+    document.addEventListener("visibilitychange", () => wait());
+    new IntersectionObserver(([entry]) => {
+      if (!entry || entry.isIntersecting === seen) return;
+      seen = entry.isIntersecting;
+      wait();
+    }).observe(hero);
+
+    const start = () => {
+      if (!playing) return;
+      fetchPhoto(1)?.catch(() => {});
+      const opening = document.documentElement.classList.contains("opening");
+      wait(opening ? HOLD + OPENING : HOLD);
+    };
+    if (document.readyState === "complete") start();
+    else addEventListener("load", start, { once: true });
+  }
+</script>
+
 <style is:global>
   @layer components {
-    /* The photo runs to the edges, and the page itself rises into its lower
-       left corner to carry the words. */
+    /* The whole photo stays in view, with the words in the middle of it. */
     .hero-main_wrap {
       --_screen: calc(100svh - var(--nav-height));
+      --_foot: 0rem;
+      position: relative;
       display: grid;
-      grid-template-rows: minmax(18rem, 1fr) auto;
-      min-height: min(var(--_screen), 46rem);
+      align-items: center;
+      min-height: max(26rem, var(--_screen) * 0.78);
       overflow: clip;
-      @media (width >= 64rem) {
-        grid-template: minmax(11rem, 1fr) auto / repeat(2, minmax(0, 1fr));
-        min-height: clamp(34rem, var(--_screen) * 0.94, 60rem);
-      }
+      background-color: var(--background);
       &.home {
-        min-height: var(--_screen);
-        @media (width >= 64rem) {
-          min-height: clamp(34rem, var(--_screen), 72rem);
-        }
+        --_foot: calc(var(--space-6) + 1.5rem);
+        min-height: max(30rem, var(--_screen));
       }
     }
 
+    .hero-main_window,
+    .hero-main_photo,
+    .hero-main_slide {
+      position: absolute;
+      inset: 0;
+    }
+
     .hero-main_window {
-      position: relative;
       overflow: clip;
-      @media (width >= 64rem) {
-        grid-area: 1 / 1 / -1 / -1;
+      /* A light shade over the whole scene, deeper only along the foot. */
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            to top,
+            color-mix(in srgb, black 38%, transparent),
+            transparent 9rem
+          ),
+          color-mix(in srgb, black 20%, transparent);
       }
     }
 
     /* The photo leaves more slowly than the page. */
     .hero-main_photo {
-      position: absolute;
-      inset: 0;
       translate: 0 calc(var(--progress, 0) * 14%);
     }
 
-    .hero-main_panel {
+    .hero-main_slide {
+      &:not(.current) {
+        opacity: 0;
+      }
+      &:not(.current, .ready) {
+        display: none;
+      }
+      &.current {
+        z-index: 1;
+      }
+    }
+
+    .hero-main_content {
       position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      align-items: start;
-      padding: var(--space-6) var(--site-edge) var(--space-5);
-      background-color: var(--background);
-      @media (width >= 64rem) {
-        grid-area: 2 / 1;
-        padding: var(--space-7) var(--space-7) var(--space-5) var(--site-edge);
+      align-items: center;
+      text-align: center;
+      padding: var(--space-6) var(--site-margin)
+        calc(var(--space-6) + var(--_foot));
+      .home & {
+        padding-top: calc(var(--space-6) + var(--_foot));
+      }
+      /* The shade behind the words follows them, and fades out around them. */
+      &::before {
+        --_shade: color-mix(in srgb, black 46%, transparent);
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -12% 50%;
+        width: max(130vw, 84rem);
+        translate: -50%;
+        background: radial-gradient(
+          closest-side,
+          var(--_shade) 38%,
+          color-mix(in srgb, black 24%, transparent) 68%,
+          transparent
+        );
       }
     }
 
     .hero-main_heading {
-      max-width: 14ch;
+      max-width: 18ch;
       .home & {
         max-width: none;
       }
@@ -140,9 +297,9 @@ const actions = await slotContent(Astro.slots);
     .hero-main_line {
       display: inline-block;
       overflow: clip;
-      /* Room for descenders inside the mask. */
-      padding-block: 0.06em 0.2em;
-      margin-block: -0.06em -0.2em;
+      /* Room for descenders and slanted letters inside the mask. */
+      padding: 0.06em 0.08em 0.2em;
+      margin: -0.06em -0.08em -0.2em;
       & > span {
         display: inline-block;
       }
@@ -152,35 +309,79 @@ const actions = await slotContent(Astro.slots);
     }
 
     .hero-main_text {
-      max-width: 34rem;
+      max-width: 38rem;
       margin-top: var(--space-4);
-      color: var(--text-2);
+      text-wrap: balance;
     }
 
     .hero-main_actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
       gap: var(--space-3) var(--space-6);
       margin-top: var(--space-5);
     }
 
+    .hero-main_foot {
+      position: absolute;
+      z-index: 1;
+      inset: auto var(--site-margin) var(--space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .hero-main_places {
+      display: grid;
+      font-size: var(--text-small);
+    }
+
+    .hero-main_place {
+      grid-area: 1 / 1;
+      &:not(.current) {
+        visibility: hidden;
+        opacity: 0;
+      }
+    }
+
     @media (prefers-reduced-motion: no-preference) {
+      .hero-main_slide {
+        transition: opacity 1800ms ease-in-out;
+        /* The photo underneath stays whole until the new one has covered it. */
+        &.leaving {
+          opacity: 1;
+          transition: opacity 0ms 1800ms;
+        }
+        & img {
+          transition: scale 7500ms linear;
+        }
+        &.current img {
+          scale: 1.04;
+        }
+      }
+      .hero-main_place {
+        transition:
+          opacity 700ms ease,
+          visibility 700ms;
+        &.current {
+          transition-delay: 700ms;
+        }
+      }
+
       .hero-main_photo {
         animation: hero-main-settle 2700ms var(--hover-ease) both;
       }
-      .hero-main_panel {
-        animation: hero-main-panel 1500ms var(--hover-ease) 250ms both;
-      }
       .hero-main_line > span {
-        animation: hero-main-rise 1400ms var(--hover-ease) 600ms both;
+        animation: hero-main-rise 1400ms var(--hover-ease) 350ms both;
       }
       .hero-main_line:nth-child(2) > span {
-        animation-delay: 740ms;
+        animation-delay: 490ms;
       }
       .hero-main_text,
-      .hero-main_actions {
-        animation: hero-main-fade 1200ms var(--hover-ease) 950ms both;
+      .hero-main_actions,
+      .hero-main_foot {
+        animation: hero-main-fade 1200ms var(--hover-ease) 700ms both;
       }
 
       /* After the opening screen, the hero waits for its window. */
@@ -190,17 +391,14 @@ const actions = await slotContent(Astro.slots);
           animation-delay: 1000ms;
           animation-name: hero-main-open;
         }
-        & .hero-main_panel {
-          animation-delay: 2650ms;
-        }
         & .hero-main_line > span {
-          animation-delay: 2950ms;
+          animation-delay: 2500ms;
         }
         & .hero-main_line:nth-child(2) > span {
-          animation-delay: 3090ms;
+          animation-delay: 2640ms;
         }
-        & :is(.hero-main_text, .hero-main_actions) {
-          animation-delay: 3300ms;
+        & :is(.hero-main_text, .hero-main_actions, .hero-main_foot) {
+          animation-delay: 2850ms;
         }
       }
     }
@@ -215,12 +413,6 @@ const actions = await slotContent(Astro.slots);
   @keyframes hero-main-open {
     from {
       scale: 1.3;
-    }
-  }
-
-  @keyframes hero-main-panel {
-    from {
-      translate: 0 100%;
     }
   }
 

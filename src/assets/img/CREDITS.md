@@ -321,3 +321,10 @@ the originals.
 - fire-grid.jpg: https://www.pexels.com/photo/28153016/ (NtuVela Taste wall)
 - bo-kaap-steps.jpg: https://www.pexels.com/photo/36492378/ (NtuVela Roots wall)
 - dawn-highlands.jpg: https://www.pexels.com/photo/38071581/ (spare full-width photo)
+
+Heroes, 24 Dec 2026. Places are the ones named on each source page.
+
+- golden-gate-road.jpg: https://unsplash.com/photos/tfNwzMW3UiA (homepage hero, Golden Gate Highlands National Park, Free State)
+- northern-cape-flowers.jpg: https://www.pexels.com/photo/5348052/ (homepage hero, Northern Cape)
+- dusk-drive.jpg, listed above, is also in the homepage hero (Pilanesberg National Park, North West)
+- drakensberg-peaks.jpg: https://unsplash.com/photos/_wI8FVyZB3M (Destinations hero, Drakensberg)

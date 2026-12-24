@@ -29,8 +29,30 @@ import { photo } from "@/utils/photo.ts";
     variant="home"
     heading={["Every journey", "begins with <em>you</em>"]}
     text="Every traveller is unique, and so is every journey we plan. Personalised travel in South Africa, designed around who you are."
-    image={photo("va-waterfront")}
-    imagePosition="50% 40%"
+    slides={[
+      {
+        image: photo("va-waterfront"),
+        place: "Cape Town, Western Cape",
+        position: "50% 40%",
+      },
+      {
+        image: photo("blyde-canyon"),
+        place: "Blyde River Canyon, Mpumalanga",
+      },
+      {
+        image: photo("golden-gate-road"),
+        place: "Golden Gate, Free State",
+      },
+      {
+        image: photo("northern-cape-flowers"),
+        place: "Flower season, Northern Cape",
+      },
+      {
+        image: photo("dusk-drive"),
+        place: "Pilanesberg, North West",
+        position: "80% 60%",
+      },
+    ]}
   >
     <Button href="/create-my-journey">Create My Journey</Button>
     <Button variant="link" href="/collection">
@@ -167,6 +189,6 @@ import { photo } from "@/utils/photo.ts";
   <ClosingPanel
     heading="Tell us what your dream journey <em>looks like</em>"
     text={`Who's travelling, roughly when, and what you'd love to feel while you're here. We'll take care of the rest. A travel manager replies <span class="review-mark">within one working day</span>.`}
-    image={photo("atlantic-gold")}
+    image={photo("mountain-view-seat")}
   />
 </BaseLayout>
