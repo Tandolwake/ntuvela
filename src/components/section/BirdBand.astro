@@ -18,8 +18,8 @@ const { render = true, theme = "white" } = Astro.props;
     <div class="bird-band_window" data-progress="arrive">
       <div class="bird-band_photo">
         <Img
-          src={photo("secretary-bird-walking")}
-          alt="A secretary bird mid-stride through golden grass"
+          src={photo("secretary-bird-explorer")}
+          alt="A secretary bird striding through golden grass, its crest feathers raised"
           position="var(--_focus) 50%"
           variant="constrained"
           sizes="(width >= 64rem) max(50vw, 130vh), 100vw"
@@ -62,7 +62,7 @@ const { render = true, theme = "white" } = Astro.props;
       @media (width >= 64rem) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         /* The 60vw keeps the photo wide enough to show the whole bird. */
-        min-height: min(100svh, 62rem, 60vw);
+        min-height: min(100svh, 62rem, 56vw);
       }
     }
 
@@ -75,10 +75,10 @@ const { render = true, theme = "white" } = Astro.props;
     }
 
     .bird-band_photo {
-      /* Taller crops lean left, so the head stays in view before the tail. */
-      --_focus: 60%;
+      /* The bird stands right of centre, so the crop follows it. */
+      --_focus: 84%;
       @media (width >= 80rem) {
-        --_focus: 77%;
+        --_focus: 88%;
       }
       position: absolute;
       inset: 0;
@@ -98,7 +98,7 @@ const { render = true, theme = "white" } = Astro.props;
         max-width: 36rem;
       }
       @media (width >= 64rem) {
-        padding-block: var(--space-7);
+        padding-block: var(--space-6);
         padding-left: var(--space-7);
       }
     }

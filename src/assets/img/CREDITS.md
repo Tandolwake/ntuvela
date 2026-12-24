@@ -355,7 +355,7 @@ Same colour treatment. The place in brackets is the one given on the photo's own
 
 ## Our Story, the secretary bird section, 24 Dec 2026
 
-- secretary-bird-walking.jpg: https://unsplash.com/photos/a-secretarybird-stands-tall-in-dry-savanna-grass-G6fR3meETXg (Alida Mare, Kruger National Park), colours calmed
+- secretary-bird-explorer.jpg: https://www.pexels.com/photo/37804487/ (Sanjeed Quazi, Kajiado County, Kenya; supplied by Kwetu), colours calmed. Name no place.
 
 ## Our Story, the NtuVela name, 24 Dec 2026
 
