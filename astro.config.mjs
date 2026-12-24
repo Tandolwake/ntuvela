@@ -37,7 +37,7 @@ export default defineConfig({
       options: {
         variants: [
           {
-            weight: "400 600",
+            weight: "400 700",
             style: "normal",
             src: ["./src/assets/fonts/montserrat.woff2"],
           },

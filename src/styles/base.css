@@ -512,6 +512,12 @@ p {
 }
 
 /* Emphasis inside a heading is an italic in the heading's own color. */
+/* Bold words inside text stay semi-bold; full bold is kept for the "Ask Nosiba" tab. */
+b,
+strong,
+th {
+  font-weight: 600;
+}
 :is(h1, h2, h3, h4) em {
   font-style: italic;
   color: var(--heading-accent);
