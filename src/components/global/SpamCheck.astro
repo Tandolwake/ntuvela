@@ -38,7 +38,14 @@ const { render = true } = Astro.props;
     bottom: calc(var(--chat-edge) + var(--consent-h, 0rem)) !important;
     /* Small enough to sit in the page margin, clear of the words. */
     transform: scale(0.7);
-    transform-origin: left bottom;
+    /* Google keeps the first 186px off the screen until the badge is pointed at. */
+    transform-origin: 11.625rem 100%;
+    transition:
+      left 0.3s,
+      transform 0.3s !important;
+    &:hover {
+      transform: none;
+    }
     @media (width < 48rem) {
       visibility: hidden !important;
     }
