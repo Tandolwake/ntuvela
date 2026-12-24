@@ -19,6 +19,7 @@ export const NOINDEX_ROUTES: string[] = [
   "/404",
   "/journeys",
   "/educational-travel",
+  "/booking-terms",
 ];
 /** Google Analytics 4 measurement ID, e.g. `G-XXXXXXX`. Empty means nothing loads. It only ever loads after a visitor accepts. */
 export const GA_ID = "";

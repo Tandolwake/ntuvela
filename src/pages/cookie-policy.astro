@@ -13,8 +13,8 @@ import Layout from "@/layouts/LegalLayout.astro";
     <p>
       We use no advertising cookies and no tracking from social networks. The
       site stores a few small settings in your browser so it works the way you
-      left it. Google Analytics runs only if you choose "Accept" in our cookie
-      bar, and you can change your mind at any time.
+      left it. Analytics run only if you choose "Accept" in our cookie bar, and
+      you can change your mind at any time.
     </p>
     <p>
       <Button element="button" data-consent-open>
@@ -66,13 +66,34 @@ import Layout from "@/layouts/LegalLayout.astro";
           </div>
           <div>
             <dt>Kept for</dt>
-            <dd>Until you send the form or clear it</dd>
+            <dd>Until you send the form or clear your browser's data</dd>
           </div>
         </dl>
       </li>
       <li class="legal_card">
         <h3>nv-pt</h3>
         <p>Lets the page transition play smoothly between our pages.</p>
+        <dl>
+          <div>
+            <dt>Type</dt>
+            <dd>Essential</dd>
+          </div>
+          <div>
+            <dt>Stored in</dt>
+            <dd>Your browser (session storage)</dd>
+          </div>
+          <div>
+            <dt>Kept for</dt>
+            <dd>Until you close the tab</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="legal_card">
+        <h3>nv-open</h3>
+        <p>
+          Remembers that you've seen the opening of our homepage, so it doesn't
+          play again as you move around the site.
+        </p>
         <dl>
           <div>
             <dt>Type</dt>
@@ -111,9 +132,9 @@ import Layout from "@/layouts/LegalLayout.astro";
         <p>
           Checks that a real person is using our forms and chat, to stop spam.
           On computers and tablets it loads on every page, with its badge at the
-          bottom left. On phones it loads only when you start filling in a form.
-          It protects the site, so it doesn't wait for your choice about
-          analytics.
+          bottom left. On phones it loads only when you start filling in a form,
+          including the one that passes a chat to our team. It protects the
+          site, so it doesn't wait for your choice about analytics.
         </p>
         <dl>
           <div>
@@ -122,21 +143,19 @@ import Layout from "@/layouts/LegalLayout.astro";
           </div>
           <div>
             <dt>Stored in</dt>
-            <dd>Google</dd>
+            <dd>Your browser, by Google</dd>
           </div>
           <div>
             <dt>Kept for</dt>
-            <dd>Set by Google, up to 6 months</dd>
+            <dd>Set by Google</dd>
           </div>
         </dl>
       </li>
       <li class="legal_card">
-        <h3>
-          _ga, _ga_<mark>[measurement ID]</mark>
-        </h3>
+        <h3>Google Analytics (names starting with _ga)</h3>
         <p>
           Counts visits and shows which pages are useful, without telling us who
-          you are. We turn off advertising features and Google signals.
+          you are. Advertising features are switched off.
         </p>
         <dl>
           <div>
@@ -145,11 +164,11 @@ import Layout from "@/layouts/LegalLayout.astro";
           </div>
           <div>
             <dt>Stored in</dt>
-            <dd>Google Analytics</dd>
+            <dd>Your browser (cookies)</dd>
           </div>
           <div>
             <dt>Kept for</dt>
-            <dd>2 years</dd>
+            <dd>Up to 2 years</dd>
           </div>
         </dl>
       </li>
@@ -158,8 +177,7 @@ import Layout from "@/layouts/LegalLayout.astro";
   <LegalPart id="choice" heading="Your choice">
     <p>
       When you first visit, a bar asks whether you accept analytics. "Accept"
-      and "Decline" are equally easy, and nothing that tracks you loads before
-      you choose. If you decline, or close the bar, analytics stay off.
+      and "Decline" are equally easy. Analytics stay off unless you accept.
     </p>
     <p>
       You can change your choice with the "Cookie settings" link at the bottom
@@ -173,11 +191,9 @@ import Layout from "@/layouts/LegalLayout.astro";
   </LegalPart>
   <LegalPart id="google" heading="Google Analytics in more detail">
     <p>
-      If you accept, Google Analytics 4 collects information such as the pages
-      you visit, how long you stay, your approximate location by country and
-      city, and your device type. Google doesn't store full IP addresses for
-      this. Data is kept for 14 months, then deleted. Google processes it on
-      servers outside South Africa, under its data processing terms. You can
+      If you accept, Google Analytics may collect information such as the pages
+      you visit, how long you stay, your approximate location and your type of
+      device. Google may process it on servers outside South Africa. You can
       read how Google uses this information at{" "}
       <a
         href="https://policies.google.com/technologies/partner-sites"

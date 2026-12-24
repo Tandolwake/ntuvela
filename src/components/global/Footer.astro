@@ -102,12 +102,13 @@ const year = new Date().getFullYear();
             </button>
           </li>
         </ul>
-        <span class="footer_social">
-          <span class="review-mark">Instagram</span>
-          <span class="review-mark">Facebook</span>
-          <span class="review-mark">LinkedIn</span>
-        </span>
       </div>
+      <p class="footer_credit">
+        Site and branding designed by{" "}
+        <a href="https://brandfluctus.com" rel="noopener">
+          brandfluctus.com
+        </a>
+      </p>
     </div>
   </footer>
 )}
@@ -244,8 +245,20 @@ const year = new Date().getFullYear();
       font-size: var(--text-label);
     }
 
-    .footer_policies,
-    .footer_social {
+    .footer_credit {
+      margin-top: var(--space-5);
+      font-size: var(--text-main);
+      color: var(--text);
+      & a {
+        font-weight: var(--primary-bold);
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-thickness: var(--border-width);
+        text-underline-offset: 0.3em;
+      }
+    }
+
+    .footer_policies {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-2) var(--space-4);

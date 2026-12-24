@@ -88,9 +88,7 @@ export const ORG_REF = { "@id": orgId };
 /** Points a page's schema at the website. */
 export const SITE_REF = { "@id": siteId };
 
-/** Drops tags and the team's draft notes, for text given to search engines. */
+/** Drops tags, for text given to search engines. */
 export function plainText(html: string): string {
-  return html
-    .replace(/\s*<span class="review-note">.*?<\/span>/g, "")
-    .replace(/<[^>]+>/g, "");
+  return html.replace(/<[^>]+>/g, "");
 }

@@ -244,19 +244,3 @@
     opacity: 0.5;
   }
 }
-
-/* Draft notes for the team. They stay in the page but only show when the
-   address ends in ?review. */
-.review-note {
-  display: none;
-}
-
-.review .review-note {
-  display: inline;
-  color: var(--heading-accent);
-}
-
-.review .review-mark {
-  text-decoration: underline dotted;
-  text-underline-offset: 0.2em;
-}

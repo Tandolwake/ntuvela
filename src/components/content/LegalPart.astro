@@ -46,13 +46,6 @@ const { render = true, id, heading } = Astro.props;
         color: var(--heading);
       }
 
-      & mark {
-        padding-inline: 0.2em;
-        background-color: color-mix(in srgb, var(--accent) 24%, transparent);
-        color: inherit;
-        font-weight: var(--primary-medium);
-      }
-
       & > :is(ul, ol):not([class]) {
         padding-inline-start: var(--space-4);
         list-style: disc;

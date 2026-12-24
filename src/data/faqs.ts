@@ -23,11 +23,11 @@ export const FAQS: { question: string; answer: string }[] = [
   {
     question: "Do I need travel insurance?",
     answer:
-      'We strongly recommend it, and we can include it in your journey if you\'d like <span class="review-note">[confirm provider]</span>.',
+      "We strongly recommend it. Choose cover that includes medical care, cancellations and any activities you plan to do.",
   },
   {
     question: "How quickly will I hear back?",
     answer:
-      'You\'ll get an email straight away with a summary of what you told us. Then we reply personally <span class="review-mark">within one working day</span>, South African time.',
+      "You'll get an email straight away with a summary of what you told us. Then we reply personally within one working day, South African time.",
   },
 ];
