@@ -1,7 +1,7 @@
 ---
 import Img from "@/components/media/Img.astro";
 import ridge from "@/assets/img/ridge-cut.webp";
-import { letters, tm } from "@/data/logo.ts";
+import { letters } from "@/data/logo.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -10,8 +10,8 @@ interface Props {
 
 const { render = true } = Astro.props;
 
-/** The logo in its two halves, which rise one after the other. */
-const halves = [letters.slice(0, 3), [...letters.slice(3), tm]];
+/** The logo without its TM, in two halves that rise one after the other. */
+const halves = [letters.slice(0, 3), letters.slice(3)];
 ---
 
 {render && (
@@ -23,7 +23,7 @@ const halves = [letters.slice(0, 3), [...letters.slice(3), tm]];
         We don't fit you into a journey. We design the journey to fit you.
       </p>
       <h2 id="name-title" class="name-rise_name" aria-label="NtuVela">
-        <svg viewBox="0 0 4793 712" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 4494 712" aria-hidden="true" focusable="false">
           {halves.map((half) => (
             <g>
               {half.map((d) => (
@@ -105,7 +105,7 @@ const halves = [letters.slice(0, 3), [...letters.slice(3), tm]];
     .name-rise_layout {
       container-type: inline-size;
       display: grid;
-      grid-template-columns: 42.9% minmax(0, 1fr);
+      grid-template-columns: 45.7% minmax(0, 1fr);
       width: var(--site-width);
       max-width: var(--max-width-main);
       margin-inline: auto;
