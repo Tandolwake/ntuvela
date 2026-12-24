@@ -18,7 +18,7 @@ export const FAQS: { question: string; answer: string }[] = [
   {
     question: "How do you get between regions?",
     answer:
-      "Usually by short domestic flights, with private transfers at each end. On scenic stretches, like the Garden Route, we drive.",
+      "Usually by short domestic flights, with private transfers at each end. On scenic stretches, like the Panorama Route or the Garden Route, we drive.",
   },
   {
     question: "Do I need travel insurance?",

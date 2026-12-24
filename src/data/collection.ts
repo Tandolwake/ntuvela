@@ -55,7 +55,7 @@ export const COLLECTION: CollectionLine[] = [
     guests:
       "First-time safari guests, families, photographers, and anyone who wants wildlife without the crowds.",
     goodToKnow: [
-      'Private and small-group game drives in Kruger and private reserves <span class="review-note">[confirm reserves]</span>',
+      'Private and small-group game drives in Kruger, the North West and private reserves <span class="review-note">[confirm reserves]</span>',
       "Walking safaris with qualified guides",
       "Malaria-free reserves for families with young children",
       "Lodges chosen for their guiding and their setting",
@@ -69,11 +69,11 @@ export const COLLECTION: CollectionLine[] = [
         place: "A private reserve",
       },
       {
-        photo: "zebra-impala",
-        alt: "A zebra standing among a herd of impala",
-        title: "Plenty to watch",
-        text: "Zebra and impala graze together for safety. Stay a while and you'll see who keeps watch.",
-        place: "Afternoon drive",
+        photo: "kalahari-cheetahs",
+        alt: "Cheetahs standing close together in the Kgalagadi",
+        title: "Red sand and long views",
+        text: "Cheetah hunt in the open here, so patience pays. Lions rest under the camel thorns until it cools.",
+        place: "The Kalahari",
       },
       {
         photo: "dawn-drive",
@@ -97,11 +97,11 @@ export const COLLECTION: CollectionLine[] = [
         place: "For bird lovers",
       },
       {
-        photo: "blyde-panorama",
-        alt: "The Blyde River Canyon from above",
+        photo: "bourkes-luck",
+        alt: "Smooth rock hollows carved by the river at Bourke's Luck",
         title: "The Panorama Route",
-        text: "Canyon views, waterfalls and lookouts on the drive to the reserves. Worth a slow morning.",
-        place: "On the way to Kruger",
+        text: "Canyon views, waterfalls and rock pools the river has carved out, on the drive to the reserves. Worth a slow morning.",
+        place: "Mpumalanga, on the way to Kruger",
       },
       {
         photo: "penguins",
@@ -118,11 +118,11 @@ export const COLLECTION: CollectionLine[] = [
         place: "Game drive",
       },
       {
-        photo: "plett-zebras",
-        alt: "Zebra grazing on a green hillside",
-        title: "Zebra, then the sea",
-        text: "The game reserves around Plettenberg Bay pair well with a few days at the beach.",
-        place: "The Garden Route",
+        photo: "madikwe-drive",
+        alt: "Guests with binoculars in an open safari vehicle at sunset",
+        title: "The last light",
+        text: "Binoculars up, nobody talking. This reserve on the Botswana border is known for its wild dogs, and it's malaria-free.",
+        place: "Madikwe, North West",
       },
     ],
   },
@@ -145,7 +145,7 @@ export const COLLECTION: CollectionLine[] = [
       "The African diaspora, students, and curious travellers who want to understand the country, not only see it.",
     goodToKnow: [
       "Soweto and Johannesburg's history, with local guides",
-      'Township experiences in Cape Town, led by residents <span class="review-note">[confirm partners]</span>',
+      'Township experiences, led by residents <span class="review-note">[confirm partners]</span>',
       "Village stays and homesteads in the Eastern Cape",
       'Heritage journeys for the African diaspora, including family-history research <span class="review-note">[confirm]</span>',
     ],
@@ -172,11 +172,11 @@ export const COLLECTION: CollectionLine[] = [
         place: "Bo-Kaap, Cape Town",
       },
       {
-        photo: "city-hall",
-        alt: "Cape Town City Hall behind the Grand Parade",
-        title: "Where Mandela spoke",
-        text: "In February 1990, on the day of his release, Nelson Mandela addressed the crowd from this balcony.",
-        place: "Grand Parade, Cape Town",
+        photo: "mapungubwe-baobabs",
+        alt: "A sandy track between baobab trees at Mapungubwe",
+        title: "A kingdom of gold",
+        text: "About a thousand years ago, people here traded gold and ivory as far as India and China. The baobabs have kept watch since.",
+        place: "Mapungubwe, Limpopo",
       },
       {
         photo: "joburg-street",
@@ -207,11 +207,11 @@ export const COLLECTION: CollectionLine[] = [
     title:
       "NtuVela Taste · Culinary journeys, wine and private dining in South Africa",
     description:
-      "Culinary journeys, wine and private dining in South Africa, planned around you by NtuVela. Cellar doors in Franschhoek and Stellenbosch, a tasting before lunch and a long table under old oaks.",
+      "Culinary journeys, wine and private dining in South Africa, planned around you by NtuVela. Cellar doors in the Winelands, bunny chow in Durban, and a long table under old trees.",
     tagline:
-      "Culinary journeys, wine and private dining, at long tables in the Cape and beyond.",
+      "Culinary journeys, wine and private dining, at long tables all over the country.",
     cardText:
-      "Culinary journeys, wine and private dining. Cellar doors in Franschhoek and Stellenbosch, a tasting before lunch, then a long table under old oaks while the afternoon slips by. Dietary needs are planned in from the start, so everyone at the table is looked after.",
+      "Culinary journeys, wine and private dining. Cellar doors in the Winelands, bunny chow in Durban, umngqusho in an Eastern Cape kitchen, then a long table under old trees while the afternoon slips by. Dietary needs are planned in from the start, so everyone at the table is looked after.",
     formText: "Culinary journeys, wine and private dining",
     photo: "wine-tasting",
     photoAlt: "Wine being poured at a long wooden tasting table",
@@ -295,11 +295,11 @@ export const COLLECTION: CollectionLine[] = [
     title:
       "NtuVela Luxe · Luxury stays and exclusive experiences in South Africa",
     description:
-      "Luxury stays and exclusive experiences in South Africa, planned around you by NtuVela. A bath on the deck with the bushveld below, a villa above the Atlantic and service that notices what you need.",
+      "Luxury stays and exclusive experiences in South Africa, planned around you by NtuVela. A bath on the deck with the bushveld below, a villa above the sea and service that notices what you need.",
     tagline:
       "Luxury stays and exclusive experiences, with quiet care in every detail.",
     cardText:
-      "Luxury stays and exclusive experiences. A bath on the deck with the bushveld below, or a villa above the Atlantic as the sun goes down. Private guides and drivers look after you throughout, and the service notices what you need before you ask.",
+      "Luxury stays and exclusive experiences. A bath on the deck with the bushveld below, or a villa above the sea as the sun goes down. Private guides and drivers look after you throughout, and the service notices what you need before you ask.",
     formText: "Luxury stays and exclusive experiences",
     photo: "hills-pool",
     photoAlt:
@@ -351,11 +351,11 @@ export const COLLECTION: CollectionLine[] = [
         place: "On the coast",
       },
       {
-        photo: "atlantic-gold",
-        alt: "Golden light over the coast below the Twelve Apostles",
-        title: "The coast road, your way",
+        photo: "highlands-road",
+        alt: "A road curving through green highlands at Golden Gate",
+        title: "The mountain road, your way",
         text: "A private driver who knows when to stop for the view.",
-        place: "The Atlantic seaboard",
+        place: "Golden Gate, Free State",
       },
       {
         photo: "umhlanga-beach",
@@ -395,7 +395,7 @@ export const COLLECTION: CollectionLine[] = [
     photo: "student-library",
     photoAlt: "A student reading beside the shelves of a sunny library",
     photoPosition: "88% 50%",
-    closingPhoto: "mountain-morning",
+    closingPhoto: "pretoria-sunrise",
     guests:
       "Study-abroad students and their families, visiting academics, and universities and colleges.",
     goodToKnow: [
@@ -406,11 +406,11 @@ export const COLLECTION: CollectionLine[] = [
     ],
     prints: [
       {
-        photo: "mountain-view-seat",
-        alt: "A young woman sitting on a rock across from Table Mountain",
-        title: "Study with the mountain in view",
-        text: "Cape Town and the Western Cape draw students from all over the world.",
-        place: "Cape Town",
+        photo: "pretoria-jacarandas",
+        alt: "A street lined with jacaranda trees in purple flower, near the University of Pretoria",
+        title: "Study under the jacarandas",
+        text: "They flower just before exams. Students say that if a blossom lands on your head, you'll pass.",
+        place: "Hatfield, Pretoria",
       },
       {
         photo: "campus-walk",
@@ -462,11 +462,11 @@ export const COLLECTION: CollectionLine[] = [
         place: "Union Buildings, Pretoria",
       },
       {
-        photo: "city-devils-peak",
-        alt: "Cape Town city centre below Devil's Peak in evening light",
+        photo: "joburg-skyline",
+        alt: "The Johannesburg skyline at dusk",
         title: "A city to learn in",
-        text: "Museums, galleries and the Company's Garden are a short walk from many campuses and residences.",
-        place: "Cape Town city centre",
+        text: "Constitution Hill, the Apartheid Museum and Soweto: the history in your books, with people who remember it.",
+        place: "Johannesburg",
       },
     ],
   },
@@ -475,14 +475,14 @@ export const COLLECTION: CollectionLine[] = [
     name: "Retreat",
     title: "NtuVela Retreat · Wellness, romance and rest in South Africa",
     description:
-      "Wellness, romance and rest in South Africa, planned around you by NtuVela. Spa days in the Winelands, a honeymoon on the Garden Route, or a week in the Drakensberg with nothing planned.",
+      "Wellness, romance and rest in South Africa, planned around you by NtuVela. A honeymoon on the Garden Route, a quiet lodge in the Limpopo bushveld, or a week in the Drakensberg with nothing planned.",
     tagline:
       "Wellness, romance and rest, with time to slow down and nothing to manage.",
     cardText:
-      "Wellness, romance and rest. Spa days in the Winelands, a honeymoon on the Garden Route, or a week in the Drakensberg with nothing planned but the next walk. You move less and stay longer, so there's time to breathe.",
+      "Wellness, romance and rest. A honeymoon on the Garden Route, a quiet lodge in the Limpopo bushveld, or a week in the Drakensberg with nothing planned but the next walk. You move less and stay longer, so there's time to breathe.",
     formText: "Wellness, romance and rest",
-    photo: "blyde-canyon",
-    photoAlt: "The Blyde River Canyon in soft morning light",
+    photo: "golden-slopes",
+    photoAlt: "Low sun over the golden slopes of the Drakensberg",
     closingPhoto: "mountain-lake",
     guests:
       "Couples, solo travellers who want to recharge, and anyone who has been busy for too long.",
@@ -532,7 +532,7 @@ export const COLLECTION: CollectionLine[] = [
         photo: "spa-bowl",
         alt: "Candles and petals floating in a wooden bowl",
         title: "An hour that's only yours",
-        text: "Spa days in the Winelands, with nothing else to be on time for.",
+        text: "Spa days with nothing else to be on time for.",
         place: "Spa and wellness",
       },
       {
@@ -543,18 +543,18 @@ export const COLLECTION: CollectionLine[] = [
         place: "On the coast",
       },
       {
-        photo: "sunset-lawn",
-        alt: "Friends sitting on the grass above Camps Bay beach at sunset",
+        photo: "limpopo-river",
+        alt: "A still river below golden hills in Limpopo",
         title: "Fresh air, slow days",
-        text: "Evenings by the sea where watching the light change is the main event.",
-        place: "Camps Bay, Cape Town",
+        text: "Evenings by the water, where watching the light change is the main event.",
+        place: "Limpopo",
       },
       {
-        photo: "mountain-balance",
-        alt: "A woman balancing on one leg on a rock across from Table Mountain",
+        photo: "kalahari-tree",
+        alt: "A single thorn tree on a wide, pale plain near Upington",
         title: "Room to breathe",
-        text: "A stretch, a deep breath and the whole mountain in front of you.",
-        place: "Cape Town",
+        text: "One tree, a great deal of sky and nothing you have to do about either.",
+        place: "Near Upington, Northern Cape",
       },
     ],
   },

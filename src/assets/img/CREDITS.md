@@ -321,3 +321,24 @@ the originals.
 - fire-grid.jpg: https://www.pexels.com/photo/28153016/ (NtuVela Taste wall)
 - bo-kaap-steps.jpg: https://www.pexels.com/photo/36492378/ (NtuVela Roots wall)
 - dawn-highlands.jpg: https://www.pexels.com/photo/38071581/ (spare full-width photo)
+
+## More of South Africa's provinces, 24 Dec 2026
+
+Same colour treatment. The place in brackets is the one given on the photo's own page.
+
+- highlands-road.jpg: https://unsplash.com/photos/O04PGFOkg-g (Golden Gate Highlands National Park, Free State)
+- golden-gate-zebras.jpg: https://unsplash.com/photos/vMRtFvw2vLw (Golden Gate Highlands National Park, Free State)
+- golden-gate-cliffs.jpg: https://www.pexels.com/photo/3822890/ (Golden Gate Highlands, Free State)
+- mapungubwe-baobabs.jpg: https://unsplash.com/photos/dSF-48QwzA4 (Mapungubwe, Limpopo)
+- limpopo-walkers.jpg: https://unsplash.com/photos/Y45frM0Yyu0 (Limpopo)
+- limpopo-river.jpg: https://unsplash.com/photos/31T7BW0ASSU (Limpopo)
+- madikwe-drive.jpg: https://unsplash.com/photos/09vynThd8EI (Madikwe, North West)
+- pilanesberg-hills.jpg: https://unsplash.com/photos/Yi9Fb4Uq8SE (Pilanesberg National Park, North West)
+- pilanesberg-giraffes.jpg: https://unsplash.com/photos/ZVa1EsFhonc (Pilanesberg National Park, North West)
+- pretoria-jacarandas.jpg: https://unsplash.com/photos/kVHpt-4taSU (University of Pretoria, Hatfield, Gauteng)
+- pretoria-sunrise.jpg: https://unsplash.com/photos/PoRBsATX8Es (Paul Kruger Street, Pretoria, Gauteng)
+- kalahari-tree.jpg: https://www.pexels.com/photo/8345087/ (Upington, Northern Cape)
+- kalahari-cheetahs.jpg: https://www.pexels.com/photo/32979051/ (Kgalagadi Transfrontier Park, Northern Cape)
+- richtersveld-track.jpg: https://www.pexels.com/photo/6488343/ (Richtersveld, Northern Cape)
+- namaqua-fields.jpg: https://www.pexels.com/photo/5348052/ (Northern Cape)
+- golden-slopes.jpg: the same photo as before, now 2800px wide for the NtuVela Retreat hero
