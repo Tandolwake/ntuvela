@@ -1,5 +1,5 @@
 {
-  "greeting": "Molo, and welcome to NtuVela. I'm an automated assistant. Ask me about us, or about travelling in South Africa. If I don't have the answer, I'll pass you to our team.",
+  "greeting": "Hello, friend. My name is Nosiba, and welcome to NtuVela. I'm an automated assistant. Ask me about us, or about travelling in South Africa. If I don't have the answer, I'll pass you to our team.",
   "unknown": "I don't have an answer to that yet, and I'd rather not guess. Our team can answer it by email.",
   "busy": "I can't look that up right now. Our team can answer it by email.",
   "suggestions": ["what-is-ntuvela", "best-time-sa", "how-it-works", "price"],
