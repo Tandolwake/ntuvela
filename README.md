@@ -58,7 +58,7 @@ The page shown on ntuvela.com while the website is under maintenance. Not in use
 
 ## Chat ("Ask me", the assistant is called Nosiba)
 
-- **Name and picture:** `NAME` at the top of `public/assets/chat.js`, the `greeting` in `functions/_chat/answers.json`, and `public/img/nosiba-portrait.webp` (a square photo, shown in a circle).
+- **Name and picture:** `NAME` at the top of `public/assets/chat.js`, the `greeting` in `functions/_chat/answers.json`, and `public/img/nosiba-crest.webp` (cut to fit its circle, so a new picture needs the same shape and size).
 - **Answers:** `functions/_chat/answers.json`. Each entry has the `question`, what it `matches` (this helps the bot recognise it and is never shown) and the `answer`, shown word for word. Anything about NtuVela itself must be confirmed by the client. General travel facts must be checked first, and their `source` noted (it is never shown). `"risk": true` marks an answer written for a safety, health, visa or legal question; without it, those questions go to the team. An entry with `"partial": true` also offers the team.
 - **How it answers:** a Cloudflare Workers AI decision model (`clef-flash`) picks the closest entries or none. It can't write text of its own. A second check asks which of them really covers the question. If none does, the chat goes to the team. How strict it is: `PICK_MIN` and `FIT_MIN` in `functions/_chat/brain.js`.
 - **Cost:** Workers AI has a free daily allowance. On the Workers Free plan it stops when used up, and the chat then offers email. On a paid plan it would be billed instead.
