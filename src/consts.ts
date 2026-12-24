@@ -8,7 +8,7 @@ export const SITE_URL = "https://ntuvela.com";
 /** BCP 47 locale tag used to format dates and numbers. */
 export const SITE_LOCALE = "en-ZA";
 /** While `true`, every page asks search engines to stay away. Set to `false` at launch. */
-export const IN_REVIEW = true;
+export const IN_REVIEW = false;
 /** Origin used in link previews. In review the site lives on staging, and a preview needs an address that already holds the page and its picture. */
 export const SHARE_URL = IN_REVIEW ? "https://ntuvela.pages.dev" : SITE_URL;
 /** Link preview picture for every page, 1200 by 630. Give a new picture a new name: apps remember the old one. */

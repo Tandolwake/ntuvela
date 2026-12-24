@@ -41,16 +41,16 @@ Rules for building with Lumos are in `LUMOS.md`.
 
 ## Welcome page (`welcome/`)
 
-The page on ntuvela.com while the website is under maintenance. Plain HTML, separate from the Astro site and not part of `dist/`.
+The page shown on ntuvela.com while the website is under maintenance. Not in use since the launch on 24 December 2026. Plain HTML, separate from the Astro site and not part of `dist/`.
 
 - It has its own Cloudflare Pages project, so staging is untouched: `ntuvela-welcome`, production branch `main`, no build command, root directory `welcome`. `welcome/wrangler.jsonc` publishes the folder as it is; keep that file, or Cloudflare picks up the main site's settings.
 - The words never say or hint that the site is being built or is about to launch (the client's wish).
 - The first version had a countdown. To bring it back, take it from commit `984f731`.
-- **When the full site goes live:** remove `ntuvela.com` and `www.ntuvela.com` from the welcome project's custom domains and add them to the `ntuvela` project. Touch no other DNS record: the mailboxes and Resend run on the same domain.
+- **To show it again:** move the custom domains `ntuvela.com` and `www.ntuvela.com` from the `ntuvela` project to `ntuvela-welcome`. The full site needs them the other way round. Touch no other DNS record: the mailboxes and Resend run on the same domain.
 
-## Before launch
+## Settings
 
-- Set `IN_REVIEW` to `false` in `src/consts.ts`. Until then every page carries `noindex`. It also moves the link preview addresses from staging to ntuvela.com.
+- `IN_REVIEW` in `src/consts.ts` is `false` since the launch on 24 December 2026. Set to `true`, it hides every page from search engines and moves link previews to staging.
 - Legal pages: update `LEGAL_UPDATED` in `src/consts.ts` when the text changes. Booking terms aren't on the site, because NtuVela sends them to guests directly.
 - Google Analytics: put the GA4 measurement ID in `GA_ID` in `src/consts.ts`. It loads only after a visitor accepts in the cookie bar.
 - Both forms post to `functions/api/journey.js`, which emails bookings@ntuvela.com through Resend. It needs the secret `RESEND_API_KEY` in the Pages project. Until that is set the form says it didn't send. Never put the key in this repository.
