@@ -22,7 +22,7 @@ export const NOINDEX_ROUTES: string[] = [
   "/booking-terms",
 ];
 /** Google Analytics 4 measurement ID, e.g. `G-XXXXXXX`. Empty means nothing loads. It only ever loads after a visitor accepts. */
-export const GA_ID = "";
+export const GA_ID = "G-5EFQ1ST2WK";
 /** Public reCAPTCHA v3 site key. The secret key lives in Cloudflare. Without this the server refuses every enquiry. */
 export const RECAPTCHA_SITE_KEY = "6LcvZU4uAAAAAE9JNhcTwjgj2OMaZleHpHLpOBG6";
 /** Bump whenever the legal pages change. */
