@@ -31,7 +31,7 @@
 
   /* ---------------- The window ---------------- */
   const NAME = 'Nosiba'; // from unosiba, an isiXhosa nickname for the secretary bird
-  const bird = () => el('span', { class: 'nvch-bird', 'aria-hidden': 'true' }, el('img', { src: 'img/nosiba-portrait.webp', alt: '', width: '360', height: '360' }));
+  const bird = () => el('span', { class: 'nvch-bird', 'aria-hidden': 'true' }, el('img', { src: 'img/nosiba-crest.webp', alt: '', width: '434', height: '360' }));
   const hey = () => ["Hey, I'm ", el('em', { text: NAME })];
   const launch = el('button', { type: 'button', class: 'nvch-launch', 'aria-expanded': 'false', 'aria-controls': 'nv-chat' },
     el('span', { text: 'Ask ' + NAME }));
