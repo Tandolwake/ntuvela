@@ -425,7 +425,7 @@ export const COLLECTION: CollectionLine[] = [
         photo: "rural-hills",
         alt: "Homesteads on green hills in the rural Eastern Cape, from above",
         title: "Where leaders were students",
-        text: "Nelson Mandela and Oliver Tambo studied at the University of Fort Hare in Alice. Seretse Khama, Botswana's first president, graduated there in 1944.",
+        text: "Nelson Mandela and Oliver Tambo studied at Fort Hare, the university in Alice. So did Seretse Khama, Botswana's first president.",
         place: "Eastern Cape",
       },
       {
