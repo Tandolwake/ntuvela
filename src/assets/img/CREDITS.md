@@ -358,3 +358,7 @@ Same colour treatment. The place in brackets is the one given on the photo's own
 ## Our Story, "The bird that walks", 24 Dec 2026
 
 - secretary-bird-walking.jpg: https://unsplash.com/photos/a-secretarybird-stands-tall-in-dry-savanna-grass-G6fR3meETXg (Alida Mare, Kruger National Park), colours calmed
+
+## Our Story, the NtuVela name, 24 Dec 2026
+
+- ridge-cut.webp: golden-slopes.jpg (above) with its sky cut away, so the name can rise from behind the hills
