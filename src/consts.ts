@@ -2,7 +2,7 @@
 export const SITE_NAME = "NtuVela Travel and Tours";
 /** Fallback meta description for pages that don't set their own. */
 export const SITE_DESCRIPTION =
-  "Premium personalised travel in South Africa: journeys designed around each traveller, from safaris and the Winelands to heritage, wellness and educational travel.";
+  "Premium personalised travel in South Africa: journeys designed around each traveller, from bushveld safaris and desert skies to heritage, food and wine, wellness and educational travel.";
 /** Canonical origin. Resolves canonical URLs, social images, and the sitemap. */
 export const SITE_URL = "https://ntuvela.com";
 /** BCP 47 locale tag used to format dates and numbers. */

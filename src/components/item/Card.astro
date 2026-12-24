@@ -264,6 +264,13 @@ if (import.meta.env.DEV && render) {
         pointer-events: none;
       }
 
+      /* Reaches the card's floor when the words run longer than the photo. */
+      .wide > & {
+        @media (width >= 64rem) {
+          height: 100%;
+        }
+      }
+
       .rise > & {
         @media (hover: hover) and (width >= 48rem) {
           position: absolute;

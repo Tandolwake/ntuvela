@@ -63,7 +63,7 @@ const { render = true, theme = "dark" } = Astro.props;
 
     .bird-band_layout {
       display: grid;
-      gap: var(--site-gutter);
+      column-gap: var(--site-gutter);
       align-items: end;
       width: var(--site-width);
       max-width: var(--max-width-main);
@@ -93,11 +93,8 @@ const { render = true, theme = "dark" } = Astro.props;
       align-self: center;
       gap: var(--space-4);
       max-width: 32rem;
-      padding-top: var(--section-space-medium);
+      padding-block: var(--section-space-medium);
       color: var(--text-2);
-      @media (width >= 64rem) {
-        padding-bottom: var(--section-space-medium);
-      }
     }
 
     .bird-band_facts {

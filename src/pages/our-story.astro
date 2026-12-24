@@ -21,7 +21,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
 <BaseLayout
   title="Our Story · The meaning of NtuVela"
   description="NtuVela means a person, emerging. Meet Andy and Libalele and the values behind personalised travel in South Africa, designed around each guest."
-  shareImage={photo("coast-lookout")}
+  shareImage={photo("canyon-traveller")}
   crumbs={crumbs}
   schema={{ "@type": "AboutPage", name: "Our Story", about: ORG_REF }}
 >
@@ -29,8 +29,9 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
   <HeroMain
     heading={["The <em>human touch</em> in travel"]}
     text="Born in Africa, built on one belief: extraordinary travel begins with understanding the person behind the journey."
-    image={photo("coast-lookout")}
-    imageAlt="A walker looking out over the coast from a mountain path"
+    image={photo("canyon-traveller")}
+    imagePosition="12% 50%"
+    imageAlt="A traveller sitting on a rock above the Blyde River Canyon"
   />
   <Breadcrumbs crumbs={crumbs} />
 
@@ -89,8 +90,8 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
     </ContentWrapper>
     <Card
       variant="wide"
-      image={photo("canyon-traveller")}
-      imageAlt="A traveller sitting on a rock above the Blyde River Canyon"
+      image={photo("limpopo-walkers")}
+      imageAlt="Two people walking a misty road through the hills of Limpopo"
       heading="No two journeys alike"
       text="We listen. We understand. We personalise. And then we go a little further. From your first message to your flight home, every detail is thought through, and one person looks after you."
       sizes="(width >= 64rem) 48vw, 92vw"
@@ -127,6 +128,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
   <ClosingPanel
     heading="Every journey begins with <em>you.</em>"
     text="Tell us who you are and what moves you. That's where your journey starts."
-    image={photo("misty-coast")}
+    image={photo("golden-gate-cliffs")}
+    imagePosition="100% 50%"
   />
 </BaseLayout>

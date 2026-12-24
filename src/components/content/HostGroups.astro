@@ -1,0 +1,84 @@
+---
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import { HOSTED } from "@/data/hosts.ts";
+import { photo } from "@/utils/photo.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <div class="host-groups_wrap">
+    {HOSTED.map((group) => (
+      <div class="host-groups_group">
+        <div class="host-groups_photo" data-motion="unveil">
+          <div class="motion_photo">
+            <Img
+              src={photo(group.photo)}
+              alt={group.alt}
+              position={group.photoPosition}
+              variant="constrained"
+              sizes="(width >= 48rem) 48vw, 92vw"
+              fill
+            />
+          </div>
+        </div>
+        <h3 class="host-groups_title text-style-h4">{group.title}</h3>
+        <p class="host-groups_text">{group.text}</p>
+        <div>
+          <Button variant="link" href={group.link.href}>
+            {group.link.label}
+          </Button>
+        </div>
+      </div>
+    ))}
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .host-groups_wrap {
+      display: grid;
+      gap: var(--space-8) var(--site-gutter);
+      width: 100%;
+      margin-top: var(--space-6);
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(4, auto);
+        row-gap: 0;
+      }
+    }
+
+    /* Both groups share the same rows, so their words and links stay level. */
+    .host-groups_group {
+      display: grid;
+      @media (width >= 48rem) {
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+      }
+    }
+
+    .host-groups_photo {
+      position: relative;
+      aspect-ratio: 5 / 4;
+      overflow: clip;
+    }
+
+    .host-groups_title {
+      margin-top: var(--space-5);
+      color: var(--heading);
+    }
+
+    .host-groups_text {
+      max-width: 26rem;
+      margin-block: var(--space-2) var(--space-4);
+      color: var(--text-2);
+      text-wrap: pretty;
+    }
+  }
+</style>

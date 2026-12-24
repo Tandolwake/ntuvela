@@ -12,6 +12,10 @@ interface Props {
 }
 
 const { render = true, class: className } = Astro.props;
+
+/** The first place, and the last one when it would otherwise sit alone in its row. */
+const isWide = (i: number) =>
+  i === 0 || (i === DESTINATIONS.length - 1 && i % 2 === 1);
 ---
 
 {render && (
@@ -19,7 +23,7 @@ const { render = true, class: className } = Astro.props;
     {DESTINATIONS.map((place, i) => (
       <li class="place-cards_item" id={place.id} data-motion="rise">
         <Card
-          variant={i === 0 ? "wide" : "panel"}
+          variant={isWide(i) ? "wide" : "panel"}
           image={photo(place.photo)}
           imageAlt={place.photoAlt}
           imagePosition={place.photoPosition}
@@ -28,7 +32,11 @@ const { render = true, class: className } = Astro.props;
           text={place.text}
           buttonLabel={place.addLabel}
           buttonHref={`/create-my-journey?place=${place.id}`}
-          sizes="(width >= 48rem) 48vw, 92vw"
+          sizes={
+            isWide(i)
+              ? "(width >= 64rem) 68vw, 95vw"
+              : "(width >= 48rem) 48vw, 92vw"
+          }
         >
           <WhenToGo text={place.whenToGo} />
         </Card>
@@ -48,8 +56,8 @@ const { render = true, class: className } = Astro.props;
       }
     }
 
-    /* The first place opens the page at full width. */
-    .place-cards_item:first-child {
+    /* The first place opens the page at full width, and a last one left alone closes it. */
+    .place-cards_item:is(:first-child, :last-child:nth-child(even)) {
       grid-column: 1 / -1;
     }
   }

@@ -45,8 +45,8 @@ export const TOUCH_STEPS: (TouchPrint & { when: string })[] = [
     text: 'One person to message, ideas for where to eat or walk next, and help <span class="review-mark">at any hour</span>.',
   },
   {
-    photo: "beach-goodbye",
-    alt: "A couple on the beach looking across the water to Table Mountain",
+    photo: "limpopo-walkers",
+    alt: "Two people walking a dirt road in golden morning mist",
     title: "Beyond the journey",
     when: "After you're home",
     text: "We check you're home safely, ask how it went, and remember what you loved for next time.",
