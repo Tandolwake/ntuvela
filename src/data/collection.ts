@@ -415,7 +415,7 @@ export const COLLECTION: CollectionLine[] = [
     guests:
       "Study-abroad students and their families, visiting academics, and universities and colleges.",
     goodToKnow: [
-      'Accommodation for incoming students, with <a href="https://besthomesct.com/" rel="noopener">Best Homes Cape Town</a>',
+      'Accommodation for international students, with <a href="https://besthomesct.com/" rel="noopener">Best Homes Cape Town</a>',
       "Arrival, orientation and city introduction",
       "Cultural and educational tours with partner universities",
       "Research and study routes, such as the Nelson Mandela Museum, the University of Fort Hare and Mandela House in Soweto",
