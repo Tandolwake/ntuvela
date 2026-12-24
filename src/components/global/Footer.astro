@@ -1,5 +1,6 @@
 ---
 import Button from "@/components/Button.astro";
+import Logo from "@/components/global/Logo.astro";
 import { SITE_NAME } from "@/consts.ts";
 import {
   CREATE,
@@ -26,11 +27,11 @@ const year = new Date().getFullYear();
       <div class="footer_columns">
         <div class="footer_brand">
           <a
-            class="footer_logo text-style-h2"
+            class="footer_logo"
             href="/"
             aria-label="NtuVela Travel and Tours, home"
           >
-            NtuVela
+            <Logo />
           </a>
           <p>{TAGLINE}</p>
           <div class="footer_action">
@@ -180,12 +181,12 @@ const year = new Date().getFullYear();
     }
 
     .footer_logo {
+      --logo-height: clamp(2rem, 1.75rem + 1vw, 2.75rem);
       display: block;
       width: fit-content;
       margin-bottom: var(--space-4);
       color: var(--text);
       text-decoration: none;
-      text-box: trim-both cap alphabetic;
     }
 
     .footer_action {

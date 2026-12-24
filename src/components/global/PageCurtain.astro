@@ -1,4 +1,6 @@
 ---
+import Logo from "@/components/global/Logo.astro";
+
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
@@ -9,7 +11,9 @@ const { render = true } = Astro.props;
 
 {render && (
   <div class="curtain_wrap theme-dark" aria-hidden="true">
-    <span class="curtain_name text-style-h3">NtuVela</span>
+    <span class="curtain_name">
+      <Logo />
+    </span>
     <span class="curtain_line" />
   </div>
 )}
@@ -111,6 +115,7 @@ const { render = true } = Astro.props;
     }
 
     .curtain_name {
+      --logo-height: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
       opacity: 0;
       translate: 0 0.9rem;
     }
