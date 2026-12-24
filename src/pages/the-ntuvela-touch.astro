@@ -3,7 +3,6 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/Button.astro";
 import AskNosiba from "@/components/content/AskNosiba.astro";
 import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
-import LineList from "@/components/content/LineList.astro";
 import Accordion from "@/components/interactive/Accordion.astro";
 import AccordionItem from "@/components/interactive/AccordionItem.astro";
 import Card from "@/components/item/Card.astro";
@@ -23,7 +22,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
 
 <BaseLayout
   title="The NtuVela Touch · How we look after you"
-  description="How NtuVela cares for every guest in South Africa: people first, thoughtful small touches, and someone who knows you close by throughout your journey."
+  description="From your first enquiry until you're back home, NtuVela is right beside you, making your journey through South Africa one to remember."
   crumbs={crumbs}
   schema={{
     "@type": "FAQPage",
@@ -37,7 +36,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
   <!-- Hero -->
   <HeroMain
     heading={["The NtuVela <em>Touch</em>"]}
-    text="How we look after every guest, from the first hello to the day you're home."
+    text="How it feels to be our guest."
     image={photo("veranda-mountains")}
     imagePosition="10% 50%"
     imageAlt="Two woven chairs on a shaded veranda, facing misty mountains"
@@ -59,55 +58,37 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
       variant="wide"
       image={photo("first-conversation")}
       imageAlt="Two people talking over coffee beside a tall window"
-      heading="Someone who knows you"
-      text="We look after every guest personally. So whenever you call or write, you're speaking to someone who knows your name, your plans and what matters to you. You get to relax and enjoy being here."
+      heading="Right beside you"
+      text="From your enquiry, to the day you arrive and everything you do while you're here, until you're back home, we're right next to you, making it an experience to remember. And yes, we hope to see you again."
       sizes="(width >= 64rem) 48vw, 92vw"
       data-motion="rise"
     />
   </Section>
 
-  <!-- The small things, and travelling with confidence -->
+  <!-- How it feels, and travelling with confidence -->
   <Section theme="sand" aria-label="What you can count on">
     <Grid medium={2}>
       <Card
         variant="panel"
         image={photo("linen-table")}
         imageAlt="A table laid with linen, a white plate, oranges and fresh bread"
-        heading="The small things that make it yours"
+        heading="Feel at home here"
         headingTag="h2"
-        text="They don't need to be expensive. They show that someone was paying attention."
+        text="A warm welcome, good company and a place at the table. We love this country, and we love sharing it."
         sizes="(width >= 48rem) 48vw, 92vw"
         data-motion="rise"
-      >
-        <LineList
-          class="margin-top-5"
-          items={[
-            "Your favourite drink, already poured",
-            "A table chosen from something you said in passing",
-            "A surprise on a birthday or anniversary",
-          ]}
-        />
-      </Card>
+      />
       <Card
         variant="panel"
         id="safety"
         image={photo("gorge-drive")}
         imageAlt="A guide driving an open vehicle through a green gorge"
-        heading="Travelling with confidence"
+        heading="Travel with confidence"
         headingTag="h2"
-        text="Most worries come from not knowing which places, routes and times are fine. That is what we plan for."
+        text="It's natural to have questions about somewhere new. Ask us anything before you come, then enjoy every day of being here."
         sizes="(width >= 48rem) 48vw, 92vw"
         data-motion="rise"
-      >
-        <LineList
-          class="margin-top-5"
-          items={[
-            `<span class="review-mark">Drivers and guides we know personally</span>`,
-            "Routes and timings planned with local knowledge",
-            `One person to call, <span class="review-mark">at any hour</span>`,
-          ]}
-        />
-      </Card>
+      />
     </Grid>
   </Section>
 
@@ -120,7 +101,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "The NtuVela Touch" }];
       <Paragraph class="color-faded">The ones we're asked most.</Paragraph>
       <AskNosiba />
       <Paragraph class="color-faded" maxWidth={40}>
-        You can also write to us, and a travel manager will reply personally{" "}
+        You can also write to us, and we'll reply personally{" "}
         <span class="review-mark">within one working day</span>.
       </Paragraph>
       <Button variant="link" href="/create-my-journey#contact">
