@@ -20,7 +20,7 @@ const { render = true, theme = "white" } = Astro.props;
         <Img
           src={photo("secretary-bird-walking")}
           alt="A secretary bird mid-stride through golden grass"
-          position="77% 50%"
+          position="var(--_focus) 50%"
           variant="constrained"
           sizes="(width >= 64rem) max(50vw, 130vh), 100vw"
           fill
@@ -31,13 +31,27 @@ const { render = true, theme = "white" } = Astro.props;
       <Heading id="bird-title" data-motion="words">
         The bird that <em>walks</em>
       </Heading>
-      <p data-motion="rise">
-        The secretary bird, <i lang="xh">inxhanxhosi</i> in isiXhosa, can fly,
-        but it explores on foot, often 20 km or more in a day.
-      </p>
+      <div class="bird-band_story" data-motion="rise">
+        <p>
+          At first light, a secretary bird, <i lang="xh">inxhanxhosi</i> in
+          isiXhosa, steps into the long grass. Its wings open two metres wide,
+          and it can soar until it's a speck above the plains. Most days, it
+          chooses to walk.
+        </p>
+        <p>
+          It covers 20 km or more before evening, curious about every stone and
+          tuft. And it's fearless: faced with a cobra, it stands tall and stamps
+          its feet.
+        </p>
+        <p>
+          NtuVela travels the same way. We slow down and stay curious, because
+          South Africa is best met at ground level: a story by the fire, a
+          shared table, a path into the hills. Where the way is new to you, be a
+          little fearless. We're right beside you.
+        </p>
+      </div>
       <p class="bird-band_quote text-style-h5" data-motion="rise">
-        That's how we like to travel: close to the land, in no hurry, with
-        someone beside you.
+        We could soar over it all. We'd rather walk it with you.
       </p>
     </div>
   </section>
@@ -64,6 +78,11 @@ const { render = true, theme = "white" } = Astro.props;
     }
 
     .bird-band_photo {
+      /* Taller crops lean left, so the head stays in view before the tail. */
+      --_focus: 60%;
+      @media (width >= 80rem) {
+        --_focus: 77%;
+      }
       position: absolute;
       inset: 0;
       scale: calc(1.08 - var(--progress, 1) * 0.08);
@@ -79,14 +98,21 @@ const { render = true, theme = "white" } = Astro.props;
       color: var(--text-2);
       background-color: var(--background);
       & > * {
-        max-width: 32rem;
+        max-width: 36rem;
       }
       @media (width >= 64rem) {
+        padding-block: var(--space-7);
         padding-left: var(--space-7);
       }
     }
 
+    .bird-band_story {
+      display: grid;
+      gap: var(--space-4);
+    }
+
     .bird-band_quote {
+      width: 100%;
       padding-top: var(--space-5);
       border-top: var(--border-width) solid var(--border);
       font-style: italic;
