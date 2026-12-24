@@ -32,7 +32,11 @@ const isWide = (i: number) =>
           text={place.text}
           buttonLabel={place.addLabel}
           buttonHref={`/create-my-journey?place=${place.id}`}
-          sizes="(width >= 48rem) 48vw, 92vw"
+          sizes={
+            isWide(i)
+              ? "(width >= 64rem) 68vw, 95vw"
+              : "(width >= 48rem) 48vw, 92vw"
+          }
         >
           <WhenToGo text={place.whenToGo} />
         </Card>

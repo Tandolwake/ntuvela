@@ -73,6 +73,8 @@ const actions = await slotContent(Astro.slots);
               src={src}
               alt={rotates ? undefined : imageAlt}
               position={position}
+              variant="constrained"
+              sizes="(width >= 64rem) max(100vw, 125vh), (width >= 48rem) max(100vw, 80vh), max(100vw, 65vh)"
               fill
               loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "low"}
