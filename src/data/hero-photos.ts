@@ -59,6 +59,32 @@ const HERO_PHOTOS = {
     place: "Pilanesberg, North West",
     position: "80% 60%",
   },
+  // Indoors. Their pages name no place, so the captions don't either.
+  suite: {
+    photo: "stone-suite",
+    place: "A room with the view",
+    position: "62% 50%",
+  },
+  hearth: {
+    photo: "hearth-lounge",
+    place: "A drink by the fire",
+    position: "50% 70%",
+  },
+  cellar: {
+    photo: "cellar-table",
+    place: "Dinner in the cellar",
+    position: "75% 60%",
+  },
+  candlelight: {
+    photo: "candle-table",
+    place: "A long table by candlelight",
+    position: "55% 50%",
+  },
+  bath: {
+    photo: "palm-bath",
+    place: "Nowhere to be",
+    position: "45% 60%",
+  },
 } satisfies Record<string, HeroPhoto>;
 
 export type HeroPhotoName = keyof typeof HERO_PHOTOS;

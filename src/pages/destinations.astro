@@ -3,10 +3,15 @@ import { heroSlides } from "@/data/hero-photos.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
 import PlaceCards from "@/components/content/PlaceCards.astro";
+import StoryRows from "@/components/content/StoryRows.astro";
 import ClosingPanel from "@/components/section/ClosingPanel.astro";
 import HeroMain from "@/components/section/HeroMain.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { DESTINATIONS } from "@/data/destinations.ts";
+import { DESTINATION_STAYS } from "@/data/stays.ts";
 import { photo } from "@/utils/photo.ts";
 
 const crumbs = [{ label: "Home", href: "/" }, { label: "Destinations" }];
@@ -43,6 +48,20 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Destinations" }];
   <!-- Places -->
   <Section theme="light" aria-label="Places in South Africa">
     <PlaceCards />
+  </Section>
+
+  <!-- Where you'll stay -->
+  <Section theme="sand" aria-labelledby="stay-title">
+    <ContentWrapper variant="heading">
+      <Heading id="stay-title" maxWidth={16} data-motion="words">
+        And where you'll <em>rest your head</em>
+      </Heading>
+      <Paragraph slot="column2" data-motion="rise">
+        Wherever you go, there's somewhere lovely to come back to. We choose it
+        with you, around how you like to sleep, eat and unwind.
+      </Paragraph>
+    </ContentWrapper>
+    <StoryRows prints={DESTINATION_STAYS} />
   </Section>
 
   <!-- Create My Journey -->
