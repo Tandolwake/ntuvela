@@ -1,4 +1,5 @@
 ---
+import { heroSlides } from "@/data/hero-photos.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
 import PlaceCards from "@/components/content/PlaceCards.astro";
@@ -28,9 +29,14 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Destinations" }];
   <HeroMain
     heading={["Destinations in <em>South Africa</em>"]}
     text="Places in all nine provinces, how they feel, and when to go."
-    image={photo("hole-in-the-wall")}
-    imageAlt="Two women walking the beach at Hole in the Wall, with the sea showing through the arch in the cliff"
-    imagePosition="12% 45%"
+    slides={heroSlides(
+      "holeInTheWall",
+      "tableMountain",
+      "kruger",
+      "shark",
+      "hiking",
+      "surfing",
+    )}
   />
   <Breadcrumbs crumbs={crumbs} />
 

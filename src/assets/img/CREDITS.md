@@ -368,3 +368,12 @@ Same colour treatment. The place in brackets is the one given on the photo's own
 - cheetah-grass.jpg: https://unsplash.com/photos/DGLMWlzHgwI (Joshua Talmarkes; the page names no place, so name none)
 - port-alfred.jpg: https://unsplash.com/photos/uuVIPBxNv8A (Jaymal Kalidas, Port Alfred, Eastern Cape)
 - tsitsikamma-bridge.jpg: https://www.pexels.com/photo/34245992/ (jade xie, South Africa; the bridge is the one at Storms River Mouth, Tsitsikamma)
+
+## The client's hero photos, 24 Dec 2026
+
+Same colour treatment. They take turns in the page heroes (src/data/hero-photos.ts), with Table Mountain (va-waterfront.jpg) and Hole in the Wall.
+
+- kruger-giraffes.jpg: https://unsplash.com/photos/uK3_Ztcrg0M (Kruger National Park)
+- drakensberg-hiker.jpg: https://unsplash.com/photos/Z3sju3xFFdY (Injisuthi, Giant's Castle, Drakensberg, KwaZulu-Natal)
+- jeffreys-bay-surfer.jpg: https://unsplash.com/photos/cZAhLejLplY (Supertubes, Jeffreys Bay, Eastern Cape), cropped
+- great-white-shark.jpg: https://unsplash.com/photos/8DO2XXCoB0Q (the page tags the Pacific Ocean, so name no place)

@@ -1,4 +1,5 @@
 ---
+import { heroSlides } from "@/data/hero-photos.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/Button.astro";
 import CollectionPanel from "@/components/section/CollectionPanel.astro";
@@ -28,50 +29,18 @@ import { photo } from "@/utils/photo.ts";
     variant="home"
     heading={["Every journey", "begins with <em>you</em>"]}
     text="Every traveller is unique, and so is every journey we plan. Personalised travel in South Africa, designed around who you are."
-    slides={[
-      {
-        image: photo("va-waterfront"),
-        place: "Cape Town, Western Cape",
-        position: "50% 40%",
-      },
-      {
-        image: photo("blyde-canyon"),
-        place: "Blyde River Canyon, Mpumalanga",
-      },
-      {
-        image: photo("hole-in-the-wall"),
-        place: "Hole in the Wall, Eastern Cape",
-        position: "12% 45%",
-      },
-      {
-        image: photo("mapungubwe-baobabs"),
-        place: "Mapungubwe, Limpopo",
-      },
-      {
-        image: photo("drakensberg-amphitheatre"),
-        place: "The Drakensberg, KwaZulu-Natal",
-        position: "12% 50%",
-      },
-      {
-        image: photo("johannesburg-tower"),
-        place: "Johannesburg, Gauteng",
-        position: "88% 22%",
-      },
-      {
-        image: photo("namaqua-fields"),
-        place: "Flower season, Northern Cape",
-        position: "60% 60%",
-      },
-      {
-        image: photo("golden-gate-road"),
-        place: "Golden Gate, Free State",
-      },
-      {
-        image: photo("dusk-drive"),
-        place: "Pilanesberg, North West",
-        position: "80% 60%",
-      },
-    ]}
+    slides={heroSlides(
+      "tableMountain",
+      "holeInTheWall",
+      "kruger",
+      "shark",
+      "hiking",
+      "surfing",
+      "johannesburg",
+      "flowers",
+      "goldenGate",
+      "pilanesberg",
+    )}
   >
     <Button href="/create-my-journey">Create My Journey</Button>
     <Button variant="link" href="/collection">

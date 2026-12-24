@@ -56,6 +56,7 @@ const actions = await slotContent(Astro.slots);
       "hero-main_wrap",
       "theme-dark",
       variant !== "page" && variant,
+      rotates && "rotates",
       className,
     ]}
     aria-labelledby="hero-title"
@@ -76,6 +77,7 @@ const actions = await slotContent(Astro.slots);
               variant="constrained"
               sizes="(width >= 64rem) max(100vw, 125vh), (width >= 48rem) max(100vw, 80vh), max(100vw, 65vh)"
               fill
+              quality={i === 0 ? "high" : 65}
               loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "low"}
             />
@@ -140,7 +142,14 @@ const actions = await slotContent(Astro.slots);
     let at = 0;
     let timer = 0;
     let seen = true;
-    let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* Stays on the first photo for visitors who want less motion or less data. */
+    const { connection } = navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    };
+    let playing = !(
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      connection?.saveData
+    );
 
     /** Fetches a photo ahead of its turn. */
     const fetchPhoto = (i: number) => {
@@ -212,8 +221,11 @@ const actions = await slotContent(Astro.slots);
       min-height: max(26rem, var(--_screen) * 0.78);
       overflow: clip;
       background-color: var(--background);
-      &.home {
+      /* Room for the pause button and the place name. */
+      &.rotates {
         --_foot: calc(var(--space-6) + 2.75rem);
+      }
+      &.home {
         min-height: max(30rem, var(--_screen));
       }
     }
@@ -238,7 +250,7 @@ const actions = await slotContent(Astro.slots);
             color-mix(in srgb, black 38%, transparent),
             transparent 9rem
           ),
-          color-mix(in srgb, black 20%, transparent);
+          color-mix(in srgb, black 23%, transparent);
       }
     }
 
@@ -268,7 +280,7 @@ const actions = await slotContent(Astro.slots);
       text-align: center;
       padding: var(--space-6) var(--site-margin)
         calc(var(--space-6) + var(--_foot));
-      .home & {
+      .rotates & {
         padding-top: calc(var(--space-6) + var(--_foot));
       }
       /* The shade behind the words follows them, and fades out around them. */

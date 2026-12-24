@@ -7,7 +7,7 @@ import { mergeStyle } from "@/utils/style.ts";
 
 type ImageVariant = "full-width" | "constrained" | "densities";
 
-type ImageQuality = "low" | "mid" | "high" | "max";
+type ImageQuality = "low" | "mid" | "high" | "max" | number;
 
 type Base = Omit<
   HTMLAttributes<"img">,
