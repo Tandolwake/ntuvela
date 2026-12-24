@@ -272,6 +272,15 @@ const thanks = await slotContent(Astro.slots, "thanks");
         return;
       }
 
+      // Counted only when the visitor accepted analytics. No answers are sent along.
+      (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.(
+        "event",
+        "generate_lead",
+        {
+          lead_source: enquiry.dataset.enquiry ?? "journey",
+        },
+      );
+
       const copyNote = thanks.querySelector<HTMLElement>("[data-copy-note]");
       if (copyNote) copyNote.hidden = !copied;
       form.hidden = true;

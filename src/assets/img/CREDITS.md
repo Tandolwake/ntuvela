@@ -206,7 +206,7 @@ Chosen after Kwetu asked for brighter, more premium photos (the old Luxe, Global
 ## Secretary bird cut-outs, 22 Dec 2026
 
 - n/secretary-bird-cut.webp: cut from n/secretary-bird.jpg (Adobe Stock 1855193130, supplied by Kwetu). Not for use in the logo.
-- public/img/nosiba.webp (the chat assistant): cut from "Secretary bird.jpeg", supplied by Kwetu on 23 Dec 2026. Source and licence to confirm before launch.
+- public/img/nosiba-head.webp (the chat assistant): cut from "Secretary Bird Crest Portrait.png", supplied by Kwetu on 24 Dec 2026 as royalty free.
 
 ## Photos matched to sections, 23 Dec 2026 (supplied by Kwetu)
 

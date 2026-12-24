@@ -31,7 +31,7 @@
 
   /* ---------------- The window ---------------- */
   const NAME = 'Nosiba'; // from unosiba, an isiXhosa nickname for the secretary bird
-  const bird = () => el('span', { class: 'nvch-bird', 'aria-hidden': 'true' }, el('img', { src: 'img/nosiba.webp', alt: '', width: '390', height: '335' }));
+  const bird = () => el('span', { class: 'nvch-bird', 'aria-hidden': 'true' }, el('img', { src: 'img/nosiba-head.webp', alt: '', width: '408', height: '336' }));
   const hey = () => ["Hey, I'm ", el('em', { text: NAME })];
   const launch = el('button', { type: 'button', class: 'nvch-launch', 'aria-expanded': 'false', 'aria-controls': 'nv-chat' },
     el('span', { text: 'Ask ' + NAME }));
@@ -146,6 +146,7 @@
         sent = res.ok && (await res.json()).sent === true;
       } catch (err) {}
       card.remove();
+      if (sent && window.gtag) window.gtag('event', 'generate_lead', { lead_source: 'chat' });
       if (sent) say({ from: 'assistant', text: 'Sent. Our team will reply to ' + email.value.trim() + '.' });
       else add(byEmail("That didn't send. Please email us instead; your question will be in the message."));
       input.focus();
