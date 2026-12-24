@@ -271,17 +271,18 @@ const actions = await slotContent(Astro.slots);
       }
       /* The shade behind the words follows them, and fades out around them. */
       &::before {
-        --_shade: color-mix(in srgb, black 46%, transparent);
         content: "";
         position: absolute;
         z-index: -1;
-        inset: -12% 50%;
-        width: max(130vw, 84rem);
+        inset: -55% 50%;
+        width: max(210vw, 96rem);
         translate: -50%;
         background: radial-gradient(
           closest-side,
-          var(--_shade) 38%,
-          color-mix(in srgb, black 24%, transparent) 68%,
+          color-mix(in srgb, black 47%, transparent),
+          color-mix(in srgb, black 42%, transparent) 30%,
+          color-mix(in srgb, black 25%, transparent) 55%,
+          color-mix(in srgb, black 8%, transparent) 80%,
           transparent
         );
       }

@@ -13,7 +13,7 @@ import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { DESTINATIONS } from "@/data/destinations.ts";
+import { NINE_PROVINCES } from "@/data/destinations.ts";
 import { TOUCH_PREVIEW } from "@/data/touch.ts";
 import { photo } from "@/utils/photo.ts";
 ---
@@ -40,12 +40,12 @@ import { photo } from "@/utils/photo.ts";
         place: "Blyde River Canyon, Mpumalanga",
       },
       {
-        image: photo("golden-gate-road"),
-        place: "Golden Gate, Free State",
+        image: photo("mapungubwe-baobabs"),
+        place: "Mapungubwe, Limpopo",
       },
       {
-        image: photo("northern-cape-flowers"),
-        place: "Flower season, Northern Cape",
+        image: photo("golden-gate-road"),
+        place: "Golden Gate, Free State",
       },
       {
         image: photo("dusk-drive"),
@@ -72,8 +72,8 @@ import { photo } from "@/utils/photo.ts";
           alt: "A young woman standing in tall golden grass",
         },
         top: {
-          image: photo("golden-slopes"),
-          alt: "Low sun over the golden slopes of the Drakensberg",
+          image: photo("golden-gate-zebras"),
+          alt: "Zebras on the open hills of Golden Gate in the Free State",
         },
         right: {
           image: photo("canyon-figure"),
@@ -155,8 +155,9 @@ import { photo } from "@/utils/photo.ts";
       </Heading>
       <Fragment slot="column2">
         <Paragraph data-motion="rise">
-          From the Atlantic at dusk to the green hills of the Wild Coast: the
-          roads we drive ourselves, and the people we'd love you to meet.
+          From the baobabs of Limpopo to the green hills of the Wild Coast. Nine
+          provinces, each with its own light, its own food and its own stories.
+          Here's one place to begin in each.
         </Paragraph>
         <Button class="margin-top-4" variant="link" href="/destinations">
           See every destination
@@ -170,7 +171,7 @@ import { photo } from "@/utils/photo.ts";
       medium={2.4}
       large={3.3}
     >
-      {DESTINATIONS.map((place) => (
+      {NINE_PROVINCES.map((place) => (
         <Card
           variant="rise"
           image={photo(place.photo)}
@@ -189,6 +190,6 @@ import { photo } from "@/utils/photo.ts";
   <ClosingPanel
     heading="Tell us what your dream journey <em>looks like</em>"
     text={`Who's travelling, roughly when, and what you'd love to feel while you're here. We'll take care of the rest. A travel manager replies <span class="review-mark">within one working day</span>.`}
-    image={photo("mountain-view-seat")}
+    image={photo("namaqua-fields")}
   />
 </BaseLayout>

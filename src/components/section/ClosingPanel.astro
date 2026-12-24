@@ -38,7 +38,7 @@ const {
     class:list={["closing-panel_wrap", `theme-${theme}`]}
     aria-labelledby="close-title"
   >
-    <div class="closing-panel_text">
+    <div class="closing-panel_text margin-trim">
       <Heading id="close-title" maxWidth={16} data-motion="words">
         <Fragment set:html={heading} />
       </Heading>
@@ -53,7 +53,7 @@ const {
           src={image}
           position={imagePosition}
           variant="constrained"
-          sizes="100vw"
+          sizes="(width >= 64rem) 50vw, 100vw"
           fill
         />
       </div>
@@ -63,27 +63,24 @@ const {
 
 <style is:global>
   @layer components {
-    /* The hero turned over: here the page reaches down into the photo. */
     .closing-panel_wrap {
       display: grid;
       overflow: clip;
       @media (width >= 64rem) {
-        grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         min-height: min(100svh, 62rem);
       }
     }
 
     .closing-panel_text {
-      position: relative;
-      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: start;
+      justify-content: center;
       gap: var(--space-5);
-      padding: var(--section-space-medium) var(--site-edge) var(--space-7);
+      padding: var(--section-space-medium) var(--site-edge);
       background-color: var(--background);
       @media (width >= 64rem) {
-        grid-area: 1 / 1;
         padding-right: var(--space-7);
       }
     }
@@ -97,9 +94,6 @@ const {
       position: relative;
       min-height: 62svh;
       overflow: clip;
-      @media (width >= 64rem) {
-        grid-area: 1 / 1 / -1 / -1;
-      }
     }
 
     .closing-panel_photo {
