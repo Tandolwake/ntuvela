@@ -47,7 +47,7 @@ const thanks = await slotContent(Astro.slots, "thanks");
       <input
         class="enquiry-form_trap"
         type="text"
-        name="company_website"
+        name="nv_extra"
         tabindex="-1"
         autocomplete="off"
         aria-hidden="true"
@@ -124,7 +124,7 @@ const thanks = await slotContent(Astro.slots, "thanks");
     const answers = (): Answers => {
       const data: Answers = {};
       for (const [name, value] of new FormData(form)) {
-        if (typeof value !== "string" || name === "company_website") continue;
+        if (typeof value !== "string" || name === "nv_extra") continue;
         const isGroup = boxes.some((box) => box.name === name);
         const others = data[name];
         if (!isGroup) data[name] = value;
@@ -244,19 +244,28 @@ const thanks = await slotContent(Astro.slots, "thanks");
       let sent = false;
       let copied = false;
       try {
-        const trap = form.elements.namedItem(
-          "company_website",
-        ) as HTMLInputElement;
-        const response = await fetch("/api/journey", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...(enquiry.dataset.enquiry === "question" && { kind: "question" }),
-            ...answers(),
-            company_website: trap.value,
-            recaptcha: await captchaToken("journey"),
-          }),
-        });
+        const trap = form.elements.namedItem("nv_extra") as HTMLInputElement;
+        const post = async () =>
+          fetch("/api/journey", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ...(enquiry.dataset.enquiry === "question" && {
+                kind: "question",
+              }),
+              ...answers(),
+              company_website: trap.value,
+              recaptcha: await captchaToken("journey"),
+            }),
+          });
+        let response = await post();
+        // A refused spam check or a hiccup on the server is often gone a moment later.
+        if (response.status === 403 || response.status >= 500) {
+          await new Promise((resolve) => {
+            setTimeout(resolve, 1500);
+          });
+          response = await post();
+        }
         const answer = await response.json();
         sent = response.ok && answer.ok === true;
         copied = !!answer.copy;
