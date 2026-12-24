@@ -1,21 +1,18 @@
 ---
+import Logo from "@/components/global/Logo.astro";
+
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
 }
 
 const { render = true } = Astro.props;
-const letters = [..."NtuVela"];
 ---
 
 {render && (
   <div class="opening_wrap theme-light" aria-hidden="true">
-    <span class="opening_name text-style-h1">
-      {letters.map((letter, i) => (
-        <span class="opening_letter" style={`--_delay: ${i * 55}ms`}>
-          <span>{letter}</span>
-        </span>
-      ))}
+    <span class="opening_name">
+      <Logo variant="rise" />
     </span>
   </div>
 )}
@@ -38,23 +35,9 @@ const letters = [..."NtuVela"];
     }
 
     .opening_name {
-      display: flex;
+      --logo-height: clamp(2.5rem, 1.75rem + 3.5vw, 5.5rem);
+      color: var(--heading);
       animation: opening-leave 500ms ease 1000ms both;
-    }
-
-    .opening_letter {
-      overflow: clip;
-      padding-block: 0.1em;
-      & > span {
-        display: inline-block;
-        animation: opening-letter 900ms var(--hover-ease) var(--_delay) both;
-      }
-    }
-  }
-
-  @keyframes opening-letter {
-    from {
-      translate: 0 120%;
     }
   }
 

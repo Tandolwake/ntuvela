@@ -261,7 +261,7 @@
 
   /* Fixed looks: the same in every theme, because they sit on a photo, a white
      print or a solid mark rather than on the section behind them. */
-  --logo-size: clamp(1.5rem, 1.35rem + 0.65vw, 1.95rem);
+  --logo-height: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
 
   --solid: var(--dark-700);
   --on-solid: var(--light-300);

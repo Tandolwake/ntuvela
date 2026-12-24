@@ -1,5 +1,6 @@
 ---
 import Button from "@/components/Button.astro";
+import Logo from "@/components/global/Logo.astro";
 import Img from "@/components/media/Img.astro";
 import {
   CREATE,
@@ -62,7 +63,7 @@ const drawerNav: (NavItem & { photo: Photo; position?: string })[] = [
             href="/"
             aria-label="NtuVela Travel and Tours, home"
           >
-            NtuVela
+            <Logo />
           </a>
         </div>
         <nav class="nav_links" aria-label="Pages">
@@ -228,8 +229,12 @@ const drawerNav: (NavItem & { photo: Photo; position?: string })[] = [
       max-width: var(--max-width-main);
       height: var(--nav-height);
       margin-inline: auto;
-      @media (width >= 80rem) {
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      @media (width >= 84rem) {
+        grid-template-columns: minmax(max-content, 1fr) auto minmax(
+            max-content,
+            1fr
+          );
+        column-gap: clamp(1rem, 6vw - 3.5rem, 2.5rem);
       }
     }
 
@@ -238,7 +243,7 @@ const drawerNav: (NavItem & { photo: Photo; position?: string })[] = [
       flex-direction: row-reverse;
       justify-content: space-between;
       align-items: center;
-      gap: var(--space-5);
+      gap: var(--space-4);
       grid-column: 1 / -1;
       @media (width >= 48rem) {
         flex-direction: row;
@@ -248,14 +253,10 @@ const drawerNav: (NavItem & { photo: Photo; position?: string })[] = [
     }
 
     .nav_logo {
-      font-family: var(--secondary-family);
-      font-size: var(--logo-size);
-      font-weight: var(--primary-medium);
-      line-height: 1;
       color: var(--heading);
       text-decoration: none;
       @media (width >= 48rem) {
-        padding: var(--space-2) 0 var(--space-2) var(--space-5);
+        padding: var(--space-2) 0 var(--space-2) var(--space-4);
         border-inline-start: var(--border-width) solid var(--border);
       }
     }
@@ -313,14 +314,14 @@ const drawerNav: (NavItem & { photo: Photo; position?: string })[] = [
 
     .nav_links {
       display: none;
-      @media (width >= 80rem) {
+      @media (width >= 84rem) {
         display: block;
       }
     }
 
     .nav_list {
       display: flex;
-      gap: clamp(1.25rem, 2.2vw, 2.5rem);
+      gap: clamp(1rem, 6vw - 3.5rem, 2.5rem);
       white-space: nowrap;
     }
 
