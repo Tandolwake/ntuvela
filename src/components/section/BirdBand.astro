@@ -3,11 +3,11 @@ import type { ComponentProps } from "astro/types";
 import type Section from "@/components/wrapper/Section.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Img from "@/components/media/Img.astro";
-import bird from "@/assets/img/secretary-bird-cut.webp";
+import { photo } from "@/utils/photo.ts";
 
 type Props = Pick<ComponentProps<typeof Section>, "render" | "theme">;
 
-const { render = true, theme = "dark" } = Astro.props;
+const { render = true, theme = "white" } = Astro.props;
 ---
 
 {render && (
@@ -15,42 +15,30 @@ const { render = true, theme = "dark" } = Astro.props;
     class:list={["bird-band_wrap", `theme-${theme}`]}
     aria-labelledby="bird-title"
   >
-    <div class="bird-band_layout">
+    <div class="bird-band_window" data-progress="arrive">
       <div class="bird-band_photo">
         <Img
-          src={bird}
-          alt="A secretary bird in profile, with an orange face and long crest feathers"
+          src={photo("secretary-bird-walking")}
+          alt="A secretary bird mid-stride through golden grass"
+          position="77% 50%"
           variant="constrained"
-          sizes="(width >= 64rem) 55vw, 34rem"
-          transparent
+          sizes="(width >= 64rem) max(50vw, 130vh), 100vw"
+          fill
         />
       </div>
-      <div class="bird-band_text margin-trim">
-        <Heading id="bird-title" data-motion="words">
-          The bird that <em>walks</em>
-        </Heading>
-        <p>
-          The secretary bird can fly, but it explores on foot. Often there are
-          two, covering the same ground together.
-        </p>
-        <dl class="bird-band_facts">
-          <div>
-            <dt class="text-style-h2">20 km</dt>
-            <dd class="text-style-small">or more on foot, in a day</dd>
-          </div>
-          <div>
-            <dt class="text-style-h2">Two</dt>
-            <dd class="text-style-small">often together, on the same ground</dd>
-          </div>
-        </dl>
-        <p class="bird-band_quote text-style-h5">
-          That's how we like to travel: close to the land, in no hurry, with
-          someone beside you.
-        </p>
-        <p class="text-style-small">
-          In isiXhosa it's called <i lang="xh">inxhanxhosi</i>.
-        </p>
-      </div>
+    </div>
+    <div class="bird-band_text margin-trim">
+      <Heading id="bird-title" data-motion="words">
+        The bird that <em>walks</em>
+      </Heading>
+      <p data-motion="rise">
+        The secretary bird, <i lang="xh">inxhanxhosi</i> in isiXhosa, can fly,
+        but it explores on foot, often 20 km or more in a day.
+      </p>
+      <p class="bird-band_quote text-style-h5" data-motion="rise">
+        That's how we like to travel: close to the land, in no hurry, with
+        someone beside you.
+      </p>
     </div>
   </section>
 )}
@@ -58,61 +46,49 @@ const { render = true, theme = "dark" } = Astro.props;
 <style is:global>
   @layer components {
     .bird-band_wrap {
-      overflow: clip;
-    }
-
-    .bird-band_layout {
       display: grid;
-      column-gap: var(--site-gutter);
-      align-items: end;
-      width: var(--site-width);
-      max-width: var(--max-width-main);
-      margin-inline: auto;
+      overflow: clip;
       @media (width >= 64rem) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* The 60vw keeps the photo wide enough to show the whole bird. */
+        min-height: min(100svh, 62rem, 60vw);
+      }
+    }
+
+    .bird-band_window {
+      position: relative;
+      overflow: clip;
+      @media (width < 64rem) {
+        aspect-ratio: 5 / 4;
       }
     }
 
     .bird-band_photo {
-      order: 1;
-      max-width: 34rem;
-      margin-inline-start: calc(var(--site-margin) * -1);
-      @media (width >= 64rem) {
-        order: 0;
-        max-width: none;
-        margin-inline-start: calc(
-          var(--site-margin) * -1 -
-            max(0rem, (100vw - var(--max-width-main)) / 2 - var(--site-margin))
-        );
-      }
+      position: absolute;
+      inset: 0;
+      scale: calc(1.08 - var(--progress, 1) * 0.08);
     }
 
     .bird-band_text {
       display: flex;
       flex-direction: column;
-      align-self: center;
-      gap: var(--space-4);
-      max-width: 32rem;
-      padding-block: var(--section-space-medium);
+      align-items: start;
+      justify-content: center;
+      gap: var(--space-5);
+      padding: var(--section-space-medium) var(--site-edge);
       color: var(--text-2);
-    }
-
-    .bird-band_facts {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-4);
-      margin-block: var(--space-3);
-      padding-block: var(--space-5);
-      border-block: var(--border-width) solid var(--border);
-      & dt {
-        color: var(--text);
+      background-color: var(--background);
+      & > * {
+        max-width: 32rem;
       }
-      & dd {
-        margin-top: var(--space-1);
+      @media (width >= 64rem) {
+        padding-left: var(--space-7);
       }
     }
 
     .bird-band_quote {
+      padding-top: var(--space-5);
+      border-top: var(--border-width) solid var(--border);
       font-style: italic;
       line-height: var(--line-height-large);
       color: var(--text);
