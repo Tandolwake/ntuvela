@@ -112,9 +112,16 @@ test('hand-over: reCAPTCHA is checked for this form and this site', async () => 
     globalThis.fetch = async u => { if (String(u).includes('siteverify')) return google(); sent++; return new Response('{}'); };
     const go = async (v, recaptcha = 't') => { google = typeof v === 'function' ? v : () => Response.json(v); return (await post(hand, { ...good, recaptcha }, env)).status; };
     assert.equal(await go(ok, undefined), 200);
-    for (const bad of [{ ...ok, success: false }, { ...ok, action: 'journey' }, { ...ok, hostname: 'evil.example' }, { ...ok, score: .1 }]) assert.equal(await go(bad), 403);
+    for (const bad of [{ ...ok, success: false }, { ...ok, action: 'journey' }, { ...ok, hostname: 'evil.example' }]) assert.equal(await go(bad), 403);
     assert.equal(await go(ok, ''), 403);
     assert.equal(sent, 1);
+    // A low score still reaches the team. A browser that fills in the hidden field only matters when Google isn't sure.
+    assert.equal(await go({ ...ok, score: .1 }), 200);
+    good.website = 'filled';
+    assert.equal(await go(ok), 200);
+    assert.equal(await go({ ...ok, score: .1 }), 400);
+    delete good.website;
+    assert.equal(sent, 3);
     assert.equal(await go(() => { throw new Error('down'); }), 200);
   } finally { globalThis.fetch = real; }
 });

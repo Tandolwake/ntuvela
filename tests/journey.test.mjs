@@ -32,3 +32,21 @@ test('a journey enquiry still reads as an enquiry', async () => {
   assert.equal(sent[0].subject, 'New journey enquiry from Thandi');
   assert.match(sent[0].html, /New enquiry from the Create My Journey form\.<br>/);
 });
+test('the spam check never swallows a real guest', async () => {
+  const real = globalThis.fetch; let mails = 0;
+  const go = async (google, extra = {}) => {
+    globalThis.fetch = async url => (String(url).includes('siteverify') ? Response.json({ success: true, action: 'journey', hostname: 'example.test', ...google }) : (mails++, new Response('{}')));
+    const request = new Request(site + '/api/journey', { method: 'POST', headers: { Origin: site, 'Content-Type': 'application/json' }, body: JSON.stringify({ ...guest, experience: ['wild'], recaptcha: 't', ...extra }) });
+    const res = await onRequestPost({ request, env: { RESEND_API_KEY: 'k', RECAPTCHA_SECRET_KEY: 's' } });
+    return [res.status, (await res.json()).copy ?? null];
+  };
+  try {
+    assert.deepEqual(await go({ score: .9 }, { company_website: 'filled in by the browser' }), [200, true]);
+    assert.equal(mails, 2);
+    assert.deepEqual(await go({ score: .1 }), [200, false]); // reaches the team, but no copy goes to an address nobody vouched for
+    assert.equal(mails, 3);
+    assert.equal((await go({ score: .1 }, { company_website: 'x' }))[0], 400);
+    assert.equal((await go({ success: false }))[0], 403);
+    assert.equal(mails, 3);
+  } finally { globalThis.fetch = real; }
+});

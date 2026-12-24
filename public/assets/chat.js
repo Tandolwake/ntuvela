@@ -126,29 +126,41 @@
     }
     const name = el('input', { id: 'nvch-name', type: 'text', autocomplete: 'name', maxlength: '80', required: true });
     const email = el('input', { id: 'nvch-email', type: 'email', autocomplete: 'email', maxlength: '254', required: true });
-    const trap = el('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', class: 'nvch-trap', 'aria-hidden': 'true' });
+    const trap = el('input', { type: 'text', name: 'nv_extra', tabindex: '-1', autocomplete: 'off', class: 'nvch-trap', 'aria-hidden': 'true' });
     const go = el('button', { type: 'submit', class: 'nvch-btn', text: 'Send this chat' });
+    const oops = el('div', { role: 'alert', hidden: true });
     const out = (href, text) => el('a', { href, target: '_blank', rel: 'noopener', text });
     const card = el('form', { class: 'nvch-card' },
       el('p', { text: 'We\'ll email this chat to our team, and they\'ll reply to you by email.' }),
       el('label', { for: 'nvch-name', text: 'Your name' }), name,
-      el('label', { for: 'nvch-email', text: 'Your email' }), email, trap, go,
+      el('label', { for: 'nvch-email', text: 'Your email' }), email, trap, go, oops,
       el('p', { class: 'nvch-small' }, 'Protected by reCAPTCHA. Google\'s ', out('https://policies.google.com/privacy', 'privacy policy'), ' and ', out('https://policies.google.com/terms', 'terms'), ' apply.'));
     card.addEventListener('focusin', () => { captcha.load().catch(() => {}); }, { once: true });
     card.addEventListener('submit', async e => {
       e.preventDefault();
       if (go.disabled) return;
-      go.disabled = true; go.textContent = 'Sending';
+      go.disabled = true; go.textContent = 'Sending'; oops.hidden = true;
       let sent = false;
-      try {
-        const res = await fetch('/api/handover', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: name.value, email: email.value, website: trap.value, recaptcha: await captcha.token('chat'), transcript: transcript() }) });
-        sent = res.ok && (await res.json()).sent === true;
-      } catch (err) {}
+      /* A refused spam check or a hiccup on the way is often gone a moment later, so try three times */
+      for (let n = 0; n < 3 && !sent; n++) {
+        if (n) await new Promise(r => setTimeout(r, 1500 * n));
+        try {
+          const res = await fetch('/api/handover', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name.value, email: email.value, website: trap.value, recaptcha: await captcha.token('chat'), transcript: transcript() }) });
+          sent = res.ok && (await res.json()).sent === true;
+          if (res.status === 400 || res.status === 429) break;
+        } catch (err) {}
+      }
+      if (!sent) {
+        /* Keep what they typed: they can try again or email us */
+        go.disabled = false; go.textContent = 'Try again';
+        oops.replaceChildren(el('p', {}, "That didn't send. Please check your email address and try again, or ", el('a', { href: mailLink(), text: 'email us your question' }), '.'));
+        oops.hidden = false; oops.scrollIntoView({ block: 'nearest' });
+        return;
+      }
       card.remove();
-      if (sent && window.gtag) window.gtag('event', 'generate_lead', { lead_source: 'chat' });
-      if (sent) say({ from: 'assistant', text: 'Sent. Our team will reply to ' + email.value.trim() + '.' });
-      else add(byEmail("That didn't send. Please email us instead; your question will be in the message."));
+      if (window.gtag) window.gtag('event', 'generate_lead', { lead_source: 'chat' });
+      say({ from: 'assistant', text: 'Sent. Our team will reply to ' + email.value.trim() + '.' });
       input.focus();
     });
     add(card);
