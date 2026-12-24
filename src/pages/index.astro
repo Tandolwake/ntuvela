@@ -4,9 +4,9 @@ import Button from "@/components/Button.astro";
 import CollectionPanel from "@/components/section/CollectionPanel.astro";
 import ClosingPanel from "@/components/section/ClosingPanel.astro";
 import HeroMain from "@/components/section/HeroMain.astro";
-import HostCards from "@/components/section/HostCards.astro";
 import Slider from "@/components/interactive/Slider.astro";
 import Card from "@/components/item/Card.astro";
+import HostGroups from "@/components/content/HostGroups.astro";
 import WelcomePrints from "@/components/content/WelcomePrints.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
@@ -164,8 +164,13 @@ import { photo } from "@/utils/photo.ts";
     </Grid>
   </Section>
 
-  <!-- Who we host -->
-  <HostCards theme="white" />
+  <!-- Who we work with -->
+  <Section theme="white" id="who" aria-labelledby="who-title">
+    <Heading id="who-title" data-motion="words">
+      Who we <em>work with</em>
+    </Heading>
+    <HostGroups />
+  </Section>
 
   <!-- Destinations -->
   <Section theme="light" id="destinations" aria-labelledby="places-title">
