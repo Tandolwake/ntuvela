@@ -1,33 +1,38 @@
 /* NtuVela chat. Uses the colours and fonts set in site.css. */
-.nvch-launch,.nvch{--edge:clamp(1rem,2vw,1.75rem);position:fixed;right:var(--edge);z-index:75;font-family:var(--sans)}
-.nvch-launch{bottom:calc(var(--edge) + var(--consent-h,0px));display:flex;align-items:flex-end;gap:.9rem;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
-/* the bird sits in a Forest circle; --d is the circle's width and the photo is cut to match it */
-.nvch-bird{--d:4.25rem;position:relative;flex:none;display:block;width:var(--d);height:var(--d);border-radius:50%;background:var(--slate);box-shadow:0 10px 30px rgba(38,38,38,.18)}
-.nvch-bird img{position:absolute;left:calc(var(--d)*-.1034);bottom:0;width:calc(var(--d)*1.3448);max-width:none;height:auto;transform-origin:45% 100%;transition:transform .5s var(--ease)}
-/* the words show once, after the first scroll, and whenever the bird is pointed at, so nothing under them stays covered */
-.nvch-say{position:absolute;right:calc(100% + .75rem);bottom:50%;translate:0 50%;padding:.85rem 1.2rem;background:var(--paper);box-shadow:0 8px 26px rgba(38,38,38,.12);color:var(--slate);font:400 1.05rem/1.2 var(--serif);white-space:nowrap;opacity:0;transition:opacity .5s var(--ease)}
-.nvch-spoke .nvch-say{animation:nvch-once 6s var(--ease) both}
-@media (hover:hover){.nvch-launch:hover .nvch-say{opacity:1;animation:none}}
-.nvch-launch:focus-visible .nvch-say{opacity:1;animation:none}
-@keyframes nvch-once{0%{opacity:0;transform:translateX(12px)}10%,90%{opacity:1;transform:none}100%{opacity:0}}
-.nvch-badge .nvch-launch{bottom:calc(88px + var(--consent-h,0px))}
-.nvch-open .nvch-launch,body:has(.drawer:not([hidden])) .nvch-launch{display:none}
-.nvch-open .grecaptcha-badge{visibility:hidden} /* it would cover the chat; the hand-over form carries Google's notice instead */
+.nvch-launch,.nvch-hello,.nvch{--edge:var(--chat-edge);position:fixed;z-index:75;font-family:var(--sans)}
+/* closed: a slim white tab on the right edge, its words running upwards */
+.nvch-launch{right:0;bottom:calc(var(--edge) + var(--consent-h,0px));padding:1.4rem 0;width:2.875rem;background:var(--paper);border:1px solid color-mix(in srgb,var(--slate) 16%,transparent);border-right:0;box-shadow:0 .5rem 1.75rem color-mix(in srgb,var(--ink) 12%,transparent);color:var(--slate);cursor:pointer;transition:translate .6s var(--ease),background-color .3s,color .3s}
+.nvch-launch span{display:block;margin:auto;font:700 .82rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;writing-mode:vertical-rl;rotate:180deg}
+@media (hover:hover){.nvch-launch:hover{background:var(--slate);color:var(--on-dark)}}
+.nvch-open .nvch-launch{translate:110% 0;visibility:hidden;transition:translate .6s var(--ease),visibility 0s .6s} /* hides late but shows at once, so it can take the focus back */
 
-.nvch{bottom:calc(var(--edge) + var(--consent-h,0px));display:flex;flex-direction:column;width:24rem;height:min(36rem,calc(100dvh - 2*var(--edge) - var(--consent-h,0px)));background:var(--paper);color:var(--ink);box-shadow:0 18px 60px rgba(38,38,38,.18);animation:nvch-in .45s var(--ease)}
+/* clicked: Nosiba rises beside the greeting. The bird sits in a Forest circle; --d is the circle's width and the photo is cut to match it */
+.nvch-bird{--d:4.25rem;position:relative;flex:none;display:block;width:var(--d);height:var(--d);border-radius:50%;background:var(--slate)}
+.nvch-bird img{position:absolute;left:calc(var(--d)*-.1034);bottom:0;width:calc(var(--d)*1.3448);max-width:none;height:auto}
+.nvch-hello{right:var(--edge);bottom:calc(var(--edge) + var(--consent-h,0px));display:flex;align-items:center;gap:1.1rem;cursor:pointer}
+.nvch-hello[hidden]{display:none}
+.nvch-hello p{margin:0;padding:.85rem 1.2rem;background:var(--paper);box-shadow:0 .5rem 1.75rem color-mix(in srgb,var(--ink) 14%,transparent);color:var(--slate);font:400 1.2rem/1.2 var(--serif);white-space:nowrap;animation:nvch-word .7s var(--ease) .45s both}
+.nvch-hello .nvch-bird{box-shadow:0 .6rem 1.9rem color-mix(in srgb,var(--ink) 18%,transparent);animation:nvch-rise .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes nvch-rise{from{opacity:0;transform:translateY(120%)}40%{opacity:1}}
+@keyframes nvch-word{from{opacity:0;transform:translateX(1rem)}}
+
+/* open: the chat, with the bird in its Forest header */
+.nvch{right:var(--edge);bottom:calc(var(--edge) + var(--consent-h,0px));--head:6.5rem;width:24rem;height:min(36rem,calc(100dvh - 2*var(--edge) - var(--consent-h,0px)))}
 .nvch[hidden]{display:none}
+.nvch-body{display:flex;flex-direction:column;height:100%;background:var(--paper);color:var(--ink);box-shadow:0 18px 60px rgba(38,38,38,.18);animation:nvch-in .6s var(--ease)}
 @keyframes nvch-in{from{opacity:0;transform:translateY(12px)}}
-.nvch :focus-visible,.nvch-launch:focus-visible{outline:2px solid var(--slate)!important;outline-offset:2px}
-.nvch-head :focus-visible,.nvch-launch:focus-visible{outline-color:var(--on-dark)!important}
-.nvch-launch:focus-visible{border-radius:1rem;box-shadow:0 0 0 5px var(--slate)}
+.nvch :focus-visible{outline:2px solid var(--slate)!important;outline-offset:2px}
+.nvch-head :focus-visible{outline-color:var(--on-dark)!important}
+.nvch-launch:focus-visible{outline:2px solid var(--slate)!important;outline-offset:-5px}
+.nvch-launch:hover:focus-visible{outline-color:var(--on-dark)!important}
 .nvch h2:focus,.nvch h2:focus-visible{outline:none!important}
 
-.nvch-head{display:flex;align-items:center;gap:1rem;flex:none;padding:1.15rem 1.35rem;background:var(--slate);color:var(--on-dark)}
-.nvch-head h2{margin:0;font:500 1.35rem/1.25 var(--serif);color:var(--on-dark)}
-.nvch-head p{margin:.2rem 0 0;font-size:.8rem;line-height:1.4;color:var(--on-dark-soft)}
-.nvch-head .nvch-bird{margin-right:.35rem;--d:3.4rem;box-shadow:none}
-.nvch-who{flex:1;min-width:0}
-.nvch-close{align-self:flex-start;flex:none;min-height:2.75rem;margin:-.55rem -.6rem 0 0;padding:0 .6rem;background:none;border:0;color:var(--on-dark);font:500 .8rem var(--sans);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.nvch-head{position:relative;flex:none;display:flex;align-items:center;height:var(--head);padding:0 1.35rem 0 6.1rem;background:var(--slate);color:var(--on-dark)}
+.nvch-head h2{margin:0;font:500 1.35rem/1.25 var(--serif);color:var(--on-dark);white-space:nowrap}
+.nvch-head em{color:inherit}
+.nvch-head p{margin:.2rem 0 0;text-wrap:balance;font-size:.8rem;line-height:1.4;color:var(--on-dark-soft)}
+.nvch>.nvch-bird{--d:3.4rem;position:absolute;left:1.35rem;top:calc((var(--head) - var(--d))/2);transform-origin:0 0;pointer-events:none}
+.nvch-close{position:absolute;top:.1rem;right:.75rem;min-height:2.75rem;padding:0 .6rem;background:none;border:0;color:var(--on-dark);font:500 .8rem var(--sans);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 
 .nvch-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:1.35rem;display:flex;flex-direction:column;gap:1rem;font-size:.92rem;line-height:1.6}
 .nvch-log p{margin:0;font-size:inherit;line-height:inherit;max-width:none;overflow-wrap:anywhere}
@@ -66,12 +71,20 @@
 .nvch-note a,.nvch-note button{display:inline-flex;align-items:center;min-height:2.5rem;padding:0;background:none;border:0;color:var(--ink-soft);font:500 .8rem var(--sans);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 
 @media (max-width:699px){
-  .nvch{right:0;bottom:0;width:100%;height:min(88dvh,40rem);padding-bottom:env(safe-area-inset-bottom)}
-  .nvch-launch .nvch-bird{--d:4.1rem}
-  .nvch-say{padding:.7rem 1rem;font-size:1rem}
+  .nvch{right:0;bottom:0;width:100%;height:min(84dvh,40rem)}
+  .nvch-body{padding-bottom:env(safe-area-inset-bottom)}
+  .nvch-launch{width:2.25rem;padding:1.15rem 0}
+  .nvch-launch span{font-size:.75rem}
+  .nvch-hello p{padding:.75rem 1rem;font-size:1.1rem}
+}
+@media (max-height:31rem){
+  .nvch{--head:4.5rem}
+  .nvch-head p{display:none}
+  .nvch-close{top:.85rem}
+  .nvch-log{padding-block:.9rem}
 }
 @media (max-width:1023px){
   .consent-open .nvch-launch{display:none} /* the cookie bar would push it up over the page's text */
 }
-@media (prefers-reduced-motion:reduce){.nvch,.nvch-say,.nvch-wait i{animation:none}.nvch-bird img,.nvch-chips button{transition:none}}
-@media print{.nvch,.nvch-launch{display:none!important}}
+@media (prefers-reduced-motion:reduce){.nvch-body,.nvch-wait i{animation:none}.nvch-launch,.nvch-chips button{transition:none}}
+@media print{.nvch,.nvch-hello,.nvch-launch{display:none!important}}
