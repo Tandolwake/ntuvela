@@ -61,7 +61,7 @@ const after = [
         <Fragment set:html={heading} />
       </Heading>
       <Paragraph
-        class="margin-top-4 color-faded"
+        class="welcome-prints_lead margin-top-4 color-faded"
         maxWidth={40}
         data-motion="rise"
       >
@@ -144,8 +144,14 @@ const after = [
       }
     }
 
+    /* The one centred block below the heroes; section text elsewhere starts left. */
+    .welcome-prints_lead {
+      margin-inline: auto;
+    }
+
     .welcome-prints_text {
       grid-area: 2 / 1 / auto / -1;
+      text-align: center;
       padding-block: calc(var(--space-6) + var(--space-7));
       @media (width >= 64rem) {
         grid-area: 2 / 2 / auto / 3;
