@@ -306,11 +306,11 @@ export const COLLECTION: CollectionLine[] = [
     title:
       "NtuVela Luxe · Luxury stays and exclusive experiences in South Africa",
     description:
-      "Luxury stays and exclusive experiences in South Africa, planned around you by NtuVela. A bath on the deck with the bushveld below, a villa above the sea and service that notices what you need.",
+      "Luxury stays and exclusive experiences in South Africa, planned around you by NtuVela. A bath on the deck with the bushveld below, a villa above the sea and time to enjoy it all.",
     tagline:
       "Luxury stays and exclusive experiences, with quiet care in every detail.",
     cardText:
-      "Luxury stays and exclusive experiences. A bath on the deck with the bushveld below, or a villa above the sea as the sun goes down. Private guides and drivers look after you throughout, and the service notices what you need before you ask.",
+      "Luxury stays and exclusive experiences. A bath on the deck with the bushveld below, or a villa above the sea as the sun goes down. All that's left for you to do is enjoy it.",
     formText: "Luxury stays and exclusive experiences",
     photo: "hills-pool",
     photoPlace: "A pool in the hills",
@@ -346,7 +346,7 @@ export const COLLECTION: CollectionLine[] = [
         photo: "linen-bedroom",
         alt: "A calm bedroom with linen bedding and a pale wooden bed",
         title: "Rooms that get the details right",
-        text: "Good beds, quiet rooms and someone who remembers how you take your coffee.",
+        text: "Good beds, quiet rooms, and the city waiting outside when you want it.",
         place: "A city suite",
       },
       {
@@ -431,7 +431,7 @@ export const COLLECTION: CollectionLine[] = [
         photo: "campus-walk",
         alt: "Three students walking across a sunny campus lawn",
         title: "Settled before lectures start",
-        text: "We meet students at arrivals, take them to their accommodation and show them around.",
+        text: "A new city feels smaller with a friendly face and someone to show you around.",
         place: "The first week",
       },
       {
@@ -507,7 +507,7 @@ export const COLLECTION: CollectionLine[] = [
       "Honeymoons, anniversaries and proposals, planned quietly",
       'Spa and wellness stays <span class="review-note">[confirm partners]</span>',
       "Slow itineraries with fewer moves and longer stays",
-      "Surprises we'll keep to ourselves until the moment",
+      "Time together, with nowhere else to be",
     ],
     prints: [
       {
