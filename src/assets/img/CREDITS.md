@@ -3,37 +3,37 @@
 Free images from Unsplash (Unsplash licence), used only to present the homepage draft. Replace with NtuVela's own photography before launch.
 Chosen on 20 Dec 2026 to match the brand strategy's mood: contemporary African lodges in stone and timber, warm interiors, a single figure in a wide landscape, long tables, heritage villages. No animal-print or safari-cliché styling, no AI images.
 
-| File                        | Unsplash image                                                 | Used for                                 |
-| --------------------------- | -------------------------------------------------------------- | ---------------------------------------- |
-| hero-lodge.jpg              | photo-1667987566780-3b31fa5485c8                               | Hero: infinity pool over the bushveld    |
-| col-wild.jpg                | photo-1577971132997-c10be9372519                               | NtuVela Wild                             |
-| col-roots.jpg               | photo-1785679626344-1873df34daf6                               | NtuVela Roots                            |
-| col-taste.jpg               | photo-1738034950582-271276c5af7d                               | NtuVela Taste                            |
-| col-luxe.jpg                | photo-1734362815901-24bdeb199da5                               | NtuVela Luxe                             |
-| lodge-lounge.jpg            | photo-1779216175784-a67b6da108bb                               | Luxe (fan)                               |
-| col-retreat.jpg             | photo-1694771169926-abc9a56508c1                               | NtuVela Retreat, the anniversary journey |
-| arch-walkway.jpg            | photo-1694771170458-3487497fc7d6                               | Our Story print, corporate travellers    |
-| mood-figure.jpg             | photo-1777954129295-0bee766ae9fe                               | Our Story print, discerning travellers   |
-| touch-consult.jpg           | photo-1692158962133-6c97ee651ab9                               | Touch; students and academics            |
-| touch-proposal.jpg          | photo-1524850011238-e3d235c7d4c9                               | Touch                                    |
-| touch-welcome.jpg           | photo-1786907516173-4528b9c70881                               | Touch                                    |
-| hero-coast-road.jpg         | photo-1609096782124-22df93809f6a                               | Touch                                    |
-| welcome-hills.jpg           | photo-1623650149411-3fec3f73ca3d                               |                                          |
-| care-walkway.jpg            | photo-1691883364613-d627099e4d4c                               | (no longer used)                         |
-| region-winelands.jpg        | photo-1551035929-2e3203e0991b                                  |                                          |
-| region-wild-coast.jpg       | photo-1613469148451-f6fdc3206fe0                               |                                          |
-| region-learning.jpg         | photo-1579109698486-c18c10e509ac                               |                                          |
-| trip-cape-point.jpg         | photo-1682354499691-3ebb4f6da3ee                               |                                          |
-| trip-ferry.jpg              | photo-1579109490876-ccb424b93ad5                               |                                          |
-| trip-coast-to-coast.jpg     | photo-1680866514940-6383e638270e                               |                                          |
-| words-oak-road.jpg          | photo-1704037184953-89794b28d081                               |                                          |
-| invite-dusk.jpg             | photo-1581596326467-be575967dbfa                               |                                          |
-| region-kruger.jpg           | photo-1682397995089-c90be0061192                               |                                          |
-| region-kruger-elephants.jpg | photo-1559303971-79e61ad9750d                                  |                                          |
-| region-drakensberg.jpg      | photo-1542878909-b444d587c249                                  |                                          |
-| region-drakensberg-2.jpg    | photo-1625750010410-a9359021775c                               |                                          |
-| region-soweto.jpg           | photo-1729766123598-d6d0c2c1d75c                               |                                          |
-| region-garden-route.jpg     | photo-1690969986201-56acaa3794a4                               |                                          |
+| File                        | Unsplash image                   | Used for                                 |
+| --------------------------- | -------------------------------- | ---------------------------------------- |
+| hero-lodge.jpg              | photo-1667987566780-3b31fa5485c8 | Hero: infinity pool over the bushveld    |
+| col-wild.jpg                | photo-1577971132997-c10be9372519 | NtuVela Wild                             |
+| col-roots.jpg               | photo-1785679626344-1873df34daf6 | NtuVela Roots                            |
+| col-taste.jpg               | photo-1738034950582-271276c5af7d | NtuVela Taste                            |
+| col-luxe.jpg                | photo-1734362815901-24bdeb199da5 | NtuVela Luxe                             |
+| lodge-lounge.jpg            | photo-1779216175784-a67b6da108bb | Luxe (fan)                               |
+| col-retreat.jpg             | photo-1694771169926-abc9a56508c1 | NtuVela Retreat, the anniversary journey |
+| arch-walkway.jpg            | photo-1694771170458-3487497fc7d6 | Our Story print, corporate travellers    |
+| mood-figure.jpg             | photo-1777954129295-0bee766ae9fe | Our Story print, discerning travellers   |
+| touch-consult.jpg           | photo-1692158962133-6c97ee651ab9 | Touch; students and academics            |
+| touch-proposal.jpg          | photo-1524850011238-e3d235c7d4c9 | Touch                                    |
+| touch-welcome.jpg           | photo-1786907516173-4528b9c70881 | Touch                                    |
+| hero-coast-road.jpg         | photo-1609096782124-22df93809f6a | Touch                                    |
+| welcome-hills.jpg           | photo-1623650149411-3fec3f73ca3d |                                          |
+| care-walkway.jpg            | photo-1691883364613-d627099e4d4c | (no longer used)                         |
+| region-winelands.jpg        | photo-1551035929-2e3203e0991b    |                                          |
+| region-wild-coast.jpg       | photo-1613469148451-f6fdc3206fe0 |                                          |
+| region-learning.jpg         | photo-1579109698486-c18c10e509ac |                                          |
+| trip-cape-point.jpg         | photo-1682354499691-3ebb4f6da3ee |                                          |
+| trip-ferry.jpg              | photo-1579109490876-ccb424b93ad5 |                                          |
+| trip-coast-to-coast.jpg     | photo-1680866514940-6383e638270e |                                          |
+| words-oak-road.jpg          | photo-1704037184953-89794b28d081 |                                          |
+| invite-dusk.jpg             | photo-1581596326467-be575967dbfa |                                          |
+| region-kruger.jpg           | photo-1682397995089-c90be0061192 |                                          |
+| region-kruger-elephants.jpg | photo-1559303971-79e61ad9750d    |                                          |
+| region-drakensberg.jpg      | photo-1542878909-b444d587c249    |                                          |
+| region-drakensberg-2.jpg    | photo-1625750010410-a9359021775c |                                          |
+| region-soweto.jpg           | photo-1729766123598-d6d0c2c1d75c |                                          |
+| region-garden-route.jpg     | photo-1690969986201-56acaa3794a4 |                                          |
 
 ## Collection journey pages (21 Dec 2026)
 
@@ -378,3 +378,26 @@ Same colour treatment. They take turns in the page heroes (src/data/hero-photos.
 - jeffreys-bay-surfer.jpg: https://unsplash.com/photos/cZAhLejLplY (Supertubes, Jeffreys Bay, Eastern Cape), cropped
 - great-white-shark.jpg: https://unsplash.com/photos/8DO2XXCoB0Q (the page tags the Pacific Ocean, so name no place)
 - public/img/email/chat-nosiba.jpg (chat confirmation email): the Nosiba photo above, cut out and mirrored, with the logo and headline. chat-canyon.jpg: blyde-canyon.jpg, cropped.
+
+## Indoors, 24 Dec 2026: balancing the outdoors with rooms, baths, tables and fires
+
+Same colour treatment; the darkest ones are also slightly brighter. None may be captioned with a place or a lodge's name.
+
+- timber-suite.jpg: https://unsplash.com/photos/WWYF8Lts8Ho
+- stone-suite.jpg: https://unsplash.com/photos/emqnSQwQQDo
+- hearth-lounge.jpg: https://unsplash.com/photos/DZkwSBqOvok
+- candle-table.jpg: https://unsplash.com/photos/J3SKufeMvhg
+- cellar-table.jpg: https://unsplash.com/photos/0i_H-dSMIVI
+- sea-bath.jpg: https://unsplash.com/photos/EOAnV_C1a4w
+- palm-bath.jpg: https://unsplash.com/photos/PibraWHb4h8
+- indoor-pool.jpg: https://unsplash.com/photos/kz6S_zvk9G0
+- breakfast-tray.jpg: https://unsplash.com/photos/DZQBffniTO8
+- dining-corner.jpg: Unsplash image photo-1766832255363-c9f060ade8b0
+- calm-suite.jpg: https://unsplash.com/photos/oZOCQGR1UM8
+- lodge-suite.jpg: https://unsplash.com/photos/dmBzB_RF_nk
+- canopy-room.jpg: https://www.pexels.com/photo/1838554/
+- clay-room.jpg: https://www.pexels.com/photo/39836722/
+- robe-morning.jpg: https://www.pexels.com/photo/5710306/
+- silver-breakfast.jpg: https://www.pexels.com/photo/6466293/
+- boerewors-braai.jpg: https://www.pexels.com/photo/12739828/
+- fireside-wine.jpg: https://www.pexels.com/photo/6667206/

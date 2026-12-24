@@ -8,6 +8,7 @@ import HeroMain from "@/components/section/HeroMain.astro";
 import Slider from "@/components/interactive/Slider.astro";
 import Card from "@/components/item/Card.astro";
 import HostGroups from "@/components/content/HostGroups.astro";
+import StoryRows from "@/components/content/StoryRows.astro";
 import WelcomePrints from "@/components/content/WelcomePrints.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
@@ -15,6 +16,7 @@ import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { NINE_PROVINCES } from "@/data/destinations.ts";
+import { HOME_STAYS } from "@/data/stays.ts";
 import { TOUCH_PROMISES } from "@/data/touch.ts";
 import { photo } from "@/utils/photo.ts";
 ---
@@ -32,8 +34,10 @@ import { photo } from "@/utils/photo.ts";
     slides={heroSlides(
       "tableMountain",
       "holeInTheWall",
+      "suite",
       "kruger",
       "shark",
+      "hearth",
       "hiking",
       "surfing",
       "johannesburg",
@@ -176,6 +180,25 @@ import { photo } from "@/utils/photo.ts";
         />
       ))}
     </Slider>
+  </Section>
+
+  <!-- Where the day ends -->
+  <Section theme="sand" id="stay" aria-labelledby="stay-title">
+    <ContentWrapper variant="heading">
+      <Heading id="stay-title" maxWidth={16} data-motion="words">
+        And when the day is done, <em>kick back</em>
+      </Heading>
+      <Fragment slot="column2">
+        <Paragraph data-motion="rise">
+          After the mountain, the drive and the long walk, there's a beautiful
+          room, a good dinner and a glass of wine waiting.
+        </Paragraph>
+        <Button class="margin-top-4" variant="link" href="/collection-luxe">
+          See NtuVela Luxe
+        </Button>
+      </Fragment>
+    </ContentWrapper>
+    <StoryRows prints={HOME_STAYS} />
   </Section>
 
   <!-- Create My Journey -->

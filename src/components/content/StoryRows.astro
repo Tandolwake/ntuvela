@@ -6,7 +6,7 @@ import { photo } from "@/utils/photo.ts";
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Photos and their words, in reading order. Designed for seven or nine. */
+  /** Photos and their words, in reading order. Designed for four, seven or nine. */
   prints: CollectionPrint[];
   /** Utility classes. */
   class?: string;
@@ -19,7 +19,7 @@ const THIRD = { variant: "rise", across: "third" } as const;
 const FULL = { variant: "wide", across: "full" } as const;
 const THREE = [THIRD, THIRD, THIRD];
 const looks =
-  prints.length === 7
+  prints.length === 4 || prints.length === 7
     ? [FULL, ...THREE, ...THREE]
     : [HALF, HALF, ...THREE, FULL, ...THREE];
 const SIZES = {
