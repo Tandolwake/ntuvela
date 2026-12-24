@@ -62,7 +62,7 @@ export const COLLECTION: CollectionLine[] = [
     guests:
       "First-time safari guests, families, photographers, and anyone who wants wildlife without the crowds.",
     goodToKnow: [
-      'Private and small-group game drives in Kruger, the North West and private reserves <span class="review-note">[confirm reserves]</span>',
+      "Private and small-group game drives in Kruger, the North West and private reserves",
       "Walking safaris with qualified guides",
       "Malaria-free reserves for families with young children",
       "Day trips for short stays in Cape Town: shark cage diving, Aquila and Cheetah Outreach",
@@ -155,9 +155,9 @@ export const COLLECTION: CollectionLine[] = [
       "The African diaspora, students, and curious travellers who want to understand the country, not only see it.",
     goodToKnow: [
       "Soweto and Johannesburg's history, with local guides",
-      'Township experiences, led by residents <span class="review-note">[confirm partners]</span>',
+      "Township experiences, led by residents",
       "Village stays and homesteads in the Eastern Cape",
-      'Heritage journeys for the African diaspora, including family-history research <span class="review-note">[confirm]</span>',
+      "Heritage journeys for the African diaspora, including family-history research",
     ],
     prints: [
       {
@@ -231,8 +231,8 @@ export const COLLECTION: CollectionLine[] = [
     guests: "Food and wine lovers, couples and small groups of friends.",
     goodToKnow: [
       "Wine estates in Franschhoek, Stellenbosch and beyond, including sparkling wine houses",
-      'Private dining and chef\'s tables <span class="review-note">[confirm]</span>',
-      'Cooking with local cooks, from Cape Malay kitchens to Xhosa home cooking <span class="review-note">[confirm]</span>',
+      "Private dining and chef's tables",
+      "Cooking with local cooks, from Cape Malay kitchens to Xhosa home cooking",
       "Dietary needs planned in from the start",
     ],
     prints: [
@@ -323,9 +323,9 @@ export const COLLECTION: CollectionLine[] = [
     guests:
       "Discerning travellers, milestone celebrations, and corporate and executive guests.",
     goodToKnow: [
-      'Exceptional lodges, boutique hotels and private villas <span class="review-note">[confirm partners]</span>',
+      "Exceptional lodges, boutique hotels and private villas",
       "Private guides and drivers throughout",
-      'Exclusive-use experiences and private access <span class="review-note">[confirm]</span>',
+      "Exclusive-use experiences and private access",
       "Discreet planning for executives and public figures",
     ],
     prints: [
@@ -415,9 +415,9 @@ export const COLLECTION: CollectionLine[] = [
     guests:
       "Study-abroad students and their families, visiting academics, and universities and colleges.",
     goodToKnow: [
-      'Accommodation for incoming students <span class="review-mark">with Best Homes</span>',
+      "Accommodation for incoming students with Best Homes",
       "Arrival, orientation and city introduction",
-      'Cultural and educational tours <span class="review-mark">with partner universities</span>',
+      "Cultural and educational tours with partner universities",
       "Research and study routes, such as the Nelson Mandela Museum, the University of Fort Hare and Mandela House in Soweto",
       "Quotes and invoices your institution or funder can use",
     ],
@@ -507,7 +507,7 @@ export const COLLECTION: CollectionLine[] = [
       "Couples, solo travellers who want to recharge, and anyone who has been busy for too long.",
     goodToKnow: [
       "Honeymoons, anniversaries and proposals, planned quietly",
-      'Spa and wellness stays <span class="review-note">[confirm partners]</span>',
+      "Spa and wellness stays",
       "Slow itineraries with fewer moves and longer stays",
       "Time together, with nowhere else to be",
     ],

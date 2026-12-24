@@ -46,8 +46,6 @@ const { theme = "inherit", opening = false, ...seo } = Astro.props;
           document.documentElement.classList.add("opening");
         sessionStorage.setItem("nv-open", "1");
       } catch (e) {}
-      if (/[?&]review\b/.test(location.search))
-        document.documentElement.classList.add("review");
     </script>
     <slot name="head" />
   </head>

@@ -31,7 +31,6 @@ export const MORE_NAV: NavItem[] = [
 export const LEGAL_NAV: NavItem[] = [
   { label: "Privacy policy", href: "/privacy-policy" },
   { label: "Cookie policy", href: "/cookie-policy" },
-  { label: "Booking terms", href: "/booking-terms" },
   { label: "Website terms", href: "/website-terms" },
   { label: "PAIA manual", href: "/paia-manual" },
   { label: "Accessibility", href: "/accessibility" },
