@@ -140,14 +140,15 @@
       e.preventDefault();
       if (go.disabled) return;
       go.disabled = true; go.textContent = 'Sending'; oops.hidden = true;
-      let sent = false;
+      let sent = false, copy = false;
       /* A refused spam check or a hiccup on the way is often gone a moment later, so try three times */
       for (let n = 0; n < 3 && !sent; n++) {
         if (n) await new Promise(r => setTimeout(r, 1500 * n));
         try {
           const res = await fetch('/api/handover', { method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name: name.value, email: email.value, website: trap.value, recaptcha: await captcha.token('chat'), transcript: transcript() }) });
-          sent = res.ok && (await res.json()).sent === true;
+          const answer = await res.json();
+          sent = res.ok && answer.sent === true; copy = answer.copy === true;
           if (res.status === 400 || res.status === 429) break;
         } catch (err) {}
       }
@@ -160,7 +161,7 @@
       }
       card.remove();
       if (window.gtag) window.gtag('event', 'generate_lead', { lead_source: 'chat' });
-      say({ from: 'assistant', text: 'Sent. Our team will reply to ' + email.value.trim() + '.' });
+      say({ from: 'assistant', text: 'Sent. Our team will reply to ' + email.value.trim() + ' within one working day.' + (copy ? " We've emailed you a confirmation too." : '') });
       input.focus();
     });
     add(card);

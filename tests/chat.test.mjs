@@ -91,7 +91,7 @@ test('hand-over: never says sent unless Resend accepted it', async () => {
     let r = await post(hand, good, {});
     assert.equal(r.status, 503); assert.equal((await r.json()).sent, false); assert.equal(calls.length, 0);
     r = await post(hand, good, env);
-    assert.deepEqual(await r.json(), { sent: true });
+    assert.deepEqual(await r.json(), { sent: true, copy: false });
     assert.deepEqual(calls[0].to, ['bookings@ntuvela.com']);
     assert.equal(calls[0].reply_to, 'dana@example.com');
     assert.equal(calls[0].subject, 'Website chat: Dana Bcc: x');
@@ -114,14 +114,20 @@ test('hand-over: reCAPTCHA is checked for this form and this site', async () => 
     assert.equal(await go(ok, undefined), 200);
     for (const bad of [{ ...ok, success: false }, { ...ok, action: 'journey' }, { ...ok, hostname: 'evil.example' }]) assert.equal(await go(bad), 403);
     assert.equal(await go(ok, ''), 403);
-    assert.equal(sent, 1);
+    assert.equal(sent, 2); // the chat to the team, and the visitor's confirmation
     // A low score still reaches the team. A browser that fills in the hidden field only matters when Google isn't sure.
     assert.equal(await go({ ...ok, score: .1 }), 200);
     good.website = 'filled';
     assert.equal(await go(ok), 200);
     assert.equal(await go({ ...ok, score: .1 }), 400);
     delete good.website;
-    assert.equal(sent, 3);
+    assert.equal(sent, 5); // no confirmation for the low score
     assert.equal(await go(() => { throw new Error('down'); }), 200);
   } finally { globalThis.fetch = real; }
+});
+test('the confirmation repeats nothing but a plain first name', () => {
+  const mail = hand.confirmation('Dana <b>Buy now</b>', 'dana@example.com');
+  assert.equal(mail.subject, "Dana, we've received your chat with Nosiba");
+  assert.doesNotMatch(mail.html + mail.text, /Buy now/);
+  assert.equal(hand.confirmation('http://x.co win', 'a@b.co').subject, "We've received your chat with Nosiba");
 });

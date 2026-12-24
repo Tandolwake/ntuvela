@@ -3,10 +3,10 @@
 // Never put either key in this repository.
 
 import { human } from '../_chat/http.js';
+import { esc, FOREST, GOLD, GUEST_FROM, firstName, IVORY, letter, sans, send, serif } from '../_mail.js';
 
 const MAIL_TO = 'bookings@ntuvela.com';
 const MAIL_FROM = 'NtuVela website <website@ntuvela.com>';
-const GUEST_FROM = 'NtuVela Travel and Tours <bookings@ntuvela.com>';
 const MAX_BODY = 20000;
 
 const EXPERIENCES = {
@@ -39,13 +39,7 @@ const block = (v, max) => (typeof v === 'string' ? v : '').replace(/\r\n?/g, '\n
 const names = (v, map) => [].concat(v ?? []).slice(0, 40)
   .map(k => line(k, 60)).filter(Boolean)
   .map(k => (Object.hasOwn(map, k) ? map[k] : k)).join(', ');
-const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const send = (key, mail) => fetch('https://api.resend.com/emails', {
-  method: 'POST',
-  headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-  body: JSON.stringify(mail),
-});
 
 // Per Collection choice: a line of welcome, and what its prints show. The first two choices pick the picture at the top
 // (img/email/wild-taste.jpg and so on).
@@ -70,8 +64,7 @@ const list = a => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and
 export function confirmation(d, email, site) {
   const known = (v, map) => [...new Set([].concat(v ?? []).filter(k => typeof k === 'string' && Object.hasOwn(map, k)))];
   const of = (v, map) => (typeof v === 'string' && Object.hasOwn(map, v) ? map[v] : '');
-  const first = line(d.name, 120).split(' ')[0];
-  const name = /^[\p{L}\p{M}'’-]{1,30}$/u.test(first) ? first : '';
+  const name = firstName(line(d.name, 120));
 
   // Their trip, a line at a time: "The two of you" / "About a week" / "Kruger and the Winelands"
   const places = known(d.place, PLACES).filter(k => k !== 'suggest').map(k => PLACES[k].replace(/^The /, 'the '));
@@ -92,40 +85,14 @@ export function confirmation(d, email, site) {
   const text = [`${hello} ${glad}`, trip.length ? `${trip.join('\n')}\n${picture}` : '', scene, got, more, 'Warmly,\nAll of us at NtuVela',
     `NtuVela Travel and Tours\nThe human touch in travel\n${MAIL_TO}`, ps].filter(Boolean).join('\n\n');
 
-  // Forest and gold here are the exact colours of the picture's edges, so the prints sit across the two bands.
-  const FOREST = '#1F3D31', GOLD = '#C2A667', SAND = '#DCC9AC', IVORY = '#F8F4EB';
-  const serif = "font-family:'Playfair Display',Georgia,'Times New Roman',serif", sans = 'font-family:Montserrat,Arial,Helvetica,sans-serif';
-  const para = t => `<p style="margin:0 0 20px;${sans};font-size:17px;line-height:1.65;color:#262626">${esc(t)}</p>`;
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>${esc(`${hello} ${glad}`)}</title>
-<style>@media (max-width:480px){.pad{padding-left:24px!important;padding-right:24px!important}.h1{font-size:42px!important}.trip{font-size:30px!important}.scene{font-size:25px!important}}</style>
-<!--[if mso]><style>h1,.trip,.scene,.brand{font-family:Georgia,serif!important}p,a{font-family:Arial,sans-serif!important}</style><![endif]--></head>
-<body style="margin:0;padding:0;background:${IVORY}">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${IVORY}" style="background:${IVORY}"><tr><td align="center">
-<!--[if mso]><table role="presentation" width="640" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px">
-<tr><td class="pad" bgcolor="${FOREST}" style="background:${FOREST};padding:32px 40px 24px">
-<p class="brand" style="margin:0 0 40px;${serif};font-size:24px;line-height:1.2;color:${IVORY}">NtuVela</p>
-<h1 class="h1" style="margin:0;${serif};font-weight:normal;font-size:60px;line-height:1.08;color:${IVORY}">${esc(hello)}<br><em style="color:${SAND}">${esc(glad).replace('you wrote', 'you&nbsp;wrote')}</em></h1>
-</td></tr>
-<tr><td bgcolor="${FOREST}" style="background:${FOREST};font-size:0;line-height:0"><img src="cid:photo" width="640" alt="${esc(alt)}" style="display:block;width:100%;height:auto;border:0"></td></tr>
+  const html = letter({
+    title: `${hello} ${glad}`, hello, glad: esc(glad).replace('you wrote', 'you&nbsp;wrote'), scene, paras: [got, more], ps,
+    rows: `<tr><td bgcolor="${FOREST}" style="background:${FOREST};font-size:0;line-height:0"><img src="cid:photo" width="640" alt="${esc(alt)}" style="display:block;width:100%;height:auto;border:0"></td></tr>
 ${trip.length ? `<tr><td class="pad" bgcolor="${GOLD}" style="background:${GOLD};padding:16px 40px 44px">
 ${trip.map(t => `<p class="trip" style="margin:0;padding:12px 0;border-bottom:1px solid ${FOREST};${serif};font-size:36px;line-height:1.2;color:${FOREST}">${esc(t)}</p>`).join('\n')}
 <p style="margin:20px 0 0;${sans};font-size:17px;line-height:1.5;color:${FOREST}">${picture}</p>
-</td></tr>` : `<tr><td height="24" bgcolor="${GOLD}" style="background:${GOLD};height:24px;font-size:0;line-height:0">&nbsp;</td></tr>`}
-<tr><td class="pad" bgcolor="#FFFDF9" style="background:#FFFDF9;padding:48px 40px 32px">
-${scene ? `<p class="scene" style="margin:0 0 32px;${serif};font-style:italic;font-size:30px;line-height:1.35;color:${FOREST}">${esc(scene)}</p>` : ''}
-${para(got)}
-${para(more)}
-</td></tr>
-<tr><td class="pad" bgcolor="${FOREST}" style="background:${FOREST};padding:40px">
-<p style="margin:0;${sans};font-size:17px;line-height:1.6;color:${IVORY}">Warmly,</p>
-<p class="scene" style="margin:4px 0 28px;${serif};font-style:italic;font-size:34px;line-height:1.3;color:${SAND}">All of us at NtuVela</p>
-<p style="margin:0;${sans};font-size:14px;line-height:1.7;color:${IVORY}">NtuVela Travel and Tours<br>The human touch in travel<br><a href="mailto:${MAIL_TO}" style="color:${IVORY}">${MAIL_TO}</a></p>
-</td></tr>
-<tr><td class="pad" style="padding:20px 40px 32px"><p style="margin:0;${sans};font-size:13px;line-height:1.5;color:#57534B">${esc(ps)}</p></td></tr>
-</table>
-<!--[if mso]></td></tr></table><![endif]-->
-</td></tr></table></body></html>`;
+</td></tr>` : `<tr><td height="24" bgcolor="${GOLD}" style="background:${GOLD};height:24px;font-size:0;line-height:0">&nbsp;</td></tr>`}`,
+  });
   return { from: GUEST_FROM, to: [email], reply_to: MAIL_TO, subject: name ? `${name}, we've got your enquiry` : "We've got your enquiry", text, html,
     attachments: [{ path: `${site}/img/email/${file}`, filename: file, content_type: 'image/jpeg', content_id: 'photo' }] };
 }
