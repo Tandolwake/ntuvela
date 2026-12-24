@@ -130,7 +130,7 @@
       "source": "gov.uk/foreign-travel-advice/south-africa" },
     { "id": "reply-time", "question": "How soon will you reply?",
       "matches": "How long a reply, quote or proposal takes, office hours",
-      "answer": "I can't promise a time, so I won't guess. If it's urgent, call our office on +27 73 836 4904 or send a WhatsApp to +27 73 653 4134.",
+      "answer": "We reply personally within one working day, South African time. If it's urgent, call our office on +27 73 836 4904 or send a WhatsApp to +27 73 653 4134.",
       "partial": true },
     { "id": "address", "question": "Where is your office?",
       "matches": "Office address, where the company is based, visiting in person",
