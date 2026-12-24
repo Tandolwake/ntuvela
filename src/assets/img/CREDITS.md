@@ -328,11 +328,11 @@ the originals.
 - mapungubwe-baobabs.jpg, listed below, is in the homepage hero (Mapungubwe, Limpopo), now 2800px wide
 - canyon-traveller.jpg, listed above, is the Our Story hero (Blyde River Canyon, Mpumalanga), now the full 2800px frame
 - dusk-drive.jpg, listed above, is also in the homepage hero (Pilanesberg National Park, North West)
-- hole-in-the-wall.jpg: https://unsplash.com/photos/WQTCOLkyFa8 (homepage hero, Hole in the Wall, Wild Coast, Eastern Cape)
+- hole-in-the-wall.jpg: https://unsplash.com/photos/WQTCOLkyFa8 (homepage hero and Destinations hero, Hole in the Wall, Wild Coast, Eastern Cape)
 - drakensberg-amphitheatre.jpg: https://unsplash.com/photos/W8A4zSUzBJI (homepage hero; the page names no place, the skyline is the Drakensberg Amphitheatre, KwaZulu-Natal)
 - johannesburg-tower.jpg: https://unsplash.com/photos/LuiwD6fnKM8 (homepage hero, Johannesburg, Gauteng), cropped so the tower stands beside the words
 - quiver-tree.jpg: https://unsplash.com/photos/0ZuUe9-6DZ4 (homepage closing photo, Richtersveld National Park, Northern Cape)
-- drakensberg-peaks.jpg: https://unsplash.com/photos/_wI8FVyZB3M (Destinations hero, Drakensberg)
+- drakensberg-peaks.jpg: https://unsplash.com/photos/_wI8FVyZB3M (spare, Drakensberg)
 
 ## More of South Africa's provinces, 24 Dec 2026
 
