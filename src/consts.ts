@@ -9,6 +9,11 @@ export const SITE_URL = "https://ntuvela.com";
 export const SITE_LOCALE = "en-ZA";
 /** While `true`, every page asks search engines to stay away. Set to `false` at launch. */
 export const IN_REVIEW = true;
+/** Origin used in link previews. In review the site lives on staging, and a preview needs an address that already holds the page and its picture. */
+export const SHARE_URL = IN_REVIEW ? "https://ntuvela.pages.dev" : SITE_URL;
+/** Link preview picture for every page, 1200 by 630. Give a new picture a new name: apps remember the old one. */
+export const SHARE_IMAGE = "/img/share-table-mountain.jpg";
+export const SHARE_IMAGE_ALT = "Table Mountain above the harbour in Cape Town";
 /** Routes kept out of search and the sitemap after launch. Surrounding slashes are ignored. */
 export const NOINDEX_ROUTES: string[] = [
   "/404",

@@ -6,8 +6,6 @@ export interface SeoProps {
   title: string;
   /** Page and social description. Defaults to `SITE_DESCRIPTION`. */
   description?: string;
-  /** Photo shared with the link on social media. */
-  shareImage?: ImageMetadata;
   /** Override the site's review setting for this page's robots tag. */
   noindex?: boolean;
   /** Path to this page, from Home down. The last one is the page itself. */
