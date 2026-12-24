@@ -1,3 +1,4 @@
+import type { HeroPhotoName } from "@/data/hero-photos.ts";
 import type { Photo } from "@/utils/photo.ts";
 
 export interface CollectionPrint {
@@ -23,6 +24,10 @@ export interface CollectionLine {
   /** The page's main photo. Every card that links to the page shows the same one. */
   photo: Photo;
   photoAlt: string;
+  /** Shown under the pause button in the page's hero. */
+  photoPlace: string;
+  /** The photos that follow the main one in the page's hero. */
+  heroPhotos: HeroPhotoName[];
   /** Which part of the photo stays visible when it's cropped, mostly on phones. */
   photoPosition?: string;
   closingPhoto: Photo;
@@ -48,6 +53,8 @@ export const COLLECTION: CollectionLine[] = [
       "Safaris, game reserves and nature retreats. First light, and a ranger reading tracks in the sand. By mid-morning you're back on a shaded deck while the bush goes quiet in the heat. Go by open vehicle or on foot with a qualified guide, or choose a malaria-free reserve when the children come too.",
     formText: "Safaris, game reserves and nature retreats",
     photo: "dusk-drive",
+    photoPlace: "Pilanesberg, North West",
+    heroPhotos: ["kruger", "shark", "hiking"],
     photoAlt:
       "An open safari vehicle in long grass at dusk, with green hills behind it",
     photoPosition: "88% 50%",
@@ -139,6 +146,8 @@ export const COLLECTION: CollectionLine[] = [
       "Heritage, township, rural and cultural journeys. Walk Vilakazi Street in Soweto with a local guide, sit down to a meal in a family home in the Eastern Cape, and hear the country's story from the people who lived it. For anyone who wants to understand South Africa, not only see it.",
     formText: "Heritage, township, rural and cultural journeys",
     photo: "rural-hills",
+    photoPlace: "Rural Eastern Cape",
+    heroPhotos: ["holeInTheWall", "tableMountain", "hiking"],
     photoAlt: "Homesteads on green hills in the rural Eastern Cape, from above",
     closingPhoto: "wild-coast-grass",
     guests:
@@ -214,6 +223,8 @@ export const COLLECTION: CollectionLine[] = [
       "Culinary journeys, wine and private dining. Cellar doors in the Winelands, bunny chow in Durban, umngqusho in an Eastern Cape kitchen, then a long table under old trees while the afternoon slips by. Dietary needs are planned in from the start, so everyone at the table is looked after.",
     formText: "Culinary journeys, wine and private dining",
     photo: "wine-tasting",
+    photoPlace: "A long, slow tasting",
+    heroPhotos: ["tableMountain", "holeInTheWall", "kruger"],
     photoAlt: "Wine being poured at a long wooden tasting table",
     closingPhoto: "leafy-table",
     guests: "Food and wine lovers, couples and small groups of friends.",
@@ -302,6 +313,8 @@ export const COLLECTION: CollectionLine[] = [
       "Luxury stays and exclusive experiences. A bath on the deck with the bushveld below, or a villa above the sea as the sun goes down. Private guides and drivers look after you throughout, and the service notices what you need before you ask.",
     formText: "Luxury stays and exclusive experiences",
     photo: "hills-pool",
+    photoPlace: "A pool in the hills",
+    heroPhotos: ["tableMountain", "kruger", "holeInTheWall"],
     photoAlt:
       "Loungers beside a still pool on a wooden deck, looking out over green hills",
     photoPosition: "88% 50%",
@@ -393,6 +406,8 @@ export const COLLECTION: CollectionLine[] = [
       "Educational travel and student mobility. Arriving to study or teach is easier with someone on the ground. For international students, academics and institutions we arrange accommodation, airport transfers, orientation and cultural tours, with quotes and invoices your institution or funder can use.",
     formText: "Educational travel and student mobility",
     photo: "student-library",
+    photoPlace: "A quiet hour to read",
+    heroPhotos: ["tableMountain", "hiking", "surfing"],
     photoAlt: "A student reading beside the shelves of a sunny library",
     photoPosition: "88% 50%",
     closingPhoto: "pretoria-sunrise",
@@ -482,6 +497,8 @@ export const COLLECTION: CollectionLine[] = [
       "Wellness, romance and rest. A honeymoon on the Garden Route, a quiet lodge in the Limpopo bushveld, or a week in the Drakensberg with nothing planned but the next walk. You move less and stay longer, so there's time to breathe.",
     formText: "Wellness, romance and rest",
     photo: "golden-slopes",
+    photoPlace: "The Drakensberg, KwaZulu-Natal",
+    heroPhotos: ["holeInTheWall", "hiking", "tableMountain"],
     photoAlt: "Low sun over the golden slopes of the Drakensberg",
     closingPhoto: "mountain-lake",
     guests:

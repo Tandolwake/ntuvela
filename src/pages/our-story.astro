@@ -1,4 +1,5 @@
 ---
+import { heroSlides } from "@/data/hero-photos.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
 import WhyLetter from "@/components/content/WhyLetter.astro";
@@ -29,9 +30,16 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Our Story" }];
   <HeroMain
     heading={["The <em>human touch</em> in travel"]}
     text="Born in Africa, built on one belief: extraordinary travel begins with understanding the person behind the journey."
-    image={photo("canyon-traveller")}
-    imagePosition="12% 50%"
-    imageAlt="A traveller sitting on a rock above the Blyde River Canyon"
+    slides={heroSlides(
+      {
+        photo: "canyon-traveller",
+        place: "Blyde River Canyon, Mpumalanga",
+        position: "12% 50%",
+      },
+      "hiking",
+      "tableMountain",
+      "holeInTheWall",
+    )}
   />
   <Breadcrumbs crumbs={crumbs} />
 

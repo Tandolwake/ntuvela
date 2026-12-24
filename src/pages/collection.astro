@@ -1,4 +1,5 @@
 ---
+import { heroSlides } from "@/data/hero-photos.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/Button.astro";
 import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
@@ -39,8 +40,14 @@ const crumbs = [
   <HeroMain
     heading={["The NtuVela <em>Collection</em>"]}
     text="Six ways into South Africa, and every one of them begins with who you are."
-    image={photo("misty-deck")}
-    imageAlt="A deck and a still pool in golden grassland, with mist lifting at sunrise"
+    slides={heroSlides(
+      { photo: "misty-deck", place: "Sunrise from the deck" },
+      "kruger",
+      "surfing",
+      "tableMountain",
+      "shark",
+      "hiking",
+    )}
   />
   <Breadcrumbs crumbs={crumbs} />
 

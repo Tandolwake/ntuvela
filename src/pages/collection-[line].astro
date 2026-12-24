@@ -1,4 +1,5 @@
 ---
+import { heroSlides } from "@/data/hero-photos.ts";
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/Button.astro";
@@ -51,9 +52,14 @@ const crumbs = [
   <HeroMain
     heading={[`NtuVela <em>${name}</em>`]}
     text={tagline}
-    image={photo(page.photo)}
-    imagePosition={page.photoPosition}
-    imageAlt={page.photoAlt}
+    slides={heroSlides(
+      {
+        photo: page.photo,
+        place: page.photoPlace,
+        position: page.photoPosition,
+      },
+      ...page.heroPhotos,
+    )}
   >
     <Button variant="link" href="#story">
       See the journey
