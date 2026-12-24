@@ -14,14 +14,15 @@ const EXPERIENCES = {
 };
 const PLACES = {
   'cape-town': 'Cape Town', winelands: 'The Winelands', hermanus: 'Hermanus and the Whale Coast',
-  'garden-route': 'The Garden Route', addo: 'Addo Elephant Park', 'wild-coast': 'The Wild Coast',
+  'garden-route': 'The Garden Route and Tsitsikamma', addo: 'Addo Elephant Park', 'wild-coast': 'The Wild Coast',
   durban: 'Durban and the KwaZulu-Natal coast', isimangaliso: 'iSimangaliso and St Lucia',
   hluhluwe: 'Hluhluwe-iMfolozi', drakensberg: 'The Drakensberg', kruger: 'Kruger',
   panorama: 'The Panorama Route', johannesburg: 'Johannesburg and Soweto',
   pilanesberg: 'Pilanesberg, Madikwe and Sun City', namaqualand: 'Namaqualand in flower',
   'zulu-kingdom': 'The Zulu Kingdom', cederberg: 'The Cederberg and San rock art',
   'robben-island': 'Robben Island', 'golden-gate': 'Golden Gate and Clarens',
-  mapungubwe: 'Mapungubwe and Limpopo', kalahari: 'The Kalahari', pretoria: 'Pretoria', suggest: 'Suggest for me',
+  mapungubwe: 'Mapungubwe and Limpopo', kalahari: 'The Kalahari', pretoria: 'Pretoria',
+  'cape-wildlife': 'Wildlife near Cape Town', 'mandela-country': "Mandela's Eastern Cape", 'port-alfred': 'Port Alfred', suggest: 'Suggest for me',
 };
 
 const reply = (status, body) => new Response(JSON.stringify(body), {

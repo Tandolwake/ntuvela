@@ -360,3 +360,11 @@ Same colour treatment. The place in brackets is the one given on the photo's own
 ## Our Story, the NtuVela name, 24 Dec 2026
 
 - ridge-cut.webp: golden-slopes.jpg (above) with its sky cut away, so the name can rise from behind the hills
+
+## The client's places, 24 Dec 2026
+
+Same colour treatment. The place in brackets is the one given on the photo's own page.
+
+- cheetah-grass.jpg: https://unsplash.com/photos/DGLMWlzHgwI (Joshua Talmarkes; the page names no place, so name none)
+- port-alfred.jpg: https://unsplash.com/photos/uuVIPBxNv8A (Jaymal Kalidas, Port Alfred, Eastern Cape)
+- tsitsikamma-bridge.jpg: https://www.pexels.com/photo/34245992/ (jade xie, South Africa; the bridge is the one at Storms River Mouth, Tsitsikamma)
