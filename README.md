@@ -15,7 +15,7 @@ npm test           # form and chat functions
 npm run build      # writes the finished site to dist/
 ```
 
-**Always run `npm run build` and commit `dist/` with your change.** Cloudflare publishes `dist/` as it is and doesn't build anything itself.
+**Push to `main` and it goes live.** Cloudflare runs `npm run build` on every push and publishes the result, so there's no need to build or commit `dist/`. A push to any other branch gets its own `*.pages.dev` preview. This also works from Stacki: edit, commit, then Publish > Push to GitHub.
 
 ## Where things are
 
@@ -34,7 +34,7 @@ Rules for building with Lumos are in `LUMOS.md`.
 
 ## Hosting (Cloudflare Pages)
 
-- No build command. `wrangler.jsonc` sets the output folder (`dist`), the bindings and plain settings.
+- Build command: `npm run build`, set in the Pages project (since 31 December 2026). `wrangler.jsonc` sets the output folder (`dist`), the bindings and plain settings.
 - `dist/_headers` holds the security headers. `integrations/security-headers.mjs` writes it on every build, with a fresh fingerprint for the inline script, so don't edit it by hand.
 - Every `*.pages.dev` address is `noindex`.
 - `/journeys`, `/educational-travel` and `/booking-terms` are forwarding pages for old links.
